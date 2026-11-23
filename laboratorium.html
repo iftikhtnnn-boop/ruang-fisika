@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratorium simulasi fisika virtual: simulasi gelombang harmonik berbasis Canvas dan generator nada bunyi berbasis Web Audio API.">
+  <meta name="theme-color" content="#0F172A">
+  <title>Laboratorium Simulasi — Ruang Fisika</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2322D3EE' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2310B981' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2367E8F9' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23F8FAFC'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="lab">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ruang Fisika — beranda">
+        <span class="brand-mark"><span data-icon="atom"></span></span>
+        <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="profil.html" data-nav="profil">Profil</a>
+        <a href="materi.html" data-nav="materi">Modul Materi</a>
+        <a href="laboratorium.html" data-nav="lab">Laboratorium</a>
+        <a href="kontak.html" data-nav="kontak">Hubungi Kami</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
+    <a href="profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a>
+    <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
+    <a href="laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
+    <a href="kontak.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
+    <a class="btn btn-primary" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
+  </div>
+
+  <main id="main">
+    <section class="lab-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a><span data-icon="chevron-right"></span><span aria-current="page">Laboratorium</span>
+        </div>
+        <span class="eyebrow">Laboratorium virtual</span>
+        <h1>Eksperimenkan fisika. Lihat, dengar, dan buktikan sendiri.</h1>
+        <p class="lead">Dua simulasi interaktif yang berjalan langsung di browser — tanpa instalasi, tanpa alat lab. Cocok untuk eksplorasi mandiri maupun demonstrasi kelas.</p>
+        <div class="lab-hero-meta">
+          <span class="badge badge-dark"><span data-icon="mouse-pointer"></span> Interaktif</span>
+          <span class="badge badge-dark"><span data-icon="activity"></span> Canvas 60 FPS</span>
+          <span class="badge badge-dark"><span data-icon="headphones"></span> Web Audio API</span>
+          <span class="badge badge-dark"><span data-icon="shield-check"></span> Berjalan lokal</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-page">
+      <div class="container">
+        <div class="lab-tabs" role="tablist" aria-label="Pilih simulasi">
+          <button class="lab-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panelWave" id="tabWave" data-lab-tab="wave">
+            <span data-icon="waves"></span> Gelombang Harmonik
+          </button>
+          <button class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="panelSound" id="tabSound" data-lab-tab="sound">
+            <span data-icon="audio-lines"></span> Generator Bunyi
+          </button>
+        </div>
+
+        <!-- WAVE PANEL -->
+        <div class="lab-panel is-active" id="panelWave" role="tabpanel" aria-labelledby="tabWave">
+          <div class="lab-workspace">
+            <div class="sim-stage">
+              <div class="sim-stage-top">
+                <span class="sim-stage-title"><i class="live-dot" aria-hidden="true"></i> osiloskop-gelombang</span>
+                <span class="badge badge-dark"><span data-icon="activity"></span> Real-time</span>
+              </div>
+              <div class="sim-canvas-area">
+                <canvas id="waveCanvas" aria-label="Simulasi gelombang transversal sinusoidal yang dapat diatur amplitudo, frekuensi, dan cepat rambatnya"></canvas>
+              </div>
+              <div class="sim-stage-bottom">
+                <div class="stage-readouts" aria-hidden="true">
+                  <span><i></i> y = A sin(kx − ωt)</span>
+                  <span><i></i> λ tampil di kanvas</span>
+                  <span><i></i> skala meter</span>
+                </div>
+                <div class="stage-actions">
+                  <button class="icon-btn is-active" type="button" id="wavePlay" aria-label="Jeda simulasi gelombang">
+                    <span data-icon="pause"></span>
+                  </button>
+                  <button class="icon-btn" type="button" id="waveReset" aria-label="Reset simulasi gelombang">
+                    <span data-icon="rotate-ccw"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="control-panel" aria-label="Kontrol simulasi gelombang">
+              <div class="control-panel-head">
+                <h3>Kontrol eksperimen</h3>
+                <span class="badge badge-emerald"><span data-icon="zap"></span> Live</span>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="waveAmp">Amplitudo <span>A</span></label>
+                  <span class="slider-value" id="waveAmpOut">1.2 m</span>
+                </div>
+                <input type="range" id="waveAmp" min="0.4" max="2.5" step="0.1" value="1.2" aria-describedby="waveAmpHint">
+                <div class="slider-scale" id="waveAmpHint"><span>0.4 m</span><span>2.5 m</span></div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="waveFreq">Frekuensi <span>f</span></label>
+                  <span class="slider-value" id="waveFreqOut">1.5 Hz</span>
+                </div>
+                <input type="range" id="waveFreq" min="0.5" max="4" step="0.1" value="1.5" aria-describedby="waveFreqHint">
+                <div class="slider-scale" id="waveFreqHint"><span>0.5 Hz</span><span>4.0 Hz</span></div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="waveSpeed">Cepat rambat <span>v</span></label>
+                  <span class="slider-value" id="waveSpeedOut">4.0 m/s</span>
+                </div>
+                <input type="range" id="waveSpeed" min="1" max="8" step="0.1" value="4" aria-describedby="waveSpeedHint">
+                <div class="slider-scale" id="waveSpeedHint"><span>1.0 m/s</span><span>8.0 m/s</span></div>
+              </div>
+
+              <div class="readout-grid">
+                <div class="readout highlight">
+                  <small>Panjang gelombang λ</small>
+                  <strong id="lambdaOut">2.67<em>m</em></strong>
+                </div>
+                <div class="readout">
+                  <small>Periode T</small>
+                  <strong id="periodOut">0.67<em>s</em></strong>
+                </div>
+                <div class="readout">
+                  <small>Frekuensi f</small>
+                  <strong id="freqReadOut">1.5<em>Hz</em></strong>
+                </div>
+                <div class="readout">
+                  <small>Cepat rambat v</small>
+                  <strong id="speedReadOut">4.0<em>m/s</em></strong>
+                </div>
+              </div>
+
+              <div class="control-note">
+                <span data-icon="info"></span>
+                <span id="waveFormulaOut">λ = 4.0 ÷ 1.5 = 2.67 m</span>
+              </div>
+            </aside>
+          </div>
+
+          <div class="lab-guide">
+            <article class="guide-card">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div>
+                <h3>Eksperimen 1 · Amplitudo</h3>
+                <p>Ubah amplitudo tanpa mengubah frekuensi. Apa yang berubah: tinggi gelombang atau jarak antar puncak?</p>
+              </div>
+            </article>
+            <article class="guide-card">
+              <span class="icon"><span data-icon="gauge"></span></span>
+              <div>
+                <h3>Eksperimen 2 · Frekuensi &amp; λ</h3>
+                <p>Naikkan frekuensi sambil menjaga cepat rambat. Amati bagaimana panjang gelombang mengecil.</p>
+              </div>
+            </article>
+            <article class="guide-card">
+              <span class="icon"><span data-icon="ruler"></span></span>
+              <div>
+                <h3>Eksperimen 3 · Cepat rambat</h3>
+                <p>Bandingkan λ pada v rendah dan v tinggi. Buktikan hubungan v = λ · f secara langsung.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="lab-disclaimer">
+            <span data-icon="info"></span>
+            <span>Skala pada kanvas dibuat agar gelombang mudah diamati. Nilai λ, T, dan v di panel kanan dihitung dari rumus fisika sebenarnya: λ = v / f dan T = 1 / f.</span>
+          </div>
+        </div>
+
+        <!-- SOUND PANEL -->
+        <div class="lab-panel" id="panelSound" role="tabpanel" aria-labelledby="tabSound">
+          <div class="sound-workspace">
+            <aside class="control-panel sound-controls" aria-label="Kontrol generator bunyi">
+              <div class="control-panel-head">
+                <h3>Generator nada</h3>
+                <span class="badge badge-cyan"><span data-icon="headphones"></span> Audio</span>
+              </div>
+
+              <div class="freq-display">
+                <div class="freq-value" id="freqValue">440<small>Hz</small></div>
+                <div class="note-name" id="noteName">Nada A4 · +0 sen</div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="freqSlider">Frekuensi nada</label>
+                  <span class="slider-value" id="freqReadLabel">440 Hz</span>
+                </div>
+                <input type="range" id="freqSlider" min="0" max="1000" step="1" value="671" aria-describedby="freqHint" aria-valuetext="440 hertz">
+                <div class="slider-scale" id="freqHint"><span>20 Hz</span><span>200 Hz</span><span>2 kHz</span></div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="volumeSlider">Volume</label>
+                  <span class="slider-value" id="volumeValue">35%</span>
+                </div>
+                <input type="range" id="volumeSlider" min="0" max="100" step="1" value="35">
+                <div class="slider-scale"><span>Hening</span><span>Keras</span></div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label>Bentuk gelombang</label>
+                </div>
+                <div class="segmented" role="group" aria-label="Bentuk gelombang audio">
+                  <button type="button" class="is-active" data-waveform="sine" aria-pressed="true">Sinus</button>
+                  <button type="button" data-waveform="triangle" aria-pressed="false">Segitiga</button>
+                  <button type="button" data-waveform="square" aria-pressed="false">Kotak</button>
+                  <button type="button" data-waveform="sawtooth" aria-pressed="false">Gigi</button>
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label>Nada cepat</label>
+                </div>
+                <div class="preset-row">
+                  <button type="button" class="preset-btn" data-preset="20">20 Hz</button>
+                  <button type="button" class="preset-btn" data-preset="100">100 Hz</button>
+                  <button type="button" class="preset-btn" data-preset="262">C4</button>
+                  <button type="button" class="preset-btn" data-preset="440">A4</button>
+                  <button type="button" class="preset-btn" data-preset="1000">1 kHz</button>
+                  <button type="button" class="preset-btn" data-preset="2000">2 kHz</button>
+                </div>
+              </div>
+
+              <div class="audio-actions">
+                <button class="btn-play-sound" type="button" id="soundPlay" aria-label="Putar nada pada 440 hertz">
+                  <span data-icon="volume-2"></span><span>Putar nada</span>
+                </button>
+                <button class="icon-btn" type="button" id="soundReset" aria-label="Reset generator nada" style="height:100%;border-color:var(--slate-200);color:var(--slate-500);background:var(--white)">
+                  <span data-icon="rotate-ccw"></span>
+                </button>
+              </div>
+
+              <div class="control-note">
+                <span data-icon="alert-triangle"></span>
+                <span>Mulai dari volume rendah. Jangan gunakan earphone pada volume tinggi dalam waktu lama.</span>
+              </div>
+            </aside>
+
+            <div class="sound-visual">
+              <div class="sim-stage-top">
+                <span class="sim-stage-title"><i class="live-dot" aria-hidden="true"></i> osiloskop-bunyi</span>
+                <span class="badge badge-dark">time domain</span>
+              </div>
+              <div class="sim-canvas-area">
+                <span class="oscilloscope-badge">live signal</span>
+                <canvas id="soundCanvas" aria-label="Osiloskop yang menampilkan bentuk gelombang bunyi yang sedang diputar"></canvas>
+              </div>
+              <div class="sound-visual-bottom">
+                <span id="soundWaveLabel">Gelombang sinus · 440 Hz</span>
+                <span class="meter">
+                  <span>level</span>
+                  <span class="volume-meter"><span id="volumeMeterFill"></span></span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-guide">
+            <article class="guide-card">
+              <span class="icon"><span data-icon="music"></span></span>
+              <div>
+                <h3>Eksperimen 1 · Tinggi nada</h3>
+                <p>Bandingkan 100 Hz dan 1.000 Hz. Mana yang terdengar lebih tinggi? Hubungkan dengan nilai frekuensi.</p>
+              </div>
+            </article>
+            <article class="guide-card">
+              <span class="icon"><span data-icon="volume-2"></span></span>
+              <div>
+                <h3>Eksperimen 2 · Kuat bunyi</h3>
+                <p>Ubah volume tanpa mengubah frekuensi. Perhatikan amplitudo osiloskop — itu yang berubah, bukan pitch.</p>
+              </div>
+            </article>
+            <article class="guide-card">
+              <span class="icon"><span data-icon="audio-lines"></span></span>
+              <div>
+                <h3>Eksperimen 3 · Bentuk gelombang</h3>
+                <p>Bandingkan sinus, segitiga, kotak, dan gigi gergaji. Apakah timbre suaranya terasa berbeda?</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="lab-disclaimer">
+            <span data-icon="shield-check"></span>
+            <span>Simulasi ini membuat bunyi sintetis langsung di perangkatmu menggunakan Web Audio API. Tidak ada audio yang diunggah atau disimpan.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Ruang Fisika — beranda">
+          <span class="brand-mark"><span data-icon="atom"></span></span>
+          <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+        </a>
+        <p>Personal learning hub untuk belajar fisika dengan cara yang visual, interaktif, dan menyenangkan.</p>
+        <div class="social-row">
+          <a class="social-link" href="mailto:halo@fisikanikmah.id" aria-label="Kirim email"><span data-icon="mail"></span></a>
+          <a class="social-link" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube edukasi"><span data-icon="youtube"></span></a>
+          <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram edukasi"><span data-icon="instagram"></span></a>
+          <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><span data-icon="linkedin"></span></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-title">Jelajahi</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="materi.html">Modul Materi</a></li>
+          <li><a href="laboratorium.html">Laboratorium</a></li>
+          <li><a href="kontak.html">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Materi</h2>
+        <ul class="footer-links">
+          <li><a href="materi/gelombang.html">Gelombang</a></li>
+          <li><a href="materi/bunyi.html">Bunyi</a></li>
+          <li><a href="materi.html">Mekanika — segera</a></li>
+          <li><a href="materi.html">Termodinamika — segera</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Kontak</h2>
+        <ul class="footer-contact">
+          <li><span data-icon="mail"></span><span>halo@fisikanikmah.id</span></li>
+          <li><span data-icon="map-pin"></span><span>Indonesia · Pembelajaran daring &amp; tatap muka</span></li>
+          <li><span data-icon="clock"></span><span>Balasan dalam 1–2 hari kerja</span></li>
+        </ul>
+        <a class="btn btn-outline btn-sm mt-2" href="admin/login.html" style="border-color: rgba(148,163,184,.25); color:#cbd5e1; background: rgba(255,255,255,.03);">
+          <span data-icon="lock"></span> Masuk Admin
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah, S.Pd. <span class="dot">●</span> Semua hak dilindungi.</span>
+      <span class="footer-made">Dibuat untuk pembelajaran yang bermakna <span data-icon="sparkles"></span></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/wave.js" defer></script>
+  <script src="assets/js/sound.js" defer></script>
+  <script src="assets/js/lab.js" defer></script>
+</body>
+</html>

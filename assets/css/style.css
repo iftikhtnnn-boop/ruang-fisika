@@ -1,0 +1,8 @@
+/* Ruang Fisika — stylesheet entry point */
+@import url("base.css");
+@import url("home.css");
+@import url("pages.css");
+@import url("article.css");
+@import url("lab.css");
+@import url("admin.css");
+@import url("bright.css");

@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none" role="img" aria-labelledby="mascotTitle mascotDesc">
+  <title id="mascotTitle">Prof. Nikki, maskot karakter fisika</title>
+  <desc id="mascotDesc">Ilustrasi kartun ilmuwan perempuan berjas laboratorium, berkacamata, melambaikan tangan dengan atom di sekitarnya.</desc>
+  <defs>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(280 280) rotate(90) scale(250)">
+      <stop stop-color="#06B6D4" stop-opacity=".26"/>
+      <stop offset=".55" stop-color="#06B6D4" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coat" x1="190" y1="330" x2="390" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="220" y1="150" x2="330" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F9D3B4"/>
+      <stop offset="1" stop-color="#EDB48B"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="190" y1="110" x2="350" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="140" y1="120" x2="420" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="205" y1="190" x2="315" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#A5F3FC" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020617" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <circle cx="280" cy="280" r="252" fill="url(#halo)"/>
+
+  <!-- orbit rings -->
+  <g opacity=".8">
+    <ellipse cx="280" cy="282" rx="242" ry="116" stroke="#22D3EE" stroke-opacity=".28" stroke-width="1.5" transform="rotate(-22 280 282)"/>
+    <ellipse cx="280" cy="282" rx="232" ry="98" stroke="#10B981" stroke-opacity=".22" stroke-width="1.5" transform="rotate(34 280 282)"/>
+    <circle cx="74" cy="196" r="5" fill="#22D3EE" filter="url(#glow)"/>
+    <circle cx="470" cy="352" r="4" fill="#10B981" filter="url(#glow)"/>
+    <circle cx="430" cy="128" r="3" fill="#67E8F9"/>
+  </g>
+
+  <!-- floating glyphs -->
+  <g opacity=".85" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700">
+    <text x="62" y="122" fill="#67E8F9" font-size="16">v = λ · f</text>
+    <text x="424" y="236" fill="#6EE7B7" font-size="20">λ</text>
+    <text x="110" y="424" fill="#67E8F9" font-size="18">f</text>
+  </g>
+  <g stroke="#22D3EE" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">
+    <path d="M70 300c12-14 24-14 36 0s24 14 36 0"/>
+    <path d="M420 400c10-12 20-12 30 0s20 12 30 0"/>
+  </g>
+
+  <!-- body / coat -->
+  <g filter="url(#soft)">
+    <path d="M170 506c0-92 30-160 110-160s110 68 110 160H170Z" fill="url(#coat)"/>
+    <path d="M244 352h72l-12 68 34 86h-58l-22-44-22 44h-58l34-86-12-68h44Z" fill="#E2E8F0" opacity=".75"/>
+    <path d="M280 356v150" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+    <!-- collar -->
+    <path d="M236 348l44 34 44-34 26 24-70 48-70-48 26-24Z" fill="#FFFFFF"/>
+    <path d="M258 370l22 18 22-18-8 66-14 18-14-18-8-66Z" fill="#0EA5A4"/>
+    <path d="M280 388v48" stroke="#0F766E" stroke-width="2"/>
+    <!-- buttons -->
+    <circle cx="250" cy="444" r="3.5" fill="#94A3B8"/>
+    <circle cx="250" cy="470" r="3.5" fill="#94A3B8"/>
+    <!-- pocket + pens -->
+    <path d="M326 410h48v42a8 8 0 0 1-8 8h-32a8 8 0 0 1-8-8v-42Z" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <path d="M338 396v30M352 390v36M364 398v28" stroke="#06B6D4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M338 396v8M352 390v9M364 398v8" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+    <!-- badge -->
+    <g transform="translate(196 404)">
+      <rect width="62" height="44" rx="10" fill="#0F172A"/>
+      <ellipse cx="31" cy="22" rx="17" ry="7" stroke="#22D3EE" stroke-width="1.6" transform="rotate(-24 31 22)"/>
+      <ellipse cx="31" cy="22" rx="17" ry="7" stroke="#10B981" stroke-width="1.6" transform="rotate(38 31 22)"/>
+      <circle cx="31" cy="22" r="3.4" fill="#F8FAFC"/>
+    </g>
+  </g>
+
+  <!-- right arm with atom -->
+  <g filter="url(#soft)">
+    <path d="M368 366c30 8 46 30 46 58 0 14-6 26-16 34l-26-22c8-8 10-20 4-30-5-8-14-12-24-12l16-28Z" fill="url(#coat)"/>
+    <circle cx="398" cy="466" r="22" fill="url(#skin)"/>
+    <g transform="translate(438 420)">
+      <ellipse rx="42" ry="17" stroke="#22D3EE" stroke-width="3" transform="rotate(-24)"/>
+      <ellipse rx="42" ry="17" stroke="#10B981" stroke-width="3" transform="rotate(36)"/>
+      <ellipse rx="42" ry="17" stroke="#A5F3FC" stroke-width="2" transform="rotate(96)"/>
+      <circle r="9" fill="#F8FAFC"/>
+      <circle r="4" fill="#06B6D4"/>
+    </g>
+  </g>
+
+  <!-- left arm waving -->
+  <g filter="url(#soft)">
+    <path d="M194 360c-30 6-48 26-54 54l34 12c6-18 18-30 36-34l-16-32Z" fill="url(#coat)"/>
+    <circle cx="130" cy="404" r="23" fill="url(#skin)"/>
+    <g transform="translate(112 356) rotate(-14)">
+      <rect x="-13" y="-24" width="26" height="34" rx="12" fill="url(#skin)"/>
+      <rect x="-20" y="-44" width="13" height="30" rx="6.5" fill="url(#skin)"/>
+      <rect x="-5" y="-50" width="13" height="36" rx="6.5" fill="url(#skin)"/>
+      <rect x="10" y="-46" width="13" height="33" rx="6.5" fill="url(#skin)"/>
+      <rect x="23" y="-38" width="12" height="27" rx="6" fill="url(#skin)"/>
+    </g>
+    <!-- motion lines -->
+    <g stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" opacity=".75">
+      <path d="M92 330l-14-10"/><path d="M86 350l-18-2"/><path d="M90 372l-16 8"/>
+    </g>
+  </g>
+
+  <!-- hair back -->
+  <path d="M178 208c-6-64 34-112 102-112 66 0 108 44 104 108-2 30-8 50-18 68l-30-12-14-58c-20 12-62 16-100 6-10 18-12 38-8 60l-28 8c-8-22-10-44-8-68Z" fill="url(#hair)"/>
+  <path d="M184 236c-10 44-4 80 10 104l24-10c-10-28-12-56-2-86l-32-8Z" fill="url(#hair)"/>
+  <path d="M376 232c10 44 6 82-8 108l-24-10c10-28 12-58 2-90l30-8Z" fill="url(#hair)"/>
+
+  <!-- neck -->
+  <path d="M252 286h56v46c0 16-14 26-28 26s-28-10-28-26v-46Z" fill="#E8A97D"/>
+
+  <!-- ears -->
+  <ellipse cx="190" cy="222" rx="17" ry="25" fill="url(#skin)"/>
+  <ellipse cx="370" cy="222" rx="17" ry="25" fill="url(#skin)"/>
+  <circle cx="190" cy="252" r="4.5" fill="#22D3EE"/>
+  <circle cx="370" cy="252" r="4.5" fill="#22D3EE"/>
+
+  <!-- face -->
+  <path d="M198 190c0-54 36-86 82-86s82 32 82 86v30c0 52-36 92-82 92s-82-40-82-92v-30Z" fill="url(#skin)"/>
+
+  <!-- fringe -->
+  <path d="M186 208c-4-58 32-102 94-102 56 0 92 34 94 82-24-16-52-24-84-24-40 0-76 14-104 44Z" fill="url(#hair)"/>
+  <path d="M300 108c30 2 52 14 66 34-18 0-34-6-46-18l-20-16Z" fill="#334155" opacity=".55"/>
+  <path d="M320 126c14 2 26 8 34 18" stroke="#22D3EE" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+
+  <!-- brows -->
+  <path d="M228 196c10-6 22-6 32 0" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M300 196c10-6 22-6 32 0" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- glasses -->
+  <g>
+    <rect x="212" y="204" width="64" height="54" rx="26" fill="url(#glass)" stroke="#0F172A" stroke-width="4.5"/>
+    <rect x="284" y="204" width="64" height="54" rx="26" fill="url(#glass)" stroke="#0F172A" stroke-width="4.5"/>
+    <path d="M276 226c2-5 6-5 8 0" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+    <path d="M212 222l-16-6M348 222l16-6" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+    <path d="M222 218c6-6 14-8 22-6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <path d="M294 218c6-6 14-8 22-6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </g>
+
+  <!-- eyes -->
+  <g fill="#0F172A">
+    <ellipse cx="244" cy="232" rx="7" ry="9"/>
+    <ellipse cx="316" cy="232" rx="7" ry="9"/>
+  </g>
+  <circle cx="246.5" cy="229" r="2.6" fill="#FFF"/>
+  <circle cx="318.5" cy="229" r="2.6" fill="#FFF"/>
+
+  <!-- nose + smile -->
+  <path d="M278 240c-2 8-6 14-2 18 3 3 8 3 12 1" stroke="#D99468" stroke-width="3" stroke-linecap="round"/>
+  <path d="M252 272c16 14 42 14 58-2" stroke="#9A4A32" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M270 280c6 4 14 4 20 0" stroke="#FCA5A5" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- blush -->
+  <ellipse cx="218" cy="260" rx="14" ry="8" fill="#F59E91" opacity=".38"/>
+  <ellipse cx="342" cy="260" rx="14" ry="8" fill="#F59E91" opacity=".38"/>
+
+  <!-- lab goggles on hair -->
+  <g transform="translate(0 -6)" opacity=".9">
+    <path d="M316 132c18-12 40-10 54 4" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- name badge -->
+  <g transform="translate(154 512)">
+    <rect width="252" height="42" rx="21" fill="#0B1220" stroke="#1E293B"/>
+    <circle cx="24" cy="21" r="5" fill="#10B981"/>
+    <text x="40" y="27" fill="#E2E8F0" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15" font-weight="700">Prof. Nikki</text>
+    <text x="148" y="27" fill="#64748B" font-family="'Inter', 'Segoe UI', sans-serif" font-size="12">pemandu fisika</text>
+  </g>
+</svg>

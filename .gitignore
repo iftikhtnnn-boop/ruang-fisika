@@ -1,0 +1,11 @@
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs
+*.log
+
+# Local environment
+.env
+.env.local

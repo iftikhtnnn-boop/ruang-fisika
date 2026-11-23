@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard admin Ruang Fisika — kelola modul materi, status publikasi, dan pesan masuk.">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard CMS — Ruang Fisika</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2322D3EE' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2310B981' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2367E8F9' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23F8FAFC'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="admin-body" id="adminDashboard">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Navigasi admin">
+      <a class="brand" href="../index.html" aria-label="Ruang Fisika — beranda">
+        <span class="brand-mark"><span data-icon="atom"></span></span>
+        <span class="brand-text"><strong>Ruang Fisika</strong><small>admin workspace</small></span>
+      </a>
+
+      <div class="admin-nav-label">Menu utama</div>
+      <nav class="admin-nav">
+        <a href="#top" class="is-active"><span data-icon="layout-dashboard"></span> Ringkasan</a>
+        <a href="#materiCard" data-scroll-to="materiCard"><span data-icon="book-open"></span> Materi <span class="count">5</span></a>
+        <a href="#pesanCard" data-scroll-to="pesanCard"><span data-icon="message-square"></span> Pesan <span class="count" id="messageNavCount">3</span></a>
+        <a href="../laboratorium.html"><span data-icon="flask-conical"></span> Laboratorium</a>
+      </nav>
+
+      <div class="admin-nav-label" style="margin-top:22px">Website</div>
+      <nav class="admin-nav">
+        <a href="../index.html"><span data-icon="external-link"></span> Lihat situs</a>
+        <a href="../materi.html"><span data-icon="file-text"></span> Katalog materi</a>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <div class="admin-user">
+          <span class="avatar">IN</span>
+          <div>
+            <strong>Iftikhatun Nikmah</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+        <nav class="admin-nav">
+          <button type="button" id="resetDemoData"><span data-icon="refresh-cw"></span> Reset data demo</button>
+          <button type="button" data-logout><span data-icon="log-out"></span> Keluar</button>
+        </nav>
+      </div>
+    </aside>
+    <div class="admin-sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="admin-main" id="top">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button class="admin-menu-btn" type="button" id="adminMenuBtn" aria-label="Buka menu admin"><span data-icon="menu"></span></button>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="admin-topbar-right">
+          <button class="admin-icon-btn" type="button" aria-label="Pencarian"><span data-icon="search"></span></button>
+          <button class="admin-icon-btn" type="button" aria-label="Notifikasi"><span data-icon="bell"></span><span class="notif-dot"></span></button>
+          <a class="admin-icon-btn" href="../index.html" aria-label="Buka website"><span data-icon="external-link"></span></a>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <section class="admin-welcome">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px">Content Management System</span>
+            <h2 id="adminGreeting">Selamat datang, Iftikhatun!</h2>
+            <p>Kelola modul fisika, pantau status publikasi, dan baca pesan dari siswa atau rekan pendidik — semuanya dari satu tempat.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="addLesson">
+            <span data-icon="plus"></span> Tambah Materi
+          </button>
+        </section>
+
+        <section class="admin-stats" aria-label="Ringkasan statistik">
+          <article class="admin-stat">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon"><span data-icon="book-open"></span></span>
+              <span class="admin-stat-trend">+2 bulan ini</span>
+            </div>
+            <strong id="statTotal">5</strong>
+            <small>Total materi</small>
+          </article>
+          <article class="admin-stat">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon emerald"><span data-icon="check-circle"></span></span>
+              <span class="admin-stat-trend">aktif</span>
+            </div>
+            <strong id="statPublished">3</strong>
+            <small>Materi terbit</small>
+          </article>
+          <article class="admin-stat">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon amber"><span data-icon="pencil"></span></span>
+              <span class="admin-stat-trend">perlu ditinjau</span>
+            </div>
+            <strong id="statDraft">2</strong>
+            <small>Draft</small>
+          </article>
+          <article class="admin-stat">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon rose"><span data-icon="eye"></span></span>
+              <span class="admin-stat-trend">+18%</span>
+            </div>
+            <strong id="statViews">2.682</strong>
+            <small>Total kunjungan</small>
+          </article>
+        </section>
+
+        <div class="admin-grid">
+          <div>
+            <section class="admin-card" id="materiCard">
+              <div class="admin-card-head">
+                <div>
+                  <h2>Daftar Materi</h2>
+                  <p>Kelola konten, kategori, dan status publikasi.</p>
+                </div>
+                <button class="btn btn-primary btn-sm" type="button" data-open-add><span data-icon="plus"></span> Tambah</button>
+              </div>
+              <div class="admin-toolbar">
+                <label class="admin-search" for="lessonSearch">
+                  <span data-icon="search"></span>
+                  <input type="search" id="lessonSearch" placeholder="Cari judul atau kategori…" autocomplete="off">
+                </label>
+                <select class="select-mini" id="statusFilter" aria-label="Filter status">
+                  <option value="all">Semua status</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                  <option value="scheduled">Terjadwal</option>
+                </select>
+              </div>
+              <div class="table-scroll">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Materi</th>
+                      <th>Status</th>
+                      <th>Kunjungan</th>
+                      <th>Diperbarui</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lessonTableBody"></tbody>
+                </table>
+              </div>
+              <div class="admin-empty is-hidden" id="lessonEmpty"></div>
+            </section>
+          </div>
+
+          <div>
+            <section class="admin-card" id="pesanCard" style="margin-bottom:20px">
+              <div class="admin-card-head">
+                <div>
+                  <h2>Pesan Terbaru</h2>
+                  <p><span id="messageCount">2</span> pesan belum dibaca</p>
+                </div>
+                <a class="link-arrow" href="../kontak.html" style="font-size:10.5px">Formulir <span data-icon="arrow-up-right"></span></a>
+              </div>
+              <div class="admin-card-body">
+                <div class="side-list" id="messagesList"></div>
+              </div>
+            </section>
+
+            <section class="admin-card" style="margin-bottom:20px">
+              <div class="admin-card-head">
+                <div>
+                  <h2>Kunjungan 7 Hari</h2>
+                  <p>Ringkasan interaksi halaman.</p>
+                </div>
+                <span class="badge badge-emerald"><span data-icon="trending-up"></span> Naik</span>
+              </div>
+              <div class="admin-card-body">
+                <div class="mini-chart" id="viewsChart" aria-label="Grafik kunjungan tujuh hari terakhir"></div>
+              </div>
+            </section>
+
+            <section class="admin-card">
+              <div class="admin-card-head">
+                <div>
+                  <h2>Aksi Cepat</h2>
+                  <p>Pintasan pengelolaan.</p>
+                </div>
+              </div>
+              <div class="admin-card-body" style="display:flex;flex-direction:column;gap:7px">
+                <button class="btn btn-outline btn-sm" type="button" data-open-add style="justify-content:flex-start"><span data-icon="pencil"></span> Tulis materi baru</button>
+                <a class="btn btn-outline btn-sm" href="../laboratorium.html" style="justify-content:flex-start"><span data-icon="flask-conical"></span> Cek laboratorium</a>
+                <a class="btn btn-outline btn-sm" href="../kontak.html" style="justify-content:flex-start"><span data-icon="message-square"></span> Lihat halaman kontak</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editor modal -->
+  <div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Tambah Materi Baru</h2>
+          <p id="modalSubtitle">Lengkapi informasi dasar materi.</p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Tutup editor"><span data-icon="x"></span></button>
+      </div>
+      <form id="lessonForm" novalidate>
+        <input type="hidden" id="lessonId">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="lessonTitle">Judul materi <span class="req">*</span></label>
+            <input class="form-control" type="text" id="lessonTitle" placeholder="Misalnya: Gelombang Bunyi pada Alat Musik" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="lessonCategory">Kategori <span class="req">*</span></label>
+              <select class="form-control" id="lessonCategory" required>
+                <option value="">Pilih kategori</option>
+                <option value="Gelombang">Gelombang</option>
+                <option value="Bunyi">Bunyi</option>
+                <option value="Mekanika">Mekanika</option>
+                <option value="Termodinamika">Termodinamika</option>
+                <option value="Optik">Optik</option>
+                <option value="Listrik &amp; Magnet">Listrik &amp; Magnet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="lessonStatus">Status publikasi</label>
+              <select class="form-control" id="lessonStatus">
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+                <option value="scheduled">Terjadwal</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="lessonSummary">Ringkasan materi</label>
+            <textarea class="form-control" id="lessonSummary" placeholder="Tulis ringkasan singkat yang akan tampil di kartu modul…"></textarea>
+            <p class="form-hint">Konten lengkap dan editor LaTeX dapat dihubungkan pada tahap backend berikutnya.</p>
+          </div>
+          <label class="modal-check" for="lessonSimulation">
+            <input type="checkbox" id="lessonSimulation">
+            <span><strong>Sertakan simulasi virtual</strong>Tampilkan tombol laboratorium pada halaman materi ini.</span>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline btn-sm" type="button" data-close-modal>Batal</button>
+          <button class="btn btn-primary btn-sm" type="submit"><span data-icon="save"></span> Simpan materi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/admin.js" defer></script>
+</body>
+</html>

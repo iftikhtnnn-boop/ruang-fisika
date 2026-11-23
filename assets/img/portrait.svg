@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 640" role="img" aria-labelledby="portraitTitle portraitDesc">
+  <title id="portraitTitle">Monogram Iftikhatun Nikmah</title>
+  <desc id="portraitDesc">Kartu portrait abstrak bernuansa kosmik dengan monogram IN, orbit atom, dan garis gelombang.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="520" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101D36"/>
+      <stop offset=".55" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#082F49"/>
+    </linearGradient>
+    <linearGradient id="mono" x1="120" y1="220" x2="420" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset=".55" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 320) rotate(90) scale(260)">
+      <stop stop-color="#06B6D4" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#94A3B8" stroke-opacity=".08" fill="none"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="520" height="640" rx="32" fill="url(#bg)"/>
+  <rect width="520" height="640" rx="32" fill="url(#grid)"/>
+  <circle cx="260" cy="320" r="250" fill="url(#glow)"/>
+  <circle cx="360" cy="170" r="90" fill="#06B6D4" opacity=".12" filter="url(#soft)"/>
+  <circle cx="160" cy="480" r="100" fill="#10B981" opacity=".1" filter="url(#soft)"/>
+
+  <g stroke="#22D3EE" stroke-opacity=".3" fill="none">
+    <ellipse cx="260" cy="330" rx="210" ry="86" transform="rotate(-18 260 330)"/>
+    <ellipse cx="260" cy="330" rx="180" ry="66" transform="rotate(38 260 330)"/>
+  </g>
+  <circle cx="88" cy="246" r="4" fill="#22D3EE"/>
+  <circle cx="424" cy="406" r="5" fill="#10B981"/>
+  <circle cx="396" cy="180" r="3" fill="#67E8F9"/>
+
+  <g font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" fill="#E2E8F0">
+    <text x="44" y="66" font-size="12" letter-spacing="4" fill="#67E8F9" font-weight="700">PERSONAL PROFILE</text>
+    <text x="44" y="92" font-size="13" fill="#94A3B8">Physics Educator · Indonesia</text>
+  </g>
+
+  <text x="260" y="402" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="210" font-weight="800" fill="url(#mono)" letter-spacing="-12">IN</text>
+  <path d="M120 428c30-26 58-26 88 0s58 26 88 0 58-26 88 0" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/>
+  <path d="M120 446c30-26 58-26 88 0s58 26 88 0 58-26 88 0" stroke="#10B981" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/>
+
+  <g transform="translate(44 522)">
+    <rect width="432" height="1" fill="#334155"/>
+    <text x="0" y="38" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">Iftikhatun Nikmah, S.Pd.</text>
+    <text x="0" y="64" font-family="'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#94A3B8">Guru Fisika · Pengembang Media Ajar Interaktif</text>
+    <g transform="translate(0 84)">
+      <rect width="126" height="30" rx="15" fill="#0E7490" fill-opacity=".22" stroke="#22D3EE" stroke-opacity=".35"/>
+      <circle cx="16" cy="15" r="4" fill="#10B981"/>
+      <text x="28" y="20" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11" fill="#A5F3FC">Terbuka untuk kolaborasi</text>
+    </g>
+  </g>
+</svg>

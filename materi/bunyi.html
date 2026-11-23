@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modul Bunyi: sifat gelombang bunyi, medium, rentang pendengaran, tinggi nada, resonansi, dan Efek Doppler lengkap dengan contoh soal.">
+  <meta name="theme-color" content="#0F172A">
+  <title>Bunyi &amp; Pendengaran — Modul Fisika | Ruang Fisika</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2322D3EE' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2310B981' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2367E8F9' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23F8FAFC'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="materi">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Ruang Fisika — beranda">
+        <span class="brand-mark"><span data-icon="atom"></span></span>
+        <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="../profil.html" data-nav="profil">Profil</a>
+        <a href="../materi.html" data-nav="materi">Modul Materi</a>
+        <a href="../laboratorium.html" data-nav="lab">Laboratorium</a>
+        <a href="../kontak.html" data-nav="kontak">Hubungi Kami</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="../laboratorium.html#sound">Coba Audio <span data-icon="volume-2"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="../index.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
+    <a href="../profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a>
+    <a href="../materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
+    <a href="../laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
+    <a href="../kontak.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
+    <a class="btn btn-primary" href="../laboratorium.html#sound">Coba Generator Bunyi <span data-icon="arrow-right"></span></a>
+  </div>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span data-icon="chevron-right"></span>
+          <a href="../materi.html">Modul Materi</a><span data-icon="chevron-right"></span>
+          <span aria-current="page">Bunyi</span>
+        </div>
+        <div class="article-hero-inner">
+          <div>
+            <span class="eyebrow">Modul 02 · Bunyi</span>
+            <h1>Bunyi &amp; Pendengaran: dari getaran menjadi pengalaman.</h1>
+            <p class="lead">Bunyi adalah gelombang yang membawa informasi dan emosi. Pelajari bagaimana getaran menjadi nada, mengapa gitar bisa bergema, dan bagaimana Efek Doppler bekerja.</p>
+            <div class="article-meta-row">
+              <span><span data-icon="clock"></span> 22 menit baca</span>
+              <span><span data-icon="layers"></span> 7 sub-topik</span>
+              <span><span data-icon="graduation-cap"></span> SMA kelas XI</span>
+              <span><span data-icon="volume-2"></span> Audio interaktif</span>
+            </div>
+          </div>
+          <aside class="article-hero-card">
+            <div class="label">Setelah modul ini kamu bisa</div>
+            <ul>
+              <li><span data-icon="check"></span> Menjelaskan sifat gelombang bunyi</li>
+              <li><span data-icon="check"></span> Membedakan infra, audio, ultrasonik</li>
+              <li><span data-icon="check"></span> Menghubungkan f dengan pitch</li>
+              <li><span data-icon="check"></span> Menghitung Efek Doppler</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="container article-shell">
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-label">Daftar isi</div>
+          <nav class="toc-nav" id="tocNav" aria-label="Daftar isi modul">
+            <ul>
+              <li><a href="#bunyi-sebagai-gelombang">Bunyi sebagai gelombang</a></li>
+              <li><a href="#medium">Medium &amp; cepat rambat</a></li>
+              <li><a href="#pendengaran">Rentang pendengaran</a></li>
+              <li><a href="#pitch">Tinggi nada &amp; kuat bunyi</a></li>
+              <li><a href="#resonansi">Resonansi</a></li>
+              <li><a href="#doppler">Efek Doppler</a></li>
+              <li><a href="#rangkuman">Rangkuman &amp; kuis</a></li>
+            </ul>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-cta">
+            <span class="icon"><span data-icon="volume-2"></span></span>
+            <div>
+              <strong>Dengarkan perbedaannya</strong>
+              <small>Buka <a href="../laboratorium.html#sound">generator nada</a> dan bandingkan 100 Hz dengan 1.000 Hz.</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <article class="article-main">
+        <section id="bunyi-sebagai-gelombang" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="audio-lines"></span></span> Bunyi sebagai gelombang</h2>
+          <p>
+            Ketika kamu berbicara atau memetik gitar, sesuatu bergetar. Getaran itu mendorong partikel udara
+            di sekitarnya, menciptakan daerah <strong>rapatan</strong> (partikel lebih rapat) dan
+            <strong>renggangan</strong> (partikel lebih renggang). Pola ini merambat ke segala arah hingga
+            mencapai telingamu.
+          </p>
+          <div class="key-concept">
+            <span class="kc-icon"><span data-icon="lightbulb"></span></span>
+            <div>
+              <strong>Definisi</strong>
+              <p>Bunyi adalah <strong>gelombang longitudinal mekanik</strong> yang dihasilkan oleh benda bergetar dan merambat melalui medium material.</p>
+            </div>
+          </div>
+          <p>
+            Karena bunyi adalah gelombang longitudinal, arah getar partikel udara sejajar dengan arah rambat
+            bunyi. Ini berbeda dengan gelombang pada dawai yang arah getarnya tegak lurus arah rambat.
+          </p>
+          <h3>Tiga syarat bunyi dapat terdengar</h3>
+          <ul>
+            <li><strong>Ada sumber bunyi</strong> — benda yang bergetar.</li>
+            <li><strong>Ada medium</strong> — udara, air, atau zat padat sebagai perantara.</li>
+            <li><strong>Ada pendengar</strong> — telinga atau alat penerima dalam jangkauan frekuensi.</li>
+          </ul>
+          <div class="mascot-callout alert">
+            <div class="mascot-mini"><img src="../assets/img/mascot.svg" alt="Prof. Nikki"></div>
+            <div>
+              <span class="callout-label">Concept alert</span>
+              <p>Di ruang hampa tidak ada medium, sehingga <strong>bunyi tidak dapat merambat</strong>. Ledakan besar di luar angkasa tidak akan terdengar walau cahayanya terlihat. Yang merambat adalah getaran, bukan partikel udara itu sendiri.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="medium" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="gauge"></span></span> Medium &amp; cepat rambat bunyi</h2>
+          <p>
+            Cepat rambat bunyi bergantung pada sifat medium, terutama <strong>kekakuan</strong> dan
+            <strong>kerapatan</strong> partikelnya. Umumnya bunyi merambat paling cepat di zat padat,
+            lalu cairan, dan paling lambat di gas.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Medium</th><th>Cepat rambat (perkiraan)</th><th>Keterangan</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Udara (20 °C)</td><td><strong>343 m/s</strong></td><td>Sering dibulatkan menjadi 340 m/s.</td></tr>
+                <tr><td>Air</td><td><strong>±1.480 m/s</strong></td><td>Lebih cepat karena partikel lebih rapat.</td></tr>
+                <tr><td>Besi</td><td><strong>±5.120 m/s</strong></td><td>Sangat cepat; bunyi merambat baik di logam.</td></tr>
+                <tr><td>Ruang hampa</td><td><strong>Tidak merambat</strong></td><td>Tidak ada partikel medium.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Suhu juga memengaruhi cepat rambat bunyi di udara. Semakin tinggi suhu, partikel bergerak lebih
+            cepat sehingga bunyi merambat sedikit lebih cepat. Namun untuk soal-soal dasar, nilai
+            <code>v = 340 m/s</code> biasanya sudah cukup.
+          </p>
+          <div class="mascot-callout">
+            <div class="mascot-mini"><img src="../assets/img/mascot.svg" alt="Prof. Nikki"></div>
+            <div>
+              <span class="callout-label">Trivia</span>
+              <p>Karena bunyi merambat lebih cepat di air, suara bisa terdengar lebih jauh di bawah air. Namun telinga manusia tidak berevolusi untuk mendengar optimal di air — arah datangnya suara jadi sulit ditentukan.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="pendengaran" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="headphones"></span></span> Rentang pendengaran manusia</h2>
+          <p>
+            Telinga manusia tidak menangkap semua frekuensi. Frekuensi bunyi dibagi menjadi tiga wilayah
+            berdasarkan jangkauan pendengaran manusia.
+          </p>
+
+          <div class="range-scale">
+            <div class="range-scale-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="range-scale-labels">
+              <span><strong>Infrasonik</strong>&lt; 20 Hz</span>
+              <span><strong>Audiosonik</strong>20 Hz – 20.000 Hz</span>
+              <span><strong>Ultrasonik</strong>&gt; 20.000 Hz</span>
+            </div>
+          </div>
+
+          <div class="concept-grid">
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="waves"></span></span><strong>Infrasonik</strong></div>
+              <p>Di bawah 20 Hz. Dapat didengar gajah, paus, dan beberapa hewan lain. Contoh: getaran gempa.</p>
+            </div>
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="music"></span></span><strong>Audiosonik</strong></div>
+              <p>20 Hz – 20.000 Hz. Wilayah pendengaran manusia, dengan sensitivitas terbaik di sekitar 2–4 kHz.</p>
+            </div>
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="activity"></span></span><strong>Ultrasonik</strong></div>
+              <p>Di atas 20.000 Hz. Digunakan kelelawar untuk ekolokasi dan alat USG medis.</p>
+            </div>
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="shield-check"></span></span><strong>Jaga pendengaran</strong></div>
+              <p>Paparan bunyi di atas 85 dB dalam waktu lama dapat merusak pendengaran secara permanen.</p>
+            </div>
+          </div>
+
+          <h3>Skala desibel: seberapa kuat?</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Intensitas</th><th>Contoh</th><th>Efek</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>0 dB</td><td>Ambang pendengaran</td><td>Hampir hening</td></tr>
+                <tr><td>30 dB</td><td>Bisikan</td><td>Aman</td></tr>
+                <tr><td>60 dB</td><td>Percakapan biasa</td><td>Aman</td></tr>
+                <tr><td>90 dB</td><td>Lalu lintas padat</td><td>Risiko jika terlalu lama</td></tr>
+                <tr><td>120 dB</td><td>Konser sangat keras</td><td>Ambang rasa sakit</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="pitch" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="music"></span></span> Tinggi nada &amp; kuat bunyi</h2>
+          <p>
+            Dua bunyi bisa berbeda tanpa harus berbeda “keras”-nya. Dalam fisika, kita membedakan
+            <strong>tinggi nada (pitch)</strong> dan <strong>kuat bunyi (loudness)</strong>.
+          </p>
+
+          <div class="concept-grid">
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="audio-lines"></span></span><strong>Tinggi nada — frekuensi</strong></div>
+              <p>Semakin tinggi frekuensi, semakin tinggi nada yang terdengar. Nada A4 memiliki frekuensi 440 Hz.</p>
+            </div>
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="volume-2"></span></span><strong>Kuat bunyi — amplitudo</strong></div>
+              <p>Semakin besar amplitudo, semakin besar energi yang dibawa dan semakin keras bunyi terdengar.</p>
+            </div>
+          </div>
+
+          <div class="key-concept">
+            <span class="kc-icon"><span data-icon="info"></span></span>
+            <div>
+              <strong>Jangan tertukar</strong>
+              <p>Memperbesar volume tidak mengubah tinggi nada. Yang berubah adalah amplitudo. Sebaliknya, menaikkan frekuensi mengubah pitch tanpa harus menaikkan volume.</p>
+            </div>
+          </div>
+
+          <p>
+            Nada-nada musik tersusun dari perbandingan frekuensi. Dalam tangga nada standar, setiap oktaf
+            berarti frekuensi berlipat dua: A4 = 440 Hz, A5 = 880 Hz, A3 = 220 Hz. Telinga kita mengenali
+            pola ini sebagai nada yang “sama” pada oktaf berbeda.
+          </p>
+
+          <div class="mascot-callout">
+            <div class="mascot-mini"><img src="../assets/img/mascot.svg" alt="Prof. Nikki"></div>
+            <div>
+              <span class="callout-label">Eksperimen mendengar</span>
+              <p>Buka <a href="../laboratorium.html#sound">generator nada</a>, lalu tekan preset <strong>C4 (262 Hz)</strong> dan <strong>A4 (440 Hz)</strong>. Perhatikan: keduanya terdengar berbeda tinggi, tetapi volume bisa kamu atur terpisah.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="resonansi" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="radio"></span></span> Resonansi</h2>
+          <p>
+            Resonansi terjadi ketika sebuah benda bergetar dengan amplitudo besar karena digetarkan pada
+            <strong>frekuensi alaminya</strong>. Setiap benda memiliki frekuensi alami yang bergantung pada
+            ukuran, bentuk, dan bahan.
+          </p>
+          <div class="formula-card">
+            <div class="formula-main"><span class="var">f</span><sub>0</sub> <span class="op">=</span> <span class="frac"><span class="num">1</span><span class="den">2π</span></span> <span class="op">·</span> <span class="frac"><span class="num">1</span><span class="den"><span class="var">T</span></span></span></div>
+            <div class="formula-desc">Frekuensi alami bergantung pada sifat osilator; pada ayunan sederhana f₀ = 1/T.</div>
+          </div>
+          <h3>Contoh resonansi di sekitar kita</h3>
+          <ul>
+            <li><strong>Ayunan</strong> — dorongan kecil pada waktu yang tepat membuat ayunan makin tinggi.</li>
+            <li><strong>Alat musik</strong> — badan gitar dan kotak biola memperkuat getaran senar.</li>
+            <li><strong>Gelas kristal</strong> — suara pada frekuensi yang tepat dapat membuat gelas bergetar hebat.</li>
+            <li><strong>Jembatan</strong> — angin atau langkah serempak dapat memicu getaran besar jika mendekati frekuensi alaminya.</li>
+          </ul>
+          <div class="mascot-callout alert">
+            <div class="mascot-mini"><img src="../assets/img/mascot.svg" alt="Prof. Nikki"></div>
+            <div>
+              <span class="callout-label">Concept alert</span>
+              <p>Resonansi tidak selalu berbahaya. Pada alat musik, resonansi justru membuat suara lebih kaya. Yang perlu diwaspadai adalah resonansi tak terkendali pada struktur besar seperti jembatan atau gedung.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="doppler" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="activity"></span></span> Efek Doppler</h2>
+          <p>
+            Pernah mendengar suara ambulans berubah dari tinggi ke rendah saat melewati kamu? Itulah
+            <strong>Efek Doppler</strong>: perubahan frekuensi yang diterima pengamat karena gerak relatif
+            antara sumber bunyi dan pengamat.
+          </p>
+          <div class="key-concept">
+            <span class="kc-icon"><span data-icon="lightbulb"></span></span>
+            <div>
+              <strong>Intuisi</strong>
+              <p>Saat sumber mendekat, gelombang “terdorong” sehingga muka gelombang lebih rapat → frekuensi terdengar lebih tinggi. Saat menjauh, muka gelombang merenggang → frekuensi terdengar lebih rendah.</p>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-main"><span class="var">f</span><sub>p</sub> <span class="op">=</span> <span class="frac"><span class="num"><span class="var">v</span> ± <span class="var">v</span><sub>p</sub></span><span class="den"><span class="var">v</span> ∓ <span class="var">v</span><sub>s</sub></span></span> <span class="op">·</span> <span class="var">f</span><sub>s</sub></div>
+            <div class="formula-desc">v = cepat rambat bunyi · vₚ = kecepatan pengamat · vₛ = kecepatan sumber · fₛ = frekuensi sumber</div>
+          </div>
+
+          <p>
+            Gunakan tanda <strong>atas</strong> (v + vₚ dan v − vₛ) ketika sumber dan pengamat
+            <strong>saling mendekat</strong>. Gunakan tanda <strong>bawah</strong> (v − vₚ dan v + vₛ)
+            ketika keduanya <strong>saling menjauh</strong>. Hasilnya selalu masuk akal: mendekat → frekuensi
+            lebih tinggi, menjauh → frekuensi lebih rendah.
+          </p>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh</span> Ambulans mendekati pengamat <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Sebuah ambulans membunyikan sirene 800 Hz sambil bergerak mendekati pengamat diam dengan kecepatan 20 m/s. Jika cepat rambat bunyi 340 m/s, berapa frekuensi yang terdengar?</p>
+              <div class="step"><b>1</b><span>Diketahui: <code>fₛ = 800 Hz</code>, <code>vₛ = 20 m/s</code>, <code>vₚ = 0</code>, <code>v = 340 m/s</code>.</span></div>
+              <div class="step"><b>2</b><span>Karena saling mendekat, gunakan tanda atas pada pembilang dan bawah pada penyebut: <code>fₚ = v/(v − vₛ) × fₛ</code>.</span></div>
+              <div class="step"><b>3</b><span>Hitung: <code>fₚ = 340/(340 − 20) × 800 = 340/320 × 800</code>.</span></div>
+              <span class="answer">fₚ = 850 Hz → nada terdengar lebih tinggi</span>
+            </div>
+          </details>
+
+          <h3>Penerapan Efek Doppler</h3>
+          <ul>
+            <li><strong>Radar kecepatan</strong> — polisi lalu lintas mengukur kecepatan kendaraan dari pergeseran frekuensi.</li>
+            <li><strong>USG Doppler</strong> — dokter memantau aliran darah dalam tubuh.</li>
+            <li><strong>Astronomi</strong> — pergeseran spektrum cahaya menunjukkan bintang yang menjauh (redshift).</li>
+            <li><strong>Navigasi sonar</strong> — kapal dan kelelawar memanfaatkan pantulan gelombang untuk mendeteksi objek.</li>
+          </ul>
+        </section>
+
+        <section id="rangkuman" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="check-circle"></span></span> Rangkuman &amp; uji pemahaman</h2>
+          <div class="key-concept">
+            <span class="kc-icon"><span data-icon="notebook-pen"></span></span>
+            <div>
+              <strong>Rangkuman singkat</strong>
+              <p>Bunyi adalah gelombang longitudinal mekanik yang memerlukan medium. Frekuensi menentukan tinggi nada, amplitudo menentukan kuat bunyi. Manusia mendengar 20–20.000 Hz. Resonansi terjadi pada frekuensi alami, sedangkan Efek Doppler menjelaskan perubahan frekuensi akibat gerak relatif sumber dan pengamat.</p>
+            </div>
+          </div>
+
+          <div class="quiz-card" data-quiz>
+            <div class="quiz-head">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div><strong>Uji pemahaman</strong><small>3 soal · pilih satu jawaban yang paling tepat</small></div>
+            </div>
+
+            <div class="quiz-question" data-correct="c" data-explanation="Tepat. Bunyi memerlukan medium material; di ruang hampa tidak ada partikel yang bisa bergetar dan meneruskan gelombang.">
+              <p>1. Mengapa bunyi tidak dapat merambat di ruang hampa?</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b1" value="a"> Karena frekuensinya terlalu tinggi</label>
+                <label class="quiz-option"><input type="radio" name="b1" value="b"> Karena bunyi adalah gelombang elektromagnetik</label>
+                <label class="quiz-option"><input type="radio" name="b1" value="c"> Karena tidak ada medium material untuk meneruskan getaran</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-question" data-correct="a" data-explanation="Benar. Pitch ditentukan oleh frekuensi, sedangkan kenyaringan ditentukan oleh amplitudo. Volume dan pitch adalah dua besaran yang berbeda.">
+              <p>2. Dua nada memiliki volume sama tetapi terdengar berbeda tinggi. Perbedaan ini disebabkan oleh…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b2" value="a"> Perbedaan frekuensi</label>
+                <label class="quiz-option"><input type="radio" name="b2" value="b"> Perbedaan amplitudo</label>
+                <label class="quiz-option"><input type="radio" name="b2" value="c"> Perbedaan medium</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-question" data-correct="b" data-explanation="Tepat. Ketika sumber mendekat, muka gelombang lebih rapat sehingga frekuensi yang diterima pengamat meningkat.">
+              <p>3. Ambulans yang mendekati pengamat membuat nada sirene terdengar lebih tinggi karena…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b3" value="a"> Amplitudo gelombang bertambah besar</label>
+                <label class="quiz-option"><input type="radio" name="b3" value="b"> Frekuensi yang diterima pengamat meningkat</label>
+                <label class="quiz-option"><input type="radio" name="b3" value="c"> Cepat rambat bunyi berubah menjadi lebih besar</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa jawaban</button>
+              <button class="btn btn-outline btn-sm" type="button" data-quiz-reset><span data-icon="rotate-ccw"></span> Ulangi</button>
+              <span class="quiz-score" data-quiz-score></span>
+            </div>
+          </div>
+
+          <div class="mascot-callout">
+            <div class="mascot-mini"><img src="../assets/img/mascot.svg" alt="Prof. Nikki"></div>
+            <div>
+              <span class="callout-label">Langkah berikutnya</span>
+              <p>Uji pendengaranmu di <a href="../laboratorium.html#sound">Generator Bunyi</a>: bandingkan nada rendah dan tinggi, lalu ubah bentuk gelombang untuk merasakan perbedaan timbre. Setelah itu, coba kerjakan kembali kuis tanpa melihat catatan.</p>
+            </div>
+          </div>
+
+          <div class="article-nav">
+            <a class="article-nav-link prev" href="gelombang.html">
+              <small>Sebelumnya</small>
+              <strong>Mengenal Gelombang</strong>
+            </a>
+            <a class="article-nav-link next" href="../laboratorium.html">
+              <small>Selanjutnya</small>
+              <strong>Laboratorium Simulasi</strong>
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Ruang Fisika — beranda">
+          <span class="brand-mark"><span data-icon="atom"></span></span>
+          <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+        </a>
+        <p>Personal learning hub untuk belajar fisika dengan cara yang visual, interaktif, dan menyenangkan.</p>
+        <div class="social-row">
+          <a class="social-link" href="mailto:halo@fisikanikmah.id" aria-label="Kirim email"><span data-icon="mail"></span></a>
+          <a class="social-link" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube edukasi"><span data-icon="youtube"></span></a>
+          <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram edukasi"><span data-icon="instagram"></span></a>
+          <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><span data-icon="linkedin"></span></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-title">Jelajahi</h2>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../profil.html">Profil</a></li>
+          <li><a href="../materi.html">Modul Materi</a></li>
+          <li><a href="../laboratorium.html">Laboratorium</a></li>
+          <li><a href="../kontak.html">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Materi</h2>
+        <ul class="footer-links">
+          <li><a href="gelombang.html">Gelombang</a></li>
+          <li><a href="bunyi.html">Bunyi</a></li>
+          <li><a href="../materi.html">Mekanika — segera</a></li>
+          <li><a href="../materi.html">Termodinamika — segera</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Kontak</h2>
+        <ul class="footer-contact">
+          <li><span data-icon="mail"></span><span>halo@fisikanikmah.id</span></li>
+          <li><span data-icon="map-pin"></span><span>Indonesia · Pembelajaran daring &amp; tatap muka</span></li>
+          <li><span data-icon="clock"></span><span>Balasan dalam 1–2 hari kerja</span></li>
+        </ul>
+        <a class="btn btn-outline btn-sm mt-2" href="../admin/login.html" style="border-color: rgba(148,163,184,.25); color:#cbd5e1; background: rgba(255,255,255,.03);">
+          <span data-icon="lock"></span> Masuk Admin
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah, S.Pd. <span class="dot">●</span> Semua hak dilindungi.</span>
+      <span class="footer-made">Dibuat untuk pembelajaran yang bermakna <span data-icon="sparkles"></span></span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

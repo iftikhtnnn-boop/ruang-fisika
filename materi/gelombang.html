@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modul Gelombang: definisi, klasifikasi, besaran fisis, hubungan v = λf, dan gejala gelombang — dilengkapi contoh soal dan kuis.">
+  <meta name="theme-color" content="#0F172A">
+  <title>Mengenal Gelombang — Modul Fisika | Ruang Fisika</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2322D3EE' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2310B981' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2367E8F9' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23F8FAFC'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="materi">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Ruang Fisika — beranda">
+        <span class="brand-mark"><span data-icon="atom"></span></span>
+        <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="../profil.html" data-nav="profil">Profil</a>
+        <a href="../materi.html" data-nav="materi">Modul Materi</a>
+        <a href="../laboratorium.html" data-nav="lab">Laboratorium</a>
+        <a href="../kontak.html" data-nav="kontak">Hubungi Kami</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="../laboratorium.html">Buka Lab <span data-icon="flask-conical"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="../index.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
+    <a href="../profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a>
+    <a href="../materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
+    <a href="../laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
+    <a href="../kontak.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
+    <a class="btn btn-primary" href="../laboratorium.html">Buka Laboratorium <span data-icon="arrow-right"></span></a>
+  </div>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span data-icon="chevron-right"></span>
+          <a href="../materi.html">Modul Materi</a><span data-icon="chevron-right"></span>
+          <span aria-current="page">Gelombang</span>
+        </div>
+        <div class="article-hero-inner">
+          <div>
+            <span class="eyebrow">Modul 01 · Gelombang</span>
+            <h1>Mengenal Gelombang: dari riak air sampai cahaya.</h1>
+            <p class="lead">Gelombang adalah salah satu ide paling kuat dalam fisika. Ia menjelaskan bunyi yang kita dengar, cahaya yang kita lihat, dan sinyal yang menghubungkan dunia.</p>
+            <div class="article-meta-row">
+              <span><span data-icon="clock"></span> 18 menit baca</span>
+              <span><span data-icon="layers"></span> 6 sub-topik</span>
+              <span><span data-icon="graduation-cap"></span> SMA kelas X–XI</span>
+              <span><span data-icon="flask-conical"></span> Simulasi tersedia</span>
+            </div>
+          </div>
+          <aside class="article-hero-card">
+            <div class="label">Setelah modul ini kamu bisa</div>
+            <ul>
+              <li><span data-icon="check"></span> Menjelaskan definisi gelombang</li>
+              <li><span data-icon="check"></span> Membedakan jenis-jenis gelombang</li>
+              <li><span data-icon="check"></span> Menghitung v, λ, f, dan T</li>
+              <li><span data-icon="check"></span> Mengenali gejala gelombang</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="container article-shell">
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-label">Daftar isi</div>
+          <nav class="toc-nav" id="tocNav" aria-label="Daftar isi modul">
+            <ul>
+              <li><a href="#apa-itu">Apa itu gelombang?</a></li>
+              <li><a href="#klasifikasi">Klasifikasi gelombang</a></li>
+              <li><a href="#besaran">Besaran fisis gelombang</a></li>
+              <li><a href="#rumus">Hubungan v, λ, dan f</a></li>
+              <li><a href="#gejala">Gejala gelombang</a></li>
+              <li><a href="#rangkuman">Rangkuman &amp; kuis</a></li>
+            </ul>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-cta">
+            <span class="icon"><span data-icon="flask-conical"></span></span>
+            <div>
+              <strong>Lihat gelombangnya bergerak</strong>
+              <small>Coba <a href="../laboratorium.html">simulasi harmonik</a> dan ubah λ secara langsung.</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <article class="article-main">
+        <section id="apa-itu" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="waves"></span></span> Apa itu gelombang?</h2>
+          <p>
+            Bayangkan kamu menjatuhkan batu kecil ke permukaan air yang tenang. Riak menyebar ke segala arah,
+            tetapi air itu sendiri tidak ikut berpindah jauh — ia hanya bergerak naik-turun di tempatnya.
+            Peristiwa sederhana ini menangkap inti dari gelombang.
+          </p>
+          <div class="key-concept">
+            <span class="kc-icon"><span data-icon="lightbulb"></span></span>
+            <div>
+              <strong>Definisi</strong>
+              <p>Gelombang adalah <strong>getaran yang merambat</strong>. Gelombang memindahkan energi dari satu tempat ke tempat lain, tetapi tidak memindahkan medium secara permanen.</p>
+            </div>
+          </div>
+          <p>
+            Dalam fisika, gelombang membantu kita menjelaskan banyak hal: bunyi yang merambat melalui udara,
+            cahaya dari Matahari, sinyal Wi-Fi di rumah, hingga gelombang gempa yang tercatat oleh seismograf.
+            Semuanya memiliki pola yang bisa dipelajari dengan bahasa matematika yang sama.
+          </p>
+          <h3>Contoh gelombang di sekitar kita</h3>
+          <ul>
+            <li><strong>Riak air</strong> — gelombang permukaan yang merambat di medium air.</li>
+            <li><strong>Bunyi</strong> — getaran partikel udara yang sampai ke telinga kita.</li>
+            <li><strong>Cahaya</strong> — gelombang elektromagnetik yang bisa merambat tanpa medium.</li>
+            <li><strong>Gelombang radio dan Wi-Fi</strong> — membawa informasi melalui medan elektromagnetik.</li>
+          </ul>
+          <div class="mascot-callout">
+            <div class="mascot-mini"><img src="../assets/img/mascot.svg" alt="Prof. Nikki"></div>
+            <div>
+              <span class="callout-label">Catatan Prof. Nikki</span>
+              <p>Kunci memahami gelombang: <strong>yang merambat adalah energi dan pola getarannya</strong>, bukan materi mediumnya. Coba lihat riak air — daun di permukaan hanya naik-turun, bukan ikut mengalir ke tepi kolam.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="klasifikasi" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="layers"></span></span> Klasifikasi gelombang</h2>
+          <p>
+            Gelombang dapat dikelompokkan dengan dua cara yang paling sering dipakai: berdasarkan
+            <strong>medium perambatannya</strong> dan berdasarkan <strong>arah getar terhadap arah rambat</strong>.
+          </p>
+
+          <h3>1. Berdasarkan medium perambatan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Jenis</th><th>Contoh</th><th>Ciri utama</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Gelombang mekanik</strong></td>
+                  <td>Bunyi, riak air, gelombang pada dawai</td>
+                  <td>Memerlukan medium material untuk merambat.</td>
+                </tr>
+                <tr>
+                  <td><strong>Gelombang elektromagnetik</strong></td>
+                  <td>Cahaya, gelombang radio, sinar-X</td>
+                  <td>Tidak memerlukan medium; dapat merambat di ruang hampa.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2. Berdasarkan arah getar</h3>
+          <div class="concept-grid">
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="activity"></span></span><strong>Gelombang transversal</strong></div>
+              <p>Arah getar tegak lurus terhadap arah rambat. Contoh: gelombang pada dawai dan gelombang permukaan air.</p>
+            </div>
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="audio-lines"></span></span><strong>Gelombang longitudinal</strong></div>
+              <p>Arah getar sejajar dengan arah rambat. Terbentuk rapatan dan renggangan. Contoh: gelombang bunyi.</p>
+            </div>
+          </div>
+
+          <div class="wave-compare">
+            <figure>
+              <svg viewBox="0 0 320 110" aria-label="Ilustrasi gelombang transversal">
+                <line x1="10" y1="55" x2="310" y2="55" stroke="#cbd5e1" stroke-dasharray="4 5"/>
+                <path d="M10 55c20-38 40-38 60 0s40 38 60 0 40-38 60 0 40 38 60 0 40-38 60 0" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+                <g stroke="#10b981" stroke-width="1.5">
+                  <line x1="40" y1="20" x2="40" y2="90"/><path d="m36 26 4-6 4 6" fill="#10b981"/><path d="m36 84 4 6 4-6" fill="#10b981"/>
+                </g>
+                <line x1="70" y1="20" x2="250" y2="20" stroke="#94a3b8" stroke-dasharray="3 4"/>
+                <path d="m244 16 6 4-6 4" fill="#94a3b8"/>
+                <text x="160" y="14" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">arah rambat</text>
+              </svg>
+              <figcaption>Transversal <small>getar ⊥ rambat</small></figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 320 110" aria-label="Ilustrasi gelombang longitudinal">
+                <line x1="10" y1="55" x2="310" y2="55" stroke="#cbd5e1" stroke-dasharray="4 5"/>
+                <g fill="#22d3ee">
+                  <circle cx="28" cy="55" r="5"/><circle cx="48" cy="55" r="5"/><circle cx="66" cy="55" r="5"/>
+                  <circle cx="100" cy="55" r="5"/><circle cx="122" cy="55" r="5"/><circle cx="146" cy="55" r="5"/>
+                  <circle cx="184" cy="55" r="5"/><circle cx="206" cy="55" r="5"/><circle cx="230" cy="55" r="5"/>
+                  <circle cx="264" cy="55" r="5"/><circle cx="284" cy="55" r="5"/><circle cx="302" cy="55" r="5"/>
+                </g>
+                <g stroke="#10b981" stroke-width="1.5">
+                  <path d="M56 78h50" stroke-dasharray="3 3"/><path d="M112 74v8"/><path d="M144 74v8"/>
+                  <text x="100" y="92" fill="#047857" font-family="monospace" font-size="8" text-anchor="middle">rapatan</text>
+                </g>
+                <path d="m244 16 6 4-6 4" fill="#94a3b8"/>
+                <line x1="70" y1="20" x2="250" y2="20" stroke="#94a3b8" stroke-dasharray="3 4"/>
+                <text x="160" y="14" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">arah rambat</text>
+              </svg>
+              <figcaption>Longitudinal <small>getar ∥ rambat</small></figcaption>
+            </figure>
+          </div>
+
+          <div class="mascot-callout alert">
+            <div class="mascot-mini"><img src="../assets/img/mascot.svg" alt="Prof. Nikki"></div>
+            <div>
+              <span class="callout-label">Concept alert</span>
+              <p>Jangan tertukar: <strong>transversal</strong> berarti getaran <em>tegak lurus</em> arah rambat, sedangkan <strong>longitudinal</strong> berarti getaran <em>sejajar</em> arah rambat. Bunyi adalah contoh longitudinal, bukan transversal.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="besaran" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="ruler"></span></span> Besaran fisis gelombang</h2>
+          <p>
+            Untuk mendeskripsikan gelombang secara kuantitatif, kita menggunakan lima besaran utama.
+            Pahami maknanya sebelum menghafal rumusnya.
+          </p>
+
+          <div class="variable-grid">
+            <div class="variable-card">
+              <span class="variable-symbol">A</span>
+              <div><strong>Amplitudo</strong><p>Simpangan maksimum dari posisi setimbang. Satuan meter (m). Menentukan tinggi gelombang.</p></div>
+            </div>
+            <div class="variable-card">
+              <span class="variable-symbol">T</span>
+              <div><strong>Periode</strong><p>Waktu yang dibutuhkan untuk satu getaran penuh. Satuan sekon (s).</p></div>
+            </div>
+            <div class="variable-card">
+              <span class="variable-symbol">f</span>
+              <div><strong>Frekuensi</strong><p>Jumlah getaran per sekon. Satuan hertz (Hz). <code>f = 1/T</code>.</p></div>
+            </div>
+            <div class="variable-card">
+              <span class="variable-symbol">λ</span>
+              <div><strong>Panjang gelombang</strong><p>Jarak satu siklus penuh, misalnya puncak ke puncak. Satuan meter (m).</p></div>
+            </div>
+            <div class="variable-card">
+              <span class="variable-symbol">v</span>
+              <div><strong>Cepat rambat</strong><p>Jarak yang ditempuh gelombang per satuan waktu. Satuan m/s.</p></div>
+            </div>
+            <div class="variable-card">
+              <span class="variable-symbol">y</span>
+              <div><strong>Simpangan</strong><p>Posisi partikel medium terhadap titik setimbang pada waktu tertentu. Satuan meter (m).</p></div>
+            </div>
+          </div>
+
+          <p>
+            Amplitudo dan frekuensi adalah dua sifat yang <strong>saling independen</strong>. Kamu bisa membuat
+            gelombang tinggi dengan frekuensi rendah, atau gelombang rendah dengan frekuensi tinggi. Memahami
+            perbedaan ini penting saat mengatur simulasi di laboratorium.
+          </p>
+
+          <div class="formula-card">
+            <div class="formula-main"><span class="var">f</span> <span class="op">=</span> <span class="frac"><span class="num">1</span><span class="den"><span class="var">T</span></span></span> <span class="op">dan</span> <span class="var">T</span> <span class="op">=</span> <span class="frac"><span class="num">1</span><span class="den"><span class="var">f</span></span></span></div>
+            <div class="formula-desc">Frekuensi dan periode berbanding terbalik. Satuan f adalah Hz, T adalah sekon.</div>
+          </div>
+        </section>
+
+        <section id="rumus" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="gauge"></span></span> Hubungan v, λ, dan f</h2>
+          <p>
+            Ketiga besaran ini dihubungkan oleh satu persamaan yang sangat penting. Jika gelombang menempuh
+            satu panjang gelombang λ dalam satu periode T, maka cepat rambatnya adalah λ/T. Karena f = 1/T,
+            kita mendapatkan hubungan berikut.
+          </p>
+
+          <div class="formula-card">
+            <div class="formula-main"><span class="var">v</span> <span class="op">=</span> <span class="var">λ</span> <span class="op">·</span> <span class="var">f</span></div>
+            <div class="formula-desc">v = cepat rambat (m/s) · λ = panjang gelombang (m) · f = frekuensi (Hz)</div>
+          </div>
+
+          <p>
+            Persamaan ini memberi tiga cara pandang. Jika cepat rambat tetap (misalnya bunyi di udara),
+            menaikkan frekuensi akan <strong>memperpendek panjang gelombang</strong>. Sebaliknya, medium yang
+            lebih rapat dapat menaikkan cepat rambat dan memperpanjang λ pada frekuensi yang sama.
+          </p>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 1</span> Gelombang dengan f = 5 Hz dan λ = 0,4 m <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Sebuah gelombang transversal memiliki frekuensi 5 Hz dan panjang gelombang 0,4 m. Berapa cepat rambatnya?</p>
+              <div class="step"><b>1</b><span>Tulis yang diketahui: <code>f = 5 Hz</code>, <code>λ = 0,4 m</code>.</span></div>
+              <div class="step"><b>2</b><span>Gunakan rumus: <code>v = λ · f</code>.</span></div>
+              <div class="step"><b>3</b><span>Hitung: <code>v = 0,4 × 5 = 2 m/s</code>.</span></div>
+              <span class="answer">v = 2 m/s</span>
+            </div>
+          </details>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 2</span> Menghitung panjang gelombang dari v dan f <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Bunyi merambat di udara dengan cepat rambat 340 m/s pada frekuensi 680 Hz. Berapa panjang gelombangnya?</p>
+              <div class="step"><b>1</b><span>Susun ulang rumus: <code>λ = v / f</code>.</span></div>
+              <div class="step"><b>2</b><span>Substitusi: <code>λ = 340 / 680</code>.</span></div>
+              <div class="step"><b>3</b><span>Hitung: <code>λ = 0,5 m</code>.</span></div>
+              <span class="answer">λ = 0,5 m</span>
+            </div>
+          </details>
+
+          <div class="mascot-callout">
+            <div class="mascot-mini"><img src="../assets/img/mascot.svg" alt="Prof. Nikki"></div>
+            <div>
+              <span class="callout-label">Tips rumus cepat</span>
+              <p>Gunakan segitiga rumus: taruh <strong>v</strong> di atas, <strong>λ</strong> dan <strong>f</strong> di bawah. Tutup besaran yang dicari — jika menutup v, hasilnya λ × f; jika menutup λ, hasilnya v ÷ f. Praktis untuk memeriksa pekerjaanmu.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="gejala" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="compass"></span></span> Gejala gelombang</h2>
+          <p>
+            Ketika gelombang bertemu batas medium atau gelombang lain, ia menunjukkan perilaku khas.
+            Empat gejala berikut menjadi dasar banyak teknologi, dari kacamata hingga serat optik.
+          </p>
+
+          <div class="concept-grid">
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="rotate-ccw"></span></span><strong>Pemantulan</strong></div>
+              <p>Gelombang membalik arah saat mengenai bidang batas. Contoh: gema dan pantulan cahaya pada cermin.</p>
+            </div>
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="compass"></span></span><strong>Pembiasan</strong></div>
+              <p>Gelombang berbelok saat masuk ke medium dengan cepat rambat berbeda. Contoh: sedotan tampak bengkok di air.</p>
+            </div>
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="waves"></span></span><strong>Difraksi</strong></div>
+              <p>Gelombang melentur saat melewati celah atau penghalang. Contoh: suara terdengar walau terhalang dinding.</p>
+            </div>
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="activity"></span></span><strong>Interferensi</strong></div>
+              <p>Dua gelombang bertemu dan saling memperkuat atau memperlemah. Contoh: warna pada gelembung sabun.</p>
+            </div>
+          </div>
+
+          <h3>Interferensi konstruktif dan destruktif</h3>
+          <p>
+            Jika dua puncak gelombang bertemu, simpangannya saling menambah sehingga terbentuk puncak yang
+            lebih tinggi. Ini disebut <strong>interferensi konstruktif</strong>. Sebaliknya, jika puncak bertemu
+            lembah, keduanya saling meniadakan — <strong>interferensi destruktif</strong>.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Gejala</th><th>Yang terjadi</th><th>Contoh sehari-hari</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Pemantulan</strong></td><td>Arah gelombang berbalik</td><td>Gema di ruang kosong, cermin</td></tr>
+                <tr><td><strong>Pembiasan</strong></td><td>Arah gelombang berbelok</td><td>Sedotan di gelas berisi air</td></tr>
+                <tr><td><strong>Difraksi</strong></td><td>Gelombang melentur di celah</td><td>Suara dari balik pintu</td></tr>
+                <tr><td><strong>Interferensi</strong></td><td>Superposisi dua gelombang</td><td>Warna pelangi pada gelembung</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="rangkuman" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="check-circle"></span></span> Rangkuman &amp; uji pemahaman</h2>
+          <div class="key-concept">
+            <span class="kc-icon"><span data-icon="notebook-pen"></span></span>
+            <div>
+              <strong>Rangkuman singkat</strong>
+              <p>Gelombang memindahkan energi tanpa memindahkan medium secara permanen. Gelombang diklasifikasikan berdasarkan medium dan arah getar. Besaran utamanya adalah A, T, f, λ, dan v, dengan hubungan <code>v = λ · f</code> serta <code>f = 1/T</code>. Gejala gelombang meliputi pemantulan, pembiasan, difraksi, dan interferensi.</p>
+            </div>
+          </div>
+
+          <div class="quiz-card" data-quiz>
+            <div class="quiz-head">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div><strong>Uji pemahaman</strong><small>3 soal · pilih satu jawaban yang paling tepat</small></div>
+            </div>
+
+            <div class="quiz-question" data-correct="b" data-explanation="Tepat! Gelombang bunyi adalah gelombang longitudinal karena arah getar partikel udara sejajar dengan arah rambat.">
+              <p>1. Gelombang bunyi termasuk jenis gelombang…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="g1" value="a"> Transversal, karena getarannya tegak lurus arah rambat</label>
+                <label class="quiz-option"><input type="radio" name="g1" value="b"> Longitudinal, karena getarannya sejajar arah rambat</label>
+                <label class="quiz-option"><input type="radio" name="g1" value="c"> Elektromagnetik, karena tidak butuh medium</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-question" data-correct="c" data-explanation="Benar. λ = v / f = 340 / 170 = 2 m. Jika frekuensi naik dan v tetap, panjang gelombang memendek.">
+              <p>2. Bunyi dengan v = 340 m/s dan f = 170 Hz memiliki panjang gelombang…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="g2" value="a"> 0,5 m</label>
+                <label class="quiz-option"><input type="radio" name="g2" value="b"> 1,0 m</label>
+                <label class="quiz-option"><input type="radio" name="g2" value="c"> 2,0 m</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-question" data-correct="a" data-explanation="Tepat. Amplitudo menentukan tinggi simpangan, sedangkan frekuensi menentukan rapat-renggang gelombang per satuan waktu.">
+              <p>3. Jika amplitudo gelombang diperbesar tanpa mengubah frekuensi, yang berubah adalah…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="g3" value="a"> Tinggi simpangan gelombang</label>
+                <label class="quiz-option"><input type="radio" name="g3" value="b"> Panjang gelombang</label>
+                <label class="quiz-option"><input type="radio" name="g3" value="c"> Cepat rambat gelombang</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa jawaban</button>
+              <button class="btn btn-outline btn-sm" type="button" data-quiz-reset><span data-icon="rotate-ccw"></span> Ulangi</button>
+              <span class="quiz-score" data-quiz-score></span>
+            </div>
+          </div>
+
+          <div class="mascot-callout">
+            <div class="mascot-mini"><img src="../assets/img/mascot.svg" alt="Prof. Nikki"></div>
+            <div>
+              <span class="callout-label">Langkah berikutnya</span>
+              <p>Sudah paham dasar gelombang? Saatnya membuka <a href="../laboratorium.html">Laboratorium Virtual</a> dan mengubah amplitudo, frekuensi, serta cepat rambat secara langsung. Setelah itu, lanjut ke modul <a href="bunyi.html">Bunyi &amp; Pendengaran</a>.</p>
+            </div>
+          </div>
+
+          <div class="article-nav">
+            <a class="article-nav-link prev" href="../materi.html">
+              <small>Kembali</small>
+              <strong>Katalog Modul Materi</strong>
+            </a>
+            <a class="article-nav-link next" href="bunyi.html">
+              <small>Selanjutnya</small>
+              <strong>Bunyi &amp; Pendengaran</strong>
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Ruang Fisika — beranda">
+          <span class="brand-mark"><span data-icon="atom"></span></span>
+          <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+        </a>
+        <p>Personal learning hub untuk belajar fisika dengan cara yang visual, interaktif, dan menyenangkan.</p>
+        <div class="social-row">
+          <a class="social-link" href="mailto:halo@fisikanikmah.id" aria-label="Kirim email"><span data-icon="mail"></span></a>
+          <a class="social-link" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube edukasi"><span data-icon="youtube"></span></a>
+          <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram edukasi"><span data-icon="instagram"></span></a>
+          <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><span data-icon="linkedin"></span></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-title">Jelajahi</h2>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../profil.html">Profil</a></li>
+          <li><a href="../materi.html">Modul Materi</a></li>
+          <li><a href="../laboratorium.html">Laboratorium</a></li>
+          <li><a href="../kontak.html">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Materi</h2>
+        <ul class="footer-links">
+          <li><a href="gelombang.html">Gelombang</a></li>
+          <li><a href="bunyi.html">Bunyi</a></li>
+          <li><a href="../materi.html">Mekanika — segera</a></li>
+          <li><a href="../materi.html">Termodinamika — segera</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Kontak</h2>
+        <ul class="footer-contact">
+          <li><span data-icon="mail"></span><span>halo@fisikanikmah.id</span></li>
+          <li><span data-icon="map-pin"></span><span>Indonesia · Pembelajaran daring &amp; tatap muka</span></li>
+          <li><span data-icon="clock"></span><span>Balasan dalam 1–2 hari kerja</span></li>
+        </ul>
+        <a class="btn btn-outline btn-sm mt-2" href="../admin/login.html" style="border-color: rgba(148,163,184,.25); color:#cbd5e1; background: rgba(255,255,255,.03);">
+          <span data-icon="lock"></span> Masuk Admin
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah, S.Pd. <span class="dot">●</span> Semua hak dilindungi.</span>
+      <span class="footer-made">Dibuat untuk pembelajaran yang bermakna <span data-icon="sparkles"></span></span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

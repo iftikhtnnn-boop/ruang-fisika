@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Katalog modul materi fisika Ruang Fisika — Gelombang, Bunyi, Mekanika, Termodinamika, dan topik sains lainnya.">
+  <meta name="theme-color" content="#0F172A">
+  <title>Modul Materi — Ruang Fisika</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2322D3EE' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2310B981' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2367E8F9' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23F8FAFC'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="materi">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ruang Fisika — beranda">
+        <span class="brand-mark"><span data-icon="atom"></span></span>
+        <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="profil.html" data-nav="profil">Profil</a>
+        <a href="materi.html" data-nav="materi">Modul Materi</a>
+        <a href="laboratorium.html" data-nav="lab">Laboratorium</a>
+        <a href="kontak.html" data-nav="kontak">Hubungi Kami</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
+    <a href="profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a>
+    <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
+    <a href="laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
+    <a href="kontak.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
+    <a class="btn btn-primary" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
+  </div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a><span data-icon="chevron-right"></span><span aria-current="page">Modul Materi</span>
+        </div>
+        <span class="eyebrow">Pustaka belajar</span>
+        <h1>Modul materi fisika, tersusun rapi dan siap dijelajahi.</h1>
+        <p class="lead">Setiap modul memadukan penjelasan konsep, contoh soal, tips dari Prof. Nikki, dan simulasi interaktif bila relevan.</p>
+        <div class="page-hero-meta">
+          <span class="badge badge-dark"><span data-icon="book-open"></span> 2 modul tersedia</span>
+          <span class="badge badge-dark"><span data-icon="flask-conical"></span> 2 simulasi interaktif</span>
+          <span class="badge badge-dark"><span data-icon="sparkles"></span> Materi baru setiap bulan</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-page">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="filter-chips" role="group" aria-label="Filter kategori materi">
+            <button class="chip is-active" type="button" data-filter="all"><span data-icon="layers"></span> Semua</button>
+            <button class="chip" type="button" data-filter="gelombang"><span data-icon="waves"></span> Gelombang</button>
+            <button class="chip" type="button" data-filter="bunyi"><span data-icon="audio-lines"></span> Bunyi</button>
+            <button class="chip" type="button" data-filter="mekanika"><span data-icon="gauge"></span> Mekanika</button>
+            <button class="chip" type="button" data-filter="termodinamika"><span data-icon="thermometer"></span> Termodinamika</button>
+          </div>
+          <label class="search-field" for="catalogSearch">
+            <span data-icon="search"></span>
+            <input type="search" id="catalogSearch" placeholder="Cari materi, konsep, atau rumus…" autocomplete="off">
+          </label>
+        </div>
+
+        <p class="catalog-count">Menampilkan <strong data-catalog-count>6</strong> modul materi</p>
+
+        <div class="catalog-grid" data-catalog-grid>
+          <article class="lesson-card reveal" data-category="gelombang" data-title="Gelombang konsep dasar besaran fisis amplitudo frekuensi periode panjang gelombang cepat rambat">
+            <div class="lesson-cover cover-wave">
+              <span class="cover-badge">Gelombang</span>
+              <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke-linecap="round">
+                  <path d="M-20 110c40-70 80-70 120 0s80 70 120 0 80-70 120 0 80 70 120 0 80-70 120 0" stroke="rgba(34,211,238,.2)" stroke-width="2"/>
+                  <path d="M-20 90c40-70 80-70 120 0s80 70 120 0 80-70 120 0 80 70 120 0 80-70 120 0" stroke="#22D3EE" stroke-width="3.2"/>
+                </g>
+              </svg>
+              <span class="cover-index">01</span>
+            </div>
+            <div class="lesson-body">
+              <div class="lesson-meta">
+                <span><span data-icon="clock"></span> 18 menit</span>
+                <span><span data-icon="layers"></span> 6 sub-topik</span>
+                <span><span data-icon="graduation-cap"></span> SMA</span>
+              </div>
+              <h3>Mengenal Gelombang</h3>
+              <p>Definisi, klasifikasi, besaran fisis, hingga gejala pemantulan, pembiasan, difraksi, dan interferensi.</p>
+              <div class="lesson-foot">
+                <span class="badge badge-emerald"><span data-icon="flask-conical"></span> Simulasi</span>
+                <a class="link-arrow" href="materi/gelombang.html">Pelajari <span data-icon="arrow-right"></span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-card reveal" data-category="bunyi" data-title="bunyi pendengaran infrasonik audiosonik ultrasonik tinggi nada resonansi efek doppler">
+            <div class="lesson-cover cover-sound">
+              <span class="cover-badge">Bunyi</span>
+              <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke-linecap="round">
+                  <circle cx="110" cy="100" r="24" stroke="rgba(52,211,153,.7)" stroke-width="3"/>
+                  <circle cx="110" cy="100" r="52" stroke="rgba(52,211,153,.42)" stroke-width="2.5"/>
+                  <circle cx="110" cy="100" r="82" stroke="rgba(52,211,153,.25)" stroke-width="2"/>
+                  <circle cx="110" cy="100" r="114" stroke="rgba(52,211,153,.13)" stroke-width="2"/>
+                </g>
+                <g stroke="#34D399" stroke-linecap="round" stroke-width="3">
+                  <path d="M300 100h22M330 78v44M346 62v76M362 82v36M378 54v92M394 86v28M410 66v68M426 88v24M442 72v56M458 92v16"/>
+                </g>
+              </svg>
+              <span class="cover-index">02</span>
+            </div>
+            <div class="lesson-body">
+              <div class="lesson-meta">
+                <span><span data-icon="clock"></span> 22 menit</span>
+                <span><span data-icon="layers"></span> 5 sub-topik</span>
+                <span><span data-icon="graduation-cap"></span> SMA</span>
+              </div>
+              <h3>Bunyi &amp; Pendengaran</h3>
+              <p>Sifat gelombang bunyi, tinggi nada, kuat bunyi, resonansi, dan Efek Doppler dalam keseharian.</p>
+              <div class="lesson-foot">
+                <span class="badge badge-emerald"><span data-icon="volume-2"></span> Audio</span>
+                <a class="link-arrow" href="materi/bunyi.html">Pelajari <span data-icon="arrow-right"></span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-card reveal" data-category="gelombang" data-title="gelombang berdiri dawai nada dasar nada atas simpul perut">
+            <div class="lesson-cover cover-wave">
+              <span class="cover-badge">Gelombang</span>
+              <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" opacity=".6">
+                  <path d="M80 100c30-55 60-55 90 0s60 55 90 0 60-55 90 0 60 55 90 0 60-55 90 0"/>
+                  <path d="M80 100c30 55 60 55 90 0s60-55 90 0 60 55 90 0 60-55 90 0 60 55 90 0" opacity=".35"/>
+                </g>
+                <g fill="#67E8F9"><circle cx="80" cy="100" r="3.5"/><circle cx="170" cy="100" r="3.5"/><circle cx="260" cy="100" r="3.5"/><circle cx="350" cy="100" r="3.5"/><circle cx="440" cy="100" r="3.5"/><circle cx="530" cy="100" r="3.5"/></g>
+              </svg>
+              <span class="cover-index">03</span>
+            </div>
+            <div class="lesson-body">
+              <div class="lesson-meta">
+                <span><span data-icon="clock"></span> 15 menit</span>
+                <span><span data-icon="layers"></span> 4 sub-topik</span>
+                <span><span data-icon="graduation-cap"></span> SMA</span>
+              </div>
+              <h3>Gelombang Berdiri pada Dawai</h3>
+              <p>Pola simpul dan perut, hubungan nada dasar dengan nada atas, serta penerapannya pada alat musik gesek.</p>
+              <div class="lesson-foot">
+                <span class="badge badge-amber"><span data-icon="clock"></span> Segera hadir</span>
+                <a class="link-arrow" href="kontak.html" style="color:var(--slate-500)">Beri tahu saya <span data-icon="arrow-right"></span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-card" data-category="bunyi" data-title="efek doppler frekuensi sumber pengamat ambulans rumus">
+            <div class="lesson-cover cover-sound">
+              <span class="cover-badge">Bunyi</span>
+              <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke="#34D399" stroke-linecap="round">
+                  <path d="M60 100h110" stroke-dasharray="6 8" stroke-width="2"/>
+                  <path d="M170 100h130" stroke-width="3"/>
+                  <path d="M300 100h140" stroke-dasharray="6 8" stroke-width="2"/>
+                  <path d="m420 70 40 30-40 30" stroke-width="3"/>
+                </g>
+                <g fill="#A7F3D0"><circle cx="170" cy="100" r="7"/><circle cx="300" cy="100" r="4"/><circle cx="440" cy="100" r="6" opacity=".7"/></g>
+                <g stroke="#34D399" stroke-width="2" opacity=".5"><path d="M190 70a40 40 0 0 1 0 60"/><path d="M208 58a62 62 0 0 1 0 84"/></g>
+              </svg>
+              <span class="cover-index">04</span>
+            </div>
+            <div class="lesson-body">
+              <div class="lesson-meta">
+                <span><span data-icon="clock"></span> 12 menit</span>
+                <span><span data-icon="layers"></span> 3 sub-topik</span>
+                <span><span data-icon="graduation-cap"></span> SMA</span>
+              </div>
+              <h3>Efek Doppler &amp; Penerapannya</h3>
+              <p>Mengapa suara ambulans berubah saat mendekat? Bedah rumus dan contoh soal efek Doppler.</p>
+              <div class="lesson-foot">
+                <span class="badge badge-amber"><span data-icon="clock"></span> Segera hadir</span>
+                <a class="link-arrow" href="kontak.html" style="color:var(--slate-500)">Beri tahu saya <span data-icon="arrow-right"></span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-card" data-category="mekanika" data-title="hukum newton gerak gaya mekanika">
+            <div class="lesson-cover cover-mech">
+              <span class="cover-badge">Mekanika</span>
+              <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke="rgba(245,158,11,.6)" stroke-width="2.5">
+                  <path d="M120 150h360" stroke-dasharray="5 7"/>
+                  <rect x="210" y="86" width="86" height="64" rx="8" stroke="#FBBF24"/>
+                  <path d="M296 118h80" stroke="#FBBF24"/>
+                  <path d="m376 118-16-10v20z" fill="#FBBF24" stroke="none"/>
+                  <circle cx="232" cy="158" r="12" stroke="#FBBF24"/>
+                  <circle cx="274" cy="158" r="12" stroke="#FBBF24"/>
+                </g>
+                <text x="330" y="102" fill="#FDE68A" font-family="monospace" font-size="13">F = m · a</text>
+              </svg>
+              <span class="cover-index">05</span>
+            </div>
+            <div class="lesson-body">
+              <div class="lesson-meta">
+                <span><span data-icon="clock"></span> —</span>
+                <span><span data-icon="layers"></span> 6 sub-topik</span>
+                <span><span data-icon="graduation-cap"></span> SMA</span>
+              </div>
+              <h3>Hukum Newton &amp; Gerak</h3>
+              <p>Gaya, massa, dan percepatan: fondasi mekanika klasik yang menjelaskan hampir semua gerak di sekitar kita.</p>
+              <div class="lesson-foot">
+                <span class="badge badge-slate"><span data-icon="clock"></span> Dalam penulisan</span>
+                <span class="link-arrow" style="color:var(--slate-400)">Segera <span data-icon="arrow-right"></span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-card" data-category="termodinamika" data-title="suhu kalor termodinamika perpindahan panas">
+            <div class="lesson-cover cover-thermo">
+              <span class="cover-badge">Termodinamika</span>
+              <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke="rgba(244,63,94,.55)" stroke-width="2.5">
+                  <path d="M180 60v72a34 34 0 1 0 34 0V60a17 17 0 0 0-34 0z" stroke="#FB7185"/>
+                  <path d="M197 78v70" stroke="#FB7185"/>
+                  <circle cx="197" cy="150" r="16" fill="rgba(244,63,94,.35)" stroke="none"/>
+                  <path d="M270 90c22-14 44 14 66 0s44 14 66 0 44 14 66 0" stroke="#FB7185" opacity=".7"/>
+                  <path d="M270 120c22-14 44 14 66 0s44 14 66 0 44 14 66 0" opacity=".45"/>
+                </g>
+              </svg>
+              <span class="cover-index">06</span>
+            </div>
+            <div class="lesson-body">
+              <div class="lesson-meta">
+                <span><span data-icon="clock"></span> —</span>
+                <span><span data-icon="layers"></span> 5 sub-topik</span>
+                <span><span data-icon="graduation-cap"></span> SMA</span>
+              </div>
+              <h3>Suhu, Kalor &amp; Energi</h3>
+              <p>Dari secangkir teh hangat hingga mesin kalor: bagaimana energi berpindah dan berubah bentuk.</p>
+              <div class="lesson-foot">
+                <span class="badge badge-slate"><span data-icon="clock"></span> Dalam penulisan</span>
+                <span class="link-arrow" style="color:var(--slate-400)">Segera <span data-icon="arrow-right"></span></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="catalog-empty" data-catalog-empty>
+          <span data-icon="search"></span>
+          <p><strong>Belum ada materi yang cocok.</strong><br>Coba kata kunci lain atau pilih kategori “Semua”.</p>
+        </div>
+
+        <div class="mt-5" style="padding: 24px; border-radius: 20px; background: linear-gradient(110deg, rgba(6,182,212,.07), rgba(16,185,129,.035)); border: 1px solid rgba(6,182,212,.16); display:flex; gap:16px; align-items:flex-start;">
+          <span style="display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--navy-900);color:var(--cyan-light);flex:none;"><span data-icon="lightbulb"></span></span>
+          <div>
+            <h3 style="font-size:14px;margin-bottom:3px">Urutan belajar yang disarankan</h3>
+            <p style="font-size:12.5px;line-height:1.7;color:var(--slate-500)">Mulai dari <strong>Mengenal Gelombang</strong> untuk memahami besaran dasar, lanjut ke <strong>Bunyi &amp; Pendengaran</strong>, lalu tutup dengan eksperimen di <a href="laboratorium.html" style="color:#0891b2;font-weight:600">Laboratorium Virtual</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Ruang Fisika — beranda">
+          <span class="brand-mark"><span data-icon="atom"></span></span>
+          <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+        </a>
+        <p>Personal learning hub untuk belajar fisika dengan cara yang visual, interaktif, dan menyenangkan.</p>
+        <div class="social-row">
+          <a class="social-link" href="mailto:halo@fisikanikmah.id" aria-label="Kirim email"><span data-icon="mail"></span></a>
+          <a class="social-link" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube edukasi"><span data-icon="youtube"></span></a>
+          <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram edukasi"><span data-icon="instagram"></span></a>
+          <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><span data-icon="linkedin"></span></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-title">Jelajahi</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="materi.html">Modul Materi</a></li>
+          <li><a href="laboratorium.html">Laboratorium</a></li>
+          <li><a href="kontak.html">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Materi</h2>
+        <ul class="footer-links">
+          <li><a href="materi/gelombang.html">Gelombang</a></li>
+          <li><a href="materi/bunyi.html">Bunyi</a></li>
+          <li><a href="materi.html">Mekanika — segera</a></li>
+          <li><a href="materi.html">Termodinamika — segera</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Kontak</h2>
+        <ul class="footer-contact">
+          <li><span data-icon="mail"></span><span>halo@fisikanikmah.id</span></li>
+          <li><span data-icon="map-pin"></span><span>Indonesia · Pembelajaran daring &amp; tatap muka</span></li>
+          <li><span data-icon="clock"></span><span>Balasan dalam 1–2 hari kerja</span></li>
+        </ul>
+        <a class="btn btn-outline btn-sm mt-2" href="admin/login.html" style="border-color: rgba(148,163,184,.25); color:#cbd5e1; background: rgba(255,255,255,.03);">
+          <span data-icon="lock"></span> Masuk Admin
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah, S.Pd. <span class="dot">●</span> Semua hak dilindungi.</span>
+      <span class="footer-made">Dibuat untuk pembelajaran yang bermakna <span data-icon="sparkles"></span></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

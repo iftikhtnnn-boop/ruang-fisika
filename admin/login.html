@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Masuk ke dashboard admin Ruang Fisika untuk mengelola modul materi.">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Masuk Admin — Ruang Fisika</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2322D3EE' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2310B981' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2367E8F9' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23F8FAFC'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="admin-body">
+  <main class="login-page">
+    <section class="login-visual" aria-hidden="true">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"><span data-icon="atom"></span></span>
+        <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+      </a>
+
+      <div class="login-visual-content">
+        <span class="eyebrow">Content Management System</span>
+        <h1>Kelola materi fisika, tanpa perlu coding.</h1>
+        <p>Tambah modul, perbarui konten, atur status publikasi, dan baca pesan masuk — semuanya dari satu dashboard yang sederhana.</p>
+
+        <div class="login-wave">
+          <svg viewBox="0 0 460 120" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="loginWaveGrad" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22D3EE"/><stop offset="1" stop-color="#10B981"/>
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(148,163,184,.13)"><path d="M0 30h460M0 60h460M0 90h460"/></g>
+            <path d="M0 60c28-40 57-40 86 0s57 40 86 0 57-40 86 0 57 40 86 0 57-40 86 0 57 40 86 0" stroke="url(#loginWaveGrad)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M0 78c28-26 57-26 86 0s57 26 86 0 57-26 86 0 57 26 86 0 57-26 86 0 57 26 86 0" stroke="rgba(34,211,238,.28)" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="86" cy="20" r="3" fill="#67E8F9"/>
+            <circle cx="344" cy="92" r="2.5" fill="#34D399"/>
+          </svg>
+        </div>
+
+        <ul class="login-points">
+          <li><span data-icon="check-circle"></span> Editor materi dengan status Draft &amp; Published</li>
+          <li><span data-icon="check-circle"></span> Kelola simulasi virtual di setiap modul</li>
+          <li><span data-icon="check-circle"></span> Pesan masuk dari formulir kontak</li>
+        </ul>
+      </div>
+
+      <p class="login-visual-foot">© <span data-year>2026</span> Ruang Fisika · Prototipe antarmuka CMS</p>
+    </section>
+
+    <section class="login-form-side">
+      <div class="login-card">
+        <span class="login-kicker"><span data-icon="lock"></span> Area terbatas</span>
+        <h2>Selamat datang kembali.</h2>
+        <p>Masuk untuk mengelola modul dan pesan di Ruang Fisika.</p>
+
+        <div class="login-error" id="loginError" role="alert">
+          <span data-icon="alert-triangle"></span>
+          <span>Email atau kata sandi tidak cocok.</span>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Alamat email</label>
+            <div class="input-icon-wrap">
+              <span data-icon="mail"></span>
+              <input class="form-control" type="email" id="loginEmail" name="email" placeholder="admin@fisikanikmah.id" autocomplete="username" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Kata sandi</label>
+            <div class="input-icon-wrap">
+              <span data-icon="key-round"></span>
+              <input class="form-control" type="password" id="loginPassword" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" id="passwordToggle" aria-label="Tampilkan kata sandi">
+                <span data-icon="eye"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-row">
+            <label><input type="checkbox" name="remember" checked> Ingat saya</label>
+            <a href="mailto:halo@fisikanikmah.id?subject=Lupa%20kata%20sandi%20admin">Lupa kata sandi?</a>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">
+            <span data-icon="log-out"></span>
+            Masuk ke dashboard
+          </button>
+        </form>
+
+        <div class="demo-box">
+          <strong>Akun demo prototipe</strong>
+          Email: <code>admin@fisikanikmah.id</code><br>
+          Kata sandi: <code>fisika2026</code><br>
+          <a href="#" id="demoFill" style="color:#0e7490;font-weight:600;display:inline-block;margin-top:5px">Isi otomatis →</a>
+        </div>
+
+        <a class="login-back" href="../index.html"><span data-icon="arrow-left"></span> Kembali ke website</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/admin.js" defer></script>
+</body>
+</html>
