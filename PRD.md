@@ -11,7 +11,7 @@
   1. Membangun representasi profesional dan personal branding Iftikhatun Nikmah sebagai guru fisika modern, inovatif, dan interaktif.
   2. Menyediakan sarana pembelajaran fisika berbasis web yang menyenangkan dengan visualisasi karakter fisika yang menarik.
   3. Menyajikan materi pembelajaran komprehensif, dimulai dari bab **Gelombang dan Bunyi**, lengkap dengan **simulasi virtual interaktif**.
-  4. Menyediakan sistem Content Management System (CMS) mandiri berbasis database MySQL agar pemilik web dapat menambah, mengedit, atau menghapus materi secara mandiri di kemudian hari.
+  4. Menyediakan sistem Content Management System (CMS) mandiri berbasis database **PostgreSQL (Supabase)** agar pemilik web dapat menambah, mengedit, atau menghapus materi secara mandiri di kemudian hari.
 
 ---
 
@@ -30,10 +30,10 @@
 | **Frontend Framework** | **Next.js (React) + TypeScript** | Standar industri terbaik untuk performa cepat, SEO-friendly (SSR/SSG), serta fleksibel dalam menangani state simulasi interaktif. |
 | **Styling** | **Tailwind CSS + Lucide Icons** | Desain modern, responsive di perangkat seluler/tablet/desktop, dan cepat dalam proses *prototyping*. |
 | **Simulasi Virtual** | **HTML5 Canvas API / Web Audio API** | Render animasi gelombang $60\text{ FPS}$ yang ringan tanpa membebani browser, serta kemampuan memutar frekuensi nada bunyi secara nyata. |
-| **Backend & API** | **Next.js API Routes / Node.js (Express)** | API modular terpadu dengan arsitektur frontend, memudahkan *maintenance* satu repositori (*monorepo*). |
-| **Database** | **MySQL (v8.0+)** | Relational Database yang andal, terstruktur, dan cocok untuk relasi tabel materi, topik, serta autentikasi admin. |
-| **ORM / Query Tool** | **Prisma ORM** | Memastikan kueri basis data bersifat *type-safe*, migrasi otomatis skema, dan mudah dihubungkan dengan MySQL. |
-| **Otentikasi Admin** | **NextAuth.js / JWT Auth** | Proteksi keamanan halaman dashboard admin/CMS. |
+| **Backend & API** | **Supabase (PostgreSQL + PostgREST)** | Backend terkelola: REST API otomatis dari tabel Postgres, tanpa server sendiri, plus Row Level Security untuk membatasi akses. |
+| **Database** | **PostgreSQL (Supabase)** | Relational database terkelola, andal, dan mendukung relasi tabel materi, pesan, serta otentikasi admin. |
+| **ORM / Query Tool** | **supabase-js v2 (client resmi)** | Akses data langsung dari browser dengan API yang ringkas, tanpa langkah build, dan aman berkat anon key + RLS. |
+| **Otentikasi Admin** | **Supabase Auth (email & password)** | Sesi JWT dikelola otomatis oleh Supabase, menggantikan autentikasi manual di sisi klien. |
 
 ---
 
@@ -95,68 +95,58 @@
 
 ---
 
-## 5. Perancangan Skema Database (MySQL)
+## 5. Perancangan Skema Database (PostgreSQL / Supabase)
+
+Skema lengkap beserta kebijakan keamanan tersedia di **`supabase/schema.sql`**. Ringkasannya:
 
 ```sql
--- 1. Tabel Administrator / Guru
-CREATE TABLE admins (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) UNIQUE NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,
-    bio TEXT,
-    avatar_url VARCHAR(255),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+-- Tabel materi
+create table public.lessons (
+  id          uuid primary key default gen_random_uuid(),
+  title       text not null,
+  slug        text not null unique,
+  category    text not null,
+  summary     text not null default '',
+  content     text not null default '',
+  status      text not null default 'draft'
+              check (status in ('draft','published','scheduled')),
+  simulation  boolean not null default false,
+  views       integer not null default 0,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
 );
 
--- 2. Tabel Kategori Materi Fisika
-CREATE TABLE categories (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    slug VARCHAR(120) UNIQUE NOT NULL,
-    description TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- 3. Tabel Materi / Topik Fisika
-CREATE TABLE lessons (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    category_id INT NOT NULL,
-    title VARCHAR(200) NOT NULL,
-    slug VARCHAR(220) UNIQUE NOT NULL,
-    summary TEXT,
-    content_body LONGTEXT NOT NULL,
-    featured_image VARCHAR(255),
-    has_simulation BOOLEAN DEFAULT FALSE,
-    simulation_config JSON NULL, -- Menyimpan konfigurasi tipe simulasi (wave, sound, custom)
-    is_published BOOLEAN DEFAULT FALSE,
-    view_count INT DEFAULT 0,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
-);
-
--- 4. Tabel Pesan Masuk / Feedback
-CREATE TABLE contact_messages (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    sender_name VARCHAR(100) NOT NULL,
-    sender_email VARCHAR(100) NOT NULL,
-    subject VARCHAR(150),
-    message TEXT NOT NULL,
-    is_read BOOLEAN DEFAULT FALSE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- Tabel pesan formulir kontak
+create table public.messages (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null,
+  email      text not null,
+  subject    text not null default '',
+  message    text not null,
+  is_read    boolean not null default false,
+  created_at timestamptz not null default now()
 );
 ```
+
+**Keamanan (Row Level Security):**
+
+| Tabel | anon (pengunjung) | authenticated (admin) |
+| :--- | :--- | :--- |
+| `lessons` | `SELECT` hanya status `published` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` penuh |
+| `messages` | `INSERT` (kirim formulir) | `SELECT`, `UPDATE`, `DELETE` penuh |
+
+Akun admin **tidak** disimpan di tabel aplikasi, melainkan dikelola oleh **Supabase Auth** (`auth.users`). Dengan demikian kata sandi di-hash dan sesi ditandatangani oleh Supabase, bukan oleh kode klien.
+
+> Catatan: folder `supabase/` berisi `schema.sql` (DDL + RLS + data awal) dan `README.md` (panduan setup).
 
 ---
 
 ## 6. Desain Antarmuka (UI/UX Requirements)
 
 - **Tema Warna Utama:**
-  - *Primary:* Deep Cosmic Blue (`#0F172A`) – mencerminkan kedalaman sains fisika dan profesionalitas.
-  - *Secondary / Accent:* Electric Cyan (`#06B6D4`) & Neon Emerald (`#10B981`) – mencerminkan energi, frekuensi, dan gelombang.
-  - *Background:* Soft Slate White (`#F8FAFC`) – memastikan kenyamanan membaca materi teks panjang.
+  - *Primary:* Gradient biru–violet (`#0EA5E9` → `#2563EB` → `#7C3AED`) – segar, modern, dan ramah untuk pembelajaran.
+  - *Accent:* Coral (`#FF7A59`) & Sunny Yellow (`#FBBF24`) – menghadirkan energi dan keceriaan.
+  - *Background:* Warm Cream (`#FFFAF2`) dengan kartu putih – nyaman untuk membaca materi panjang.
 - **Tipografi:**
   - Headings: *Poppins* atau *Plus Jakarta Sans* (modern, tegas, ramah).
   - Body Text: *Inter* (tingkat keterbacaan tinggi di layar kecil).
@@ -172,9 +162,9 @@ CREATE TABLE contact_messages (
 1. **Responsivitas:** Tampilan dan simulasi harus berjalan lancar pada perangkat mobile ($375\text{px}$ ke atas) hingga layar monitor desktop ($1920\text{px}$).
 2. **Kinerja Animasi:** Simulasi gelombang berjalan stabil minimal pada kecepatan $45-60\text{ FPS}$ tanpa konsumsi memori berlebih.
 3. **Keamanan:**
-   - Akses API admin diproteksi oleh token JWT/sesi terenkripsi.
-   - Password disimpan menggunakan hashing aman (*bcrypt* / *argon2*).
-   - Validasi input form untuk mencegah serangan SQL Injection dan XSS.
+   - Akses data admin diproteksi oleh **Supabase Auth** (JWT) dan **Row Level Security** di PostgreSQL.
+   - Kata sandi di-hash oleh Supabase Auth; aplikasi tidak pernah menyimpannya sendiri.
+   - Kueri data melewati PostgREST (parameterized), sehingga bebas SQL Injection; input pengguna di-escape sebelum dirender untuk mencegah XSS.
 4. **Kemudahan Pengelolaan:** Form tambah materi CMS mudah digunakan oleh guru tanpa memerlukan keahlian coding sama sekali.
 
 ---
@@ -183,7 +173,7 @@ CREATE TABLE contact_messages (
 
 ```
 [Tahap 1] Setup Fondasi & Profil Guru
-  ├── Inisialisasi Next.js, Tailwind CSS, & koneksi MySQL via Prisma
+  ├── Setup project Supabase, jalankan schema.sql, & hubungkan supabase-js
   ├── Pembuatan UI Halaman Home & Profil Ibu Iftikhatun Nikmah
   └── Integrasi aset Karakter Fisika interaktif
 

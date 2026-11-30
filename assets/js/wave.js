@@ -295,6 +295,7 @@
       if (!els.play) return;
       var icon = state.running ? "pause" : "play";
       els.play.innerHTML = '<span data-icon="' + icon + '"></span><span>' + (state.running ? "Pause" : "Play") + "</span>";
+      els.play.classList.toggle("is-active", state.running);
       if (window.RF) window.RF.initIcons(els.play);
       els.play.setAttribute("aria-label", state.running ? "Jeda simulasi gelombang" : "Jalankan simulasi gelombang");
     }

@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Laboratorium simulasi fisika virtual: simulasi gelombang harmonik berbasis Canvas dan generator nada bunyi berbasis Web Audio API.">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="theme-color" content="#FFFAF2">
   <title>Laboratorium Simulasi — Ruang Fisika</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2322D3EE' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2310B981' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2367E8F9' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23F8FAFC'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -314,6 +314,93 @@
         </div>
       </div>
     </section>
+
+    <!-- Simulasi PhET -->
+    <section class="section phet-section" id="phet">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Simulasi PhET</span>
+          <h2 class="section-title">Eksperimen resmi PhET, langsung di halaman ini.</h2>
+          <p class="lead">Tiga simulasi pilihan dari PhET Interactive Simulations (University of Colorado Boulder). Klik <strong>Coba simulasi</strong> — jendela simulasi terbuka tanpa meninggalkan halaman.</p>
+        </div>
+
+        <div class="phet-grid">
+          <article class="phet-card reveal">
+            <div class="phet-poster" style="--phet-1:#0ea5e9; --phet-2:#7c3aed;">
+              <span class="phet-logo"><span data-icon="flask-conical"></span> PhET</span>
+              <h3>Wave Interference</h3>
+              <p>Interferensi &amp; difraksi gelombang</p>
+            </div>
+            <div class="phet-body">
+              <p>Nyalakan dua sumber gelombang, lalu amati pola interferensi konstruktif dan destruktif. Paling pas untuk memahami superposisi dan celah ganda.</p>
+              <div class="phet-tags"><span>Gelombang</span><span>Interferensi</span><span>Difraksi</span></div>
+              <div class="phet-actions">
+                <button class="btn btn-primary" type="button"
+                  data-media-type="phet"
+                  data-src="https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_en.html"
+                  data-title="PhET — Wave Interference"
+                  data-subtitle="Interferensi &amp; difraksi gelombang"
+                  data-external="https://phet.colorado.edu/in/simulations/wave-interference"
+                  data-note="Simulasi resmi PhET Interactive Simulations. Antarmuka berbahasa Inggris; gunakan panduan berbahasa Indonesia di halaman ini.">
+                  <span data-icon="play"></span> Coba simulasi
+                </button>
+                <a class="phet-link" href="https://phet.colorado.edu/in/simulations/wave-interference" target="_blank" rel="noopener">Situs PhET <span data-icon="external-link"></span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="phet-card reveal" data-delay="1">
+            <div class="phet-poster" style="--phet-1:#14b8a6; --phet-2:#0369a1;">
+              <span class="phet-logo"><span data-icon="flask-conical"></span> PhET</span>
+              <h3>Sound Waves</h3>
+              <p>Gelombang bunyi &amp; pendengaran</p>
+            </div>
+            <div class="phet-body">
+              <p>Lihat bagaimana partikel udara bergetar membentuk gelombang bunyi, ubah frekuensi, dan amati perubahan tinggi nada yang terdengar.</p>
+              <div class="phet-tags"><span>Bunyi</span><span>Frekuensi</span><span>Nada</span></div>
+              <div class="phet-actions">
+                <button class="btn btn-primary" type="button"
+                  data-media-type="phet"
+                  data-src="https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_en.html"
+                  data-title="PhET — Sound Waves"
+                  data-subtitle="Gelombang bunyi &amp; pendengaran"
+                  data-external="https://phet.colorado.edu/in/simulations/sound-waves"
+                  data-note="Simulasi resmi PhET Interactive Simulations. Aktifkan suara perangkat untuk mendengar perubahan nadanya.">
+                  <span data-icon="play"></span> Coba simulasi
+                </button>
+                <a class="phet-link" href="https://phet.colorado.edu/in/simulations/sound-waves" target="_blank" rel="noopener">Situs PhET <span data-icon="external-link"></span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="phet-card reveal" data-delay="2">
+            <div class="phet-poster" style="--phet-1:#f59e0b; --phet-2:#e11d48;">
+              <span class="phet-logo"><span data-icon="flask-conical"></span> PhET</span>
+              <h3>Wave on a String</h3>
+              <p>Gelombang pada tali &amp; dawai</p>
+            </div>
+            <div class="phet-body">
+              <p>Getarkan ujung tali dan saksikan pulsa merambat, memantul, serta membentuk gelombang berdiri. Hubungkan dengan materi dawai dan resonansi.</p>
+              <div class="phet-tags"><span>Gelombang</span><span>Dawai</span><span>Resonansi</span></div>
+              <div class="phet-actions">
+                <button class="btn btn-primary" type="button"
+                  data-media-type="phet"
+                  data-src="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html"
+                  data-title="PhET — Wave on a String"
+                  data-subtitle="Gelombang pada tali &amp; dawai"
+                  data-external="https://phet.colorado.edu/in/simulations/wave-on-a-string"
+                  data-note="Simulasi resmi PhET Interactive Simulations. Coba mode manual, oscillate, dan pulse untuk melihat perbedaan perilaku gelombang.">
+                  <span data-icon="play"></span> Coba simulasi
+                </button>
+                <a class="phet-link" href="https://phet.colorado.edu/in/simulations/wave-on-a-string" target="_blank" rel="noopener">Situs PhET <span data-icon="external-link"></span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="phet-note">Simulasi © PhET Interactive Simulations, University of Colorado Boulder — lisensi CC BY 4.0. Simulasi memerlukan koneksi internet.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -357,7 +444,7 @@
           <li><span data-icon="map-pin"></span><span>Indonesia · Pembelajaran daring &amp; tatap muka</span></li>
           <li><span data-icon="clock"></span><span>Balasan dalam 1–2 hari kerja</span></li>
         </ul>
-        <a class="btn btn-outline btn-sm mt-2" href="admin/login.html" style="border-color: rgba(148,163,184,.25); color:#cbd5e1; background: rgba(255,255,255,.03);">
+        <a class="btn btn-outline btn-sm mt-2" href="admin/login.html">
           <span data-icon="lock"></span> Masuk Admin
         </a>
       </div>
@@ -372,5 +459,7 @@
   <script src="assets/js/wave.js" defer></script>
   <script src="assets/js/sound.js" defer></script>
   <script src="assets/js/lab.js" defer></script>
+  <script src="assets/js/media.js" defer></script>
+  <script src="assets/js/ai.js" defer></script>
 </body>
 </html>

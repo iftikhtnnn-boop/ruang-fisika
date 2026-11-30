@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Masuk ke dashboard admin Ruang Fisika untuk mengelola modul materi.">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="theme-color" content="#FFFAF2">
   <meta name="robots" content="noindex, nofollow">
   <title>Masuk Admin — Ruang Fisika</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2322D3EE' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2310B981' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%2367E8F9' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23F8FAFC'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -94,11 +94,18 @@
           </button>
         </form>
 
-        <div class="demo-box">
-          <strong>Akun demo prototipe</strong>
+        <div class="demo-box" data-demo-box>
+          <strong>Mode demo lokal</strong>
+          Supabase belum dikonfigurasi, jadi data disimpan di browser ini.<br>
           Email: <code>admin@fisikanikmah.id</code><br>
           Kata sandi: <code>fisika2026</code><br>
           <a href="#" id="demoFill" style="color:#0e7490;font-weight:600;display:inline-block;margin-top:5px">Isi otomatis →</a>
+        </div>
+
+        <div class="demo-box" data-live-box hidden>
+          <strong>Terhubung ke Supabase</strong>
+          Masuk dengan akun admin yang dibuat di Supabase Dashboard →
+          <em>Authentication → Users</em>.
         </div>
 
         <a class="login-back" href="../index.html"><span data-icon="arrow-left"></span> Kembali ke website</a>
@@ -106,6 +113,9 @@
     </section>
   </main>
 
+  <script src="../assets/js/supabase-config.js" defer></script>
+  <script src="../assets/js/vendor/supabase.js" defer></script>
+  <script src="../assets/js/db.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/admin.js" defer></script>
 </body>

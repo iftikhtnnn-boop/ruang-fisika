@@ -290,7 +290,21 @@
     var form = document.getElementById("contactForm");
     if (!form) return;
     var success = document.getElementById("contactSuccess");
-    form.addEventListener("submit", function (e) {
+
+    function showFormError(msg) {
+      var box = document.getElementById("contactError");
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "contactError";
+        box.setAttribute("role", "alert");
+        box.style.cssText = "margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12.5px;line-height:1.6;";
+        form.parentNode.insertBefore(box, form);
+      }
+      box.textContent = msg;
+      box.hidden = false;
+    }
+
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
       var valid = true;
       form.querySelectorAll("[required]").forEach(function (field) {
@@ -316,14 +330,42 @@
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
         subject: form.elements.subject.value.trim(),
-        message: form.elements.message.value.trim(),
-        date: new Date().toISOString()
+        message: form.elements.message.value.trim()
       };
+
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var original = submitBtn ? submitBtn.innerHTML : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span data-icon="refresh-cw"></span> Mengirim…';
+        if (window.RF) window.RF.initIcons(submitBtn);
+      }
+
+      var sent = true;
       try {
-        var messages = JSON.parse(localStorage.getItem("fn_messages") || "[]");
-        messages.unshift(payload);
-        localStorage.setItem("fn_messages", JSON.stringify(messages.slice(0, 50)));
-      } catch (err) { /* storage unavailable */ }
+        if (window.RFDB) {
+          await window.RFDB.addMessage(payload);
+        } else {
+          var messages = JSON.parse(localStorage.getItem("fn_messages") || "[]");
+          messages.unshift(Object.assign({ date: new Date().toISOString(), read: false }, payload));
+          localStorage.setItem("fn_messages", JSON.stringify(messages.slice(0, 50)));
+        }
+      } catch (err) {
+        sent = false;
+        var message = window.RFDB ? window.RFDB.friendlyError(err) : "Pesan gagal dikirim. Coba lagi.";
+        showFormError(message);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = original;
+          if (window.RF) window.RF.initIcons(submitBtn);
+        }
+      }
+
+      if (!sent) return;
+
+      var errBox = document.getElementById("contactError");
+      if (errBox) errBox.hidden = true;
 
       if (success) {
         success.classList.add("is-visible");

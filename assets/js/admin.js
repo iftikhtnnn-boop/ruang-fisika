@@ -1,14 +1,12 @@
 /* ==========================================================================
-   Ruang Fisika — Admin login & dashboard (frontend prototype)
+   Ruang Fisika — Admin login & dashboard
+   --------------------------------------------------------------------------
+   Data & autentikasi melewati window.RFDB (lihat assets/js/db.js), sehingga
+   otomatis memakai Supabase PostgreSQL bila sudah dikonfigurasi, atau
+   localStorage saat masih dalam mode demo.
    ========================================================================== */
 (function () {
   "use strict";
-
-  var SESSION_KEY = "fn_admin_session";
-  var LESSON_KEY = "fn_lessons";
-  var MESSAGE_KEY = "fn_messages";
-  var DEMO_EMAIL = "admin@fisikanikmah.id";
-  var DEMO_PASSWORD = "fisika2026";
 
   function ready(fn) {
     if (document.readyState !== "loading") fn();
@@ -24,142 +22,14 @@
       .replace(/'/g, "&#39;");
   }
 
-  function readJSON(key, fallback) {
-    try {
-      var raw = localStorage.getItem(key);
-      if (!raw) return fallback;
-      return JSON.parse(raw);
-    } catch (err) {
-      return fallback;
-    }
-  }
-
-  function writeJSON(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
   function formatDate(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "—";
     return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
   }
 
-  function getSession() {
-    var s = readJSON(SESSION_KEY, null);
-    if (s && s.email) return s;
-    return null;
-  }
-
-  function seedLessons() {
-    return [
-      {
-        id: 1,
-        title: "Gelombang: Konsep Dasar & Besaran Fisis",
-        slug: "gelombang-konsep-dasar",
-        category: "Gelombang",
-        summary: "Definisi, klasifikasi, serta hubungan antara amplitudo, frekuensi, periode, panjang gelombang, dan cepat rambat.",
-        status: "published",
-        simulation: true,
-        views: 1284,
-        date: "2026-10-28T09:00:00.000Z"
-      },
-      {
-        id: 2,
-        title: "Bunyi: Sifat, Nada, dan Resonansi",
-        slug: "bunyi-sifat-nada-resonansi",
-        category: "Bunyi",
-        summary: "Mengenal gelombang bunyi, rentang pendengaran manusia, tinggi nada, kuat bunyi, dan peristiwa resonansi.",
-        status: "published",
-        simulation: true,
-        views: 986,
-        date: "2026-10-30T10:30:00.000Z"
-      },
-      {
-        id: 3,
-        title: "Efek Doppler & Penerapannya",
-        slug: "efek-doppler",
-        category: "Bunyi",
-        summary: "Menghitung pergeseran frekuensi bunyi akibat gerak sumber dan pengamat, lengkap dengan contoh sehari-hari.",
-        status: "published",
-        simulation: false,
-        views: 412,
-        date: "2026-11-02T08:15:00.000Z"
-      },
-      {
-        id: 4,
-        title: "Gelombang Berdiri pada Dawai",
-        slug: "gelombang-berdiri-dawai",
-        category: "Gelombang",
-        summary: "Pola simpul dan perut pada dawai dengan dua ujung terikat, serta hubungan nada dasar dan nada atas.",
-        status: "draft",
-        simulation: false,
-        views: 0,
-        date: "2026-11-05T13:20:00.000Z"
-      },
-      {
-        id: 5,
-        title: "Pengantar Getaran Harmonis",
-        slug: "pengantar-getaran-harmonis",
-        category: "Gelombang",
-        summary: "Simpangan, kecepatan, dan percepatan pada getaran harmonis sederhana sebagai fondasi materi gelombang.",
-        status: "draft",
-        simulation: true,
-        views: 0,
-        date: "2026-11-07T07:45:00.000Z"
-      }
-    ];
-  }
-
-  function seedMessages() {
-    return [
-      {
-        name: "Rania Putri",
-        email: "rania@example.com",
-        subject: "Terima kasih simulasi gelombang",
-        message: "Bu, simulasi gelombangnya membantu sekali. Saya jadi paham kenapa λ berubah saat frekuensi dinaikkan.",
-        date: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
-        read: false
-      },
-      {
-        name: "Pak Hendra",
-        email: "hendra@example.com",
-        subject: "Kolaborasi modul ajar",
-        message: "Selamat pagi Bu Iftikhatun, kami tertarik mengadaptasi modul gelombang untuk pelatihan guru di sekolah kami.",
-        date: new Date(Date.now() - 1000 * 60 * 60 * 27).toISOString(),
-        read: false
-      },
-      {
-        name: "Dewi Lestari",
-        email: "dewi@example.com",
-        subject: "Pertanyaan efek Doppler",
-        message: "Apakah bisa ditambahkan contoh soal efek Doppler untuk pengamat yang bergerak menjauhi sumber?",
-        date: new Date(Date.now() - 1000 * 60 * 60 * 52).toISOString(),
-        read: true
-      }
-    ];
-  }
-
-  function loadLessons() {
-    var lessons = readJSON(LESSON_KEY, null);
-    if (!Array.isArray(lessons)) {
-      lessons = seedLessons();
-      writeJSON(LESSON_KEY, lessons);
-    }
-    return lessons;
-  }
-
-  function loadMessages() {
-    var messages = readJSON(MESSAGE_KEY, null);
-    if (!Array.isArray(messages)) {
-      messages = seedMessages();
-      writeJSON(MESSAGE_KEY, messages);
-    }
-    return messages;
+  function db() {
+    return window.RFDB || null;
   }
 
   /* ---------- Toast ---------- */
@@ -177,7 +47,7 @@
     setTimeout(function () {
       toast.classList.remove("is-visible");
       setTimeout(function () { toast.remove(); }, 300);
-    }, 4200);
+    }, 4600);
   }
 
   /* ======================================================================
@@ -187,11 +57,20 @@
     var form = document.getElementById("loginForm");
     if (!form) return;
 
+    var api = db();
     var email = document.getElementById("loginEmail");
     var password = document.getElementById("loginPassword");
     var toggle = document.getElementById("passwordToggle");
     var error = document.getElementById("loginError");
     var demoFill = document.getElementById("demoFill");
+    var demoBox = document.querySelector("[data-demo-box]");
+    var liveBox = document.querySelector("[data-live-box]");
+
+    if (api && api.configured) {
+      if (demoBox) demoBox.hidden = true;
+      if (liveBox) liveBox.hidden = false;
+      if (email) email.placeholder = "email admin Anda";
+    }
 
     if (toggle && password) {
       toggle.addEventListener("click", function () {
@@ -203,41 +82,58 @@
       });
     }
 
-    if (demoFill) {
+    if (demoFill && api) {
       demoFill.addEventListener("click", function (e) {
         e.preventDefault();
-        if (email) email.value = DEMO_EMAIL;
-        if (password) password.value = DEMO_PASSWORD;
+        if (email) email.value = api.demoEmail;
+        if (password) password.value = api.demoPassword;
         if (error) error.classList.remove("is-visible");
         if (password) password.focus();
       });
     }
 
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
-      var emailVal = email ? email.value.trim().toLowerCase() : "";
+      if (!api) {
+        showLoginError("Lapisan data belum dimuat. Muat ulang halaman.");
+        return;
+      }
+
+      var emailVal = email ? email.value.trim() : "";
       var passVal = password ? password.value : "";
 
       if (!emailVal || !passVal) {
         showLoginError("Email dan kata sandi wajib diisi.");
         return;
       }
-      if (emailVal !== DEMO_EMAIL || passVal !== DEMO_PASSWORD) {
-        showLoginError("Email atau kata sandi tidak cocok. Gunakan akun demo di bawah formulir.");
+
+      var btn = form.querySelector('button[type="submit"]');
+      var original = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span data-icon="refresh-cw"></span> Memeriksa…';
+        if (window.RF) window.RF.initIcons(btn);
+      }
+
+      var result;
+      try {
+        result = await api.signIn(emailVal, passVal);
+      } catch (err) {
+        result = { ok: false, message: api.friendlyError(err) };
+      }
+
+      if (!result.ok) {
+        showLoginError(result.message || "Gagal masuk. Coba lagi.");
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = original;
+          if (window.RF) window.RF.initIcons(btn);
+        }
         return;
       }
 
-      writeJSON(SESSION_KEY, {
-        name: "Iftikhatun Nikmah",
-        email: DEMO_EMAIL,
-        at: new Date().toISOString()
-      });
-      var btn = form.querySelector('button[type="submit"]');
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = '<span data-icon="check"></span> Berhasil, mengalihkan…';
-        if (window.RF) window.RF.initIcons(btn);
-      }
+      if (btn) btn.innerHTML = '<span data-icon="check"></span> Berhasil, mengalihkan…';
+      if (window.RF) window.RF.initIcons(btn);
       setTimeout(function () {
         window.location.href = "dashboard.html";
       }, 450);
@@ -257,15 +153,17 @@
      ====================================================================== */
   function initDashboard() {
     if (!document.getElementById("adminDashboard")) return;
-    var session = getSession();
-    if (!session) {
-      window.location.replace("login.html");
+
+    var api = db();
+    if (!api) {
+      console.error("[Admin] RFDB tidak ditemukan. Pastikan assets/js/db.js dimuat.");
       return;
     }
 
-    var lessons = loadLessons();
-    var messages = loadMessages();
+    var lessons = [];
+    var messages = [];
     var editingId = null;
+    var loading = true;
 
     var els = {
       tbody: document.getElementById("lessonTableBody"),
@@ -294,10 +192,70 @@
       empty: document.getElementById("lessonEmpty")
     };
 
-    if (els.greeting) {
-      var firstName = (session.name || "Ibu Iftikhatun").split(" ")[0];
-      els.greeting.textContent = "Selamat datang, " + firstName + "!";
+    /* ---------- Status koneksi ---------- */
+    var topbarLeft = document.querySelector(".admin-topbar-left");
+    if (topbarLeft) {
+      var pill = document.createElement("span");
+      pill.className = "badge " + (api.configured ? "badge-emerald" : "badge-slate");
+      pill.style.marginLeft = "10px";
+      pill.innerHTML = api.configured
+        ? '<span data-icon="check-circle"></span> Supabase'
+        : '<span data-icon="info"></span> Mode demo';
+      topbarLeft.appendChild(pill);
+      if (window.RF) window.RF.initIcons(pill);
     }
+
+    /* ---------- Guard sesi + muat data ---------- */
+    (async function boot() {
+      if (els.tbody) {
+        els.tbody.innerHTML = '<tr><td colspan="5" style="padding:22px;text-align:center;color:var(--slate-400)">Memuat data dari ' +
+          (api.configured ? "Supabase" : "penyimpanan lokal") + "…</td></tr>";
+      }
+
+      var session = null;
+      try {
+        session = await api.getSession();
+      } catch (err) {
+        console.error("[Admin] Gagal memeriksa sesi:", err);
+      }
+
+      if (!session) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      if (els.greeting) {
+        var firstName = String(session.name || "Iftikhatun").split(" ")[0];
+        els.greeting.textContent = "Selamat datang, " + firstName + "!";
+      }
+
+      var userEmail = document.querySelector("[data-admin-email]");
+      if (userEmail) userEmail.textContent = session.email || "";
+
+      try {
+        var loaded = await api.init();
+        lessons = loaded.lessons;
+        messages = loaded.messages;
+        loading = false;
+      } catch (err) {
+        loading = false;
+        if (els.tbody) {
+          els.tbody.innerHTML = '<tr><td colspan="5" style="padding:22px;text-align:center;color:#b91c1c">' +
+            escapeHtml(api.friendlyError(err)) + "</td></tr>";
+        }
+        showToast("Gagal memuat data", api.friendlyError(err), "error");
+        return;
+      }
+
+      refresh();
+
+      if (!api.configured) {
+        showToast(
+          "Mode demo lokal",
+          "Supabase belum dikonfigurasi. Data disimpan di browser ini saja — lihat supabase/README.md."
+        );
+      }
+    })();
 
     function totals() {
       var published = lessons.filter(function (l) { return l.status === "published"; }).length;
@@ -325,18 +283,32 @@
       var q = els.search ? els.search.value.trim().toLowerCase() : "";
       var statusFilter = els.status ? els.status.value : "all";
       var rows = lessons.filter(function (lesson) {
-        var matchQ = !q || (lesson.title + " " + lesson.category + " " + lesson.summary).toLowerCase().indexOf(q) !== -1;
+        var haystack = (lesson.title + " " + lesson.category + " " + (lesson.summary || "")).toLowerCase();
+        var matchQ = !q || haystack.indexOf(q) !== -1;
         var matchStatus = statusFilter === "all" || lesson.status === statusFilter;
         return matchQ && matchStatus;
       });
 
       rows.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
 
+      if (!rows.length) {
+        els.tbody.innerHTML = "";
+        if (els.empty) {
+          els.empty.classList.remove("is-hidden");
+          els.empty.innerHTML = '<span data-icon="search"></span><p>' +
+            (loading ? "Memuat data…" : "Tidak ada materi yang cocok dengan pencarian.") + "</p>";
+          if (window.RF) window.RF.initIcons(els.empty);
+        }
+        return;
+      }
+
+      if (els.empty) els.empty.classList.add("is-hidden");
+
       els.tbody.innerHTML = rows.map(function (lesson) {
         var isBunyi = lesson.category === "Bunyi";
         var thumbIcon = isBunyi ? "audio-lines" : "waves";
         var viewLink = isBunyi ? "../materi/bunyi.html" : "../materi/gelombang.html";
-        return '<tr data-id="' + lesson.id + '">' +
+        return '<tr data-id="' + escapeHtml(lesson.id) + '">' +
           '<td><div class="table-lesson"><span class="table-thumb ' + (isBunyi ? "emerald" : "") + '"><span data-icon="' + thumbIcon + '"></span></span><div><strong>' + escapeHtml(lesson.title) + '</strong><small>' + escapeHtml(lesson.category) + ' · ' + (lesson.simulation ? "dengan simulasi" : "tanpa simulasi") + '</small></div></div></td>' +
           '<td>' + statusBadge(lesson.status) + '</td>' +
           '<td>' + (Number(lesson.views) || 0).toLocaleString("id-ID") + '</td>' +
@@ -349,13 +321,7 @@
           '</tr>';
       }).join("");
 
-      if (els.empty) {
-        els.empty.classList.toggle("is-hidden", rows.length > 0);
-        if (!rows.length) els.empty.innerHTML = '<span data-icon="search"></span><p>Tidak ada materi yang cocok dengan pencarian.</p>';
-      }
-
       if (window.RF) window.RF.initIcons(els.tbody);
-      if (window.RF) window.RF.initIcons(els.empty);
     }
 
     function renderMessages() {
@@ -366,12 +332,12 @@
 
       els.messagesList.innerHTML = messages.slice(0, 4).map(function (m) {
         var initials = (m.name || "?").split(" ").map(function (p) { return p[0]; }).slice(0, 2).join("").toUpperCase();
-        return '<div class="side-item">' +
+        return '<button class="side-item" type="button" data-message-id="' + escapeHtml(m.id) + '" data-read="' + (m.read ? "1" : "0") + '" style="width:100%;text-align:left;border:0;background:transparent;cursor:pointer">' +
           '<span class="avatar-sm">' + escapeHtml(initials) + '</span>' +
-          '<div><strong>' + escapeHtml(m.name) + '</strong>' +
+          '<div><strong>' + escapeHtml(m.name) + (m.read ? "" : ' <span class="status-badge status-draft" style="font-size:8px">baru</span>') + '</strong>' +
           '<p>' + escapeHtml(m.subject || m.message) + '</p>' +
           '<time datetime="' + escapeHtml(m.date) + '">' + formatDate(m.date) + '</time></div>' +
-          '</div>';
+          '</button>';
       }).join("") || '<p class="text-muted" style="font-size:11px">Belum ada pesan masuk.</p>';
     }
 
@@ -441,7 +407,7 @@
     });
 
     if (els.form) {
-      els.form.addEventListener("submit", function (e) {
+      els.form.addEventListener("submit", async function (e) {
         e.preventDefault();
         var title = els.fieldTitle ? els.fieldTitle.value.trim() : "";
         var category = els.fieldCategory ? els.fieldCategory.value : "";
@@ -455,76 +421,88 @@
           return;
         }
 
-        var saved = false;
-        if (editingId) {
-          lessons = lessons.map(function (lesson) {
-            if (lesson.id !== editingId) return lesson;
-            saved = true;
-            return {
-              id: lesson.id,
-              title: title,
-              slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-              category: category,
-              summary: summary,
-              status: status,
-              simulation: simulation,
-              views: lesson.views,
-              date: new Date().toISOString()
-            };
-          });
-        } else {
-          var newId = lessons.reduce(function (max, l) { return Math.max(max, Number(l.id) || 0); }, 0) + 1;
-          lessons.unshift({
-            id: newId,
+        var wasEditing = !!editingId;
+        var targetId = editingId;
+        var submitBtn = els.form.querySelector('button[type="submit"]');
+        var original = submitBtn ? submitBtn.innerHTML : "";
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span data-icon="refresh-cw"></span> Menyimpan…';
+          if (window.RF) window.RF.initIcons(submitBtn);
+        }
+
+        try {
+          var saved = await api.saveLesson({
             title: title,
-            slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
             category: category,
             summary: summary,
             status: status,
-            simulation: simulation,
-            views: 0,
-            date: new Date().toISOString()
-          });
-          saved = true;
-        }
+            simulation: simulation
+          }, targetId);
 
-        if (!saved) {
-          showToast("Gagal menyimpan", "Materi tidak ditemukan. Muat ulang halaman lalu coba lagi.", "error");
-          return;
+          lessons = api.state.lessons;
+          refresh();
+          closeModal();
+          showToast(
+            wasEditing ? "Materi diperbarui" : "Materi ditambahkan",
+            '"' + saved.title + '" berhasil disimpan sebagai ' + (status === "published" ? "materi terbit." : status === "scheduled" ? "materi terjadwal." : "draft.")
+          );
+        } catch (err) {
+          showToast("Gagal menyimpan", api.friendlyError(err), "error");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = original;
+            if (window.RF) window.RF.initIcons(submitBtn);
+          }
         }
-
-        if (!writeJSON(LESSON_KEY, lessons)) {
-          showToast("Penyimpanan penuh", "Perubahan tidak dapat disimpan di browser ini.", "error");
-          return;
-        }
-        refresh();
-        closeModal();
-        showToast(
-          editingId ? "Materi diperbarui" : "Materi ditambahkan",
-          '"' + title + '" berhasil disimpan sebagai ' + (status === "published" ? "materi terbit." : "draft.")
-        );
       });
     }
 
     if (els.tbody) {
-      els.tbody.addEventListener("click", function (e) {
+      els.tbody.addEventListener("click", async function (e) {
         var btn = e.target.closest("[data-action]");
         if (!btn) return;
         var row = btn.closest("tr");
         if (!row) return;
-        var id = Number(row.getAttribute("data-id"));
+        var id = row.getAttribute("data-id");
         var lesson = lessons.find(function (l) { return l.id === id; });
         if (!lesson) return;
 
         if (btn.getAttribute("data-action") === "edit") {
           openModal(lesson);
-        } else if (btn.getAttribute("data-action") === "delete") {
+          return;
+        }
+
+        if (btn.getAttribute("data-action") === "delete") {
           var confirmed = window.confirm('Hapus materi "' + lesson.title + '"?\n\nTindakan ini tidak dapat dibatalkan.');
           if (!confirmed) return;
-          lessons = lessons.filter(function (l) { return l.id !== id; });
-          writeJSON(LESSON_KEY, lessons);
-          refresh();
-          showToast("Materi dihapus", '"' + lesson.title + '" telah dihapus dari daftar.');
+          btn.disabled = true;
+          try {
+            await api.deleteLesson(id);
+            lessons = api.state.lessons;
+            refresh();
+            showToast("Materi dihapus", '"' + lesson.title + '" telah dihapus dari daftar.');
+          } catch (err) {
+            btn.disabled = false;
+            showToast("Gagal menghapus", api.friendlyError(err), "error");
+          }
+        }
+      });
+    }
+
+    if (els.messagesList) {
+      els.messagesList.addEventListener("click", async function (e) {
+        var item = e.target.closest("[data-message-id]");
+        if (!item) return;
+        var id = item.getAttribute("data-message-id");
+        var nextRead = item.getAttribute("data-read") !== "1";
+        try {
+          await api.markMessageRead(id, nextRead);
+          messages = api.state.messages;
+          renderMessages();
+        } catch (err) {
+          showToast("Gagal memperbarui pesan", api.friendlyError(err), "error");
         }
       });
     }
@@ -553,9 +531,9 @@
 
     // Logout
     document.querySelectorAll("[data-logout]").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
+      btn.addEventListener("click", async function (e) {
         e.preventDefault();
-        try { localStorage.removeItem(SESSION_KEY); } catch (err) {}
+        try { await api.signOut(); } catch (err) { /* diabaikan */ }
         window.location.href = "login.html";
       });
     });
@@ -569,24 +547,27 @@
       });
     });
 
-    // Reset demo data
+    // Reset data demo (hanya tersedia saat mode demo)
     var resetDemo = document.getElementById("resetDemoData");
     if (resetDemo) {
-      resetDemo.addEventListener("click", function () {
-        var yes = window.confirm("Kembalikan data contoh (materi & pesan) ke kondisi awal?");
-        if (!yes) return;
-        try {
-          localStorage.removeItem(LESSON_KEY);
-          localStorage.removeItem(MESSAGE_KEY);
-        } catch (err) {}
-        lessons = loadLessons();
-        messages = loadMessages();
-        refresh();
-        showToast("Data contoh dipulihkan", "Daftar materi dan pesan telah dikembalikan ke kondisi awal.");
-      });
+      if (api.configured) {
+        resetDemo.hidden = true;
+      } else {
+        resetDemo.addEventListener("click", function () {
+          var yes = window.confirm("Kembalikan data contoh (materi & pesan) ke kondisi awal?");
+          if (!yes) return;
+          try {
+            var restored = api.resetDemo();
+            lessons = restored.lessons;
+            messages = restored.messages;
+            refresh();
+            showToast("Data contoh dipulihkan", "Daftar materi dan pesan telah dikembalikan ke kondisi awal.");
+          } catch (err) {
+            showToast("Gagal memulihkan data", api.friendlyError(err), "error");
+          }
+        });
+      }
     }
-
-    refresh();
   }
 
   ready(function () {
