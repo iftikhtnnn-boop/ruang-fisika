@@ -6,6 +6,10 @@ desktop.ini
 # Logs
 *.log
 
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
 # Local environment
 .env
 .env.local
