@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Ruang Fisika — Eksperimen Virtual 3D
+   Menumpuk gaya halaman laboratorium yang sudah ada (lab.css + bright.css).
+   ========================================================================== */
+
+.exp3d-page .lab-tabs {
+  flex-wrap: wrap;
+}
+
+.exp3d-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: stretch;
+  margin-top: 22px;
+}
+
+.exp3d-stage {
+  min-height: 540px;
+}
+
+.exp3d-canvas-area {
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.exp3d-cam-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(10, 25, 40, 0.62);
+  border: 1px solid rgba(148, 197, 255, 0.22);
+  color: #cfe6ff;
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.exp3d-cam-hint svg {
+  width: 13px;
+  height: 13px;
+}
+
+.exp3d-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: #0c1f2e;
+  color: #9fc6ea;
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: opacity 0.4s;
+}
+
+.exp3d-loading.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.exp3d-note {
+  margin-top: auto;
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--slate-400);
+}
+
+/* ---------- Panel percobaan saat alat diklik ---------- */
+.exp3d-panel {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  bottom: 12px;
+  z-index: 4;
+  width: min(340px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: rgba(11, 26, 40, 0.93);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  box-shadow: 0 30px 60px -20px rgba(2, 8, 20, 0.6);
+  color: #dbeafe;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(10px) scale(0.985);
+  transition: opacity 0.25s, transform 0.3s var(--ease);
+  overflow: hidden;
+}
+
+.exp3d-panel[hidden] {
+  display: none;
+}
+
+.exp3d-panel.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+.exp3d-panel-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.18);
+  background: rgba(21, 46, 71, 0.6);
+}
+
+.exp3d-panel-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  flex: none;
+}
+
+.exp3d-panel-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.exp3d-panel-title {
+  min-width: 0;
+}
+
+.exp3d-panel-title strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 13px;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.exp3d-panel-title small {
+  display: block;
+  font-size: 10px;
+  color: #93c5fd;
+  line-height: 1.45;
+  margin-top: 1px;
+}
+
+.exp3d-panel-close {
+  margin-left: auto;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  background: rgba(15, 35, 55, 0.7);
+  color: #bfdbfe;
+  transition: background 0.2s, color 0.2s;
+}
+
+.exp3d-panel-close:hover {
+  background: rgba(56, 189, 248, 0.2);
+  color: #fff;
+}
+
+.exp3d-panel-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.exp3d-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 13px 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  scrollbar-width: thin;
+}
+
+.exp3d-panel-steps {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #cfe3f7;
+  white-space: pre-line;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+
+.exp3d-panel-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exp3d-mini-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 8px;
+  align-items: center;
+  background: rgba(15, 35, 55, 0.55);
+  border: 1px solid rgba(125, 211, 252, 0.14);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.exp3d-mini-slider label {
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 700;
+  color: #bfdbfe;
+}
+
+.exp3d-mini-slider input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: #38bdf8;
+  margin: 0;
+}
+
+.exp3d-mini-slider span {
+  font-size: 10px;
+  color: #7dd3fc;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.exp3d-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.exp3d-panel-actions .btn {
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
+.exp3d-panel-result {
+  font-size: 11px;
+  line-height: 1.65;
+  color: #a7d8ff;
+  background: rgba(20, 184, 166, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 10px;
+  padding: 9px 11px;
+  min-height: 56px;
+}
+
+@media (max-width: 640px) {
+  .exp3d-panel {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: 8px;
+    width: auto;
+    max-height: 64%;
+    border-radius: 14px;
+  }
+  .exp3d-panel-body {
+    padding: 11px 12px 13px;
+  }
+}
+
+/* sembunyikan tombol AI agar tidak menimpa panel percobaan */
+.exp3d-panel-open .ai-fab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .exp3d-workspace {
+    grid-template-columns: 1fr;
+  }
+  .exp3d-stage {
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 640px) {
+  .exp3d-stage {
+    min-height: 400px;
+  }
+  .exp3d-canvas-area {
+    min-height: 300px;
+  }
+  .exp3d-cam-hint {
+    font-size: 9px;
+    padding: 6px 9px;
+  }
+}
