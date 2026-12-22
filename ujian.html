@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tes Ujian Akhir Ruang Fisika — 20 soal pilihan ganda Gelombang & Bunyi dengan batas waktu, navigasi soal, nilai otomatis, dan pembahasan.">
+  <meta name="theme-color" content="#FFFAF2">
+  <title>Tes Ujian Akhir — Ruang Fisika</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="ujian">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="dashboard.html" aria-label="Ruang Fisika — dashboard">
+        <span class="brand-mark"><span data-icon="atom"></span></span>
+        <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="profil.html" data-nav="profil">Profil</a>
+        <a href="materi.html" data-nav="materi">Modul Materi</a>
+        <a href="laboratorium.html" data-nav="lab">Laboratorium</a>
+        <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D</a>
+        <a href="kontak.html" data-nav="kontak">Hubungi Kami</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="dashboard.html" data-nav="dashboard">Dashboard <span data-icon="chevron-right"></span></a>
+    <a href="index.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
+    <a href="profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a>
+    <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
+    <a href="laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
+    <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D <span data-icon="chevron-right"></span></a>
+    <a href="kontak.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
+    <a class="btn btn-primary" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
+  </div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <a class="btn btn-outline btn-sm dash-back" href="dashboard.html"><span data-icon="arrow-left"></span> Kembali ke Dashboard</a>
+        <div class="breadcrumb">
+          <a href="dashboard.html">Dashboard</a><span data-icon="chevron-right"></span><span aria-current="page">Tes Ujian Akhir</span>
+        </div>
+        <span class="eyebrow">Evaluasi akhir</span>
+        <h1>Tes Ujian Akhir: Gelombang &amp; Bunyi.</h1>
+        <p class="lead">20 soal pilihan ganda A–E dengan batas waktu 30 menit. Jawaban dinilai otomatis, lengkap dengan kunci jawaban dan pembahasan.</p>
+        <div class="page-hero-meta">
+          <span class="badge badge-dark"><span data-icon="file-text"></span> 20 soal pilihan ganda</span>
+          <span class="badge badge-dark"><span data-icon="timer"></span> 30 menit</span>
+          <span class="badge badge-dark"><span data-icon="check-circle"></span> Nilai otomatis + pembahasan</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section exam-section">
+      <div class="container">
+
+        <!-- Layar mulai -->
+        <div class="exam-card" id="examStart">
+          <div class="exam-start-head">
+            <span class="exam-badge-icon"><span data-icon="file-text"></span></span>
+            <div>
+              <h2>Sebelum mulai, baca dulu aturannya.</h2>
+              <p>Kerjakan mandiri dan jujur — nilai akhirmu dihitung otomatis oleh sistem.</p>
+            </div>
+          </div>
+          <ul class="exam-rules">
+            <li><span data-icon="check"></span> 20 soal pilihan ganda (A–E): 10 soal Gelombang, 10 soal Bunyi.</li>
+            <li><span data-icon="check"></span> Waktu pengerjaan <strong>30 menit</strong>. Waktu habis = jawaban dikumpulkan otomatis.</li>
+            <li><span data-icon="check"></span> Navigasi bebas: pindah soal lewat tombol atau petunjuk nomor.</li>
+            <li><span data-icon="check"></span> Jawaban bisa diubah selama waktu masih berjalan.</li>
+            <li><span data-icon="check"></span> Setelah dikumpulkan: nilai, jawaban benar/salah, kunci, dan pembahasan ditampilkan.</li>
+          </ul>
+          <div class="exam-start-actions">
+            <button class="btn btn-primary btn-lg" type="button" id="examStartBtn">
+              <span data-icon="play"></span> Mulai Ujian
+            </button>
+            <a class="btn btn-outline btn-lg" href="dashboard.html"><span data-icon="arrow-left"></span> Kembali ke Dashboard</a>
+          </div>
+        </div>
+
+        <!-- Layar pengerjaan -->
+        <div class="exam-live" id="examLive" hidden>
+          <div class="exam-topbar">
+            <div class="exam-timer" id="examTimerWrap">
+              <span data-icon="timer"></span>
+              <strong id="examTimer">30:00</strong>
+              <small>sisa waktu</small>
+            </div>
+            <div class="exam-progress">
+              <strong id="examProgress">Soal 1 / 20</strong>
+              <small id="examAnswered">0 terjawab · 0 kosong</small>
+            </div>
+          </div>
+
+          <div class="exam-qcard">
+            <div class="exam-qhead">
+              <span class="exam-qnum" id="examQNum">1</span>
+              <span class="badge badge-emerald" id="examQTopic">Gelombang</span>
+            </div>
+            <p class="exam-qtext" id="examQText"></p>
+            <div class="exam-options" id="examOptions"></div>
+            <div class="exam-qnav">
+              <button class="btn btn-outline btn-sm" type="button" id="examPrev"><span data-icon="arrow-left"></span> Sebelumnya</button>
+              <button class="btn btn-outline btn-sm" type="button" id="examClear">Kosongkan jawaban</button>
+              <button class="btn btn-primary btn-sm" type="button" id="examNext">Berikutnya <span data-icon="arrow-right"></span></button>
+            </div>
+          </div>
+
+          <div class="exam-navcard">
+            <div class="exam-navhead">
+              <h3>Peta soal</h3>
+              <p>Klik nomor untuk melompat · <i class="dot-answered"></i> sudah dijawab</p>
+            </div>
+            <div class="exam-grid" id="examGrid"></div>
+            <button class="btn btn-emerald btn-block" type="button" id="examSubmit">
+              <span data-icon="save"></span> Selesai &amp; Kumpulkan Jawaban
+            </button>
+          </div>
+        </div>
+
+        <!-- Layar hasil -->
+        <div class="exam-result" id="examResult" hidden>
+          <div class="exam-scorecard">
+            <div class="exam-score-ring">
+              <strong id="examScore">0</strong>
+              <small>nilai akhir</small>
+            </div>
+            <div class="exam-score-info">
+              <h2>Ujian selesai — ini hasilnya!</h2>
+              <div class="exam-statrow">
+                <div class="exam-stat ok"><strong id="statRight">0</strong><span>Benar</span></div>
+                <div class="exam-stat bad"><strong id="statWrong">0</strong><span>Salah</span></div>
+                <div class="exam-stat off"><strong id="statEmpty">0</strong><span>Kosong</span></div>
+                <div class="exam-stat"><strong id="statTime">30:00</strong><span>Waktu terpakai</span></div>
+              </div>
+              <p class="exam-remark" id="examRemark"></p>
+              <div class="exam-result-actions">
+                <button class="btn btn-primary" type="button" id="examRetry"><span data-icon="refresh-cw"></span> Ulangi Ujian</button>
+                <a class="btn btn-outline" href="dashboard.html"><span data-icon="arrow-left"></span> Kembali ke Dashboard</a>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="exam-review-title">Pembahasan lengkap</h3>
+          <div class="exam-review" id="examReview"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="dashboard.html" aria-label="Ruang Fisika — dashboard">
+          <span class="brand-mark"><span data-icon="atom"></span></span>
+          <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
+        </a>
+        <p>Personal learning hub untuk belajar fisika dengan cara yang visual, interaktif, dan menyenangkan.</p>
+        <div class="social-row">
+          <a class="social-link" href="mailto:iftikhatunn@gmail.com" aria-label="Kirim email"><span data-icon="mail"></span></a>
+          <a class="social-link" href="https://www.instagram.com/Iftikhtnn_" target="_blank" rel="noopener" aria-label="Instagram"><span data-icon="instagram"></span></a>
+          <a class="social-link" href="https://wa.me/6285764920827" target="_blank" rel="noopener" aria-label="WhatsApp"><span data-icon="phone"></span></a>
+          <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><span data-icon="linkedin"></span></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-title">Menu Utama</h2>
+        <ul class="footer-links">
+          <li><a href="materi.html">Materi Pembelajaran</a></li>
+          <li><a href="laboratorium.html#phet">Simulasi Interaktif</a></li>
+          <li><a href="eksperimen-3d.html">Eksperimen Virtual 3D</a></li>
+          <li><a href="video.html">Video Pembelajaran</a></li>
+          <li><a href="ujian.html">Tes Ujian Akhir</a></li>
+          <li><a href="pengembang.html">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Kontak</h2>
+        <ul class="footer-contact">
+          <li><span data-icon="mail"></span><span>iftikhatunn@gmail.com</span></li>
+          <li><span data-icon="map-pin"></span><span>Universitas Nurul Huda · Indonesia</span></li>
+        </ul>
+        <a class="btn btn-outline btn-sm mt-2" href="admin/login.html">
+          <span data-icon="lock"></span> Masuk Admin
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah, S.Pd. <span class="dot">●</span> Semua hak dilindungi.</span>
+      <span class="footer-made">Dibuat untuk pembelajaran yang bermakna <span data-icon="sparkles"></span></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/ujian.js" defer></script>
+  <script src="assets/js/ai.js" defer></script>
+</body>
+</html>

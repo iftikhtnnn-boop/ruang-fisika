@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ruang Fisika — Prof. Nikki AI (asisten tanya-jawab lokal)
+   Ruang Fisika — PHYSIA (asisten tanya-jawab lokal)
    Basis pengetahuan statis + pencocokan kata kunci. Tidak memakai API,
    tidak mengirim data ke mana pun. Semua jawaban berjalan di browser.
    ========================================================================== */
@@ -12,7 +12,7 @@
       id: "salam",
       keywords: ["halo", "hai", "hallo", "hello", "hi", "pagi", "siang", "sore", "malam", "assalamualaikum", "salam"],
       answer:
-        "<strong>Hai! Aku Prof. Nikki AI.</strong> 👋<br>Aku bisa membantu menjelaskan materi <strong>Gelombang</strong> dan <strong>Bunyi</strong>: rumus, besaran, jenis gelombang, sampai contoh soal. Mau mulai dari mana?",
+        "<strong>Hai! Aku PHYSIA.</strong> 👋<br>Aku bisa membantu menjelaskan materi <strong>Gelombang</strong> dan <strong>Bunyi</strong>: rumus, besaran, jenis gelombang, sampai contoh soal. Mau mulai dari mana?",
       follow: ["Apa itu gelombang?", "Rumus v = λ · f", "Jelaskan gelombang bunyi"]
     },
     {
@@ -138,7 +138,7 @@
       id: "terima-kasih",
       keywords: ["terima kasih", "makasih", "thanks", "thank you", "sip", "oke", "ok"],
       answer:
-        "Sama-sama! 😊 Semangat belajarnya. Kalau ada yang masih bingung, tanya lagi saja — Prof. Nikki siap membantu.<br><br>📚 Lanjut belajar: <a href=\"materi/gelombang.html\">Gelombang</a> · <a href=\"materi/bunyi.html\">Bunyi</a>",
+        "Sama-sama! 😊 Semangat belajarnya. Kalau ada yang masih bingung, tanya lagi saja — PHYSIA siap membantu.<br><br>📚 Lanjut belajar: <a href=\"materi/gelombang.html\">Gelombang</a> · <a href=\"materi/bunyi.html\">Bunyi</a>",
       follow: ["Apa itu gelombang?", "Apa itu efek Doppler?", "Contoh soal gelombang"]
     }
   ];
@@ -210,12 +210,12 @@
     fab = document.createElement("button");
     fab.type = "button";
     fab.className = "ai-fab";
-    fab.setAttribute("aria-label", "Buka asisten Prof. Nikki AI");
+    fab.setAttribute("aria-label", "Buka asisten PHYSIA");
     fab.setAttribute("aria-expanded", "false");
     fab.setAttribute("aria-controls", "aiPanel");
     fab.innerHTML =
       '<span class="ai-fab-icon"><span data-icon="sparkles"></span></span>' +
-      '<span>Tanya Prof. Nikki</span>' +
+      '<span>Tanya PHYSIA</span>' +
       '<span class="ai-fab-dot" aria-hidden="true"></span>';
 
     panel = document.createElement("section");
@@ -226,9 +226,9 @@
     panel.setAttribute("aria-labelledby", "aiPanelTitle");
     panel.innerHTML =
       '<div class="ai-head">' +
-        '<span class="ai-avatar">PN</span>' +
+        '<span class="ai-avatar">PH</span>' +
         '<div class="ai-head-copy">' +
-          '<strong id="aiPanelTitle"><i aria-hidden="true"></i> Prof. Nikki AI</strong>' +
+          '<strong id="aiPanelTitle"><i aria-hidden="true"></i> PHYSIA</strong>' +
           '<small>Asisten materi Gelombang &amp; Bunyi · demo lokal</small>' +
         '</div>' +
         '<div class="ai-head-actions">' +
@@ -291,7 +291,7 @@
       greeted = true;
       addMessage(
         "bot",
-        "Halo! Aku <strong>Prof. Nikki AI</strong> 👋<br>Ada yang ingin kamu tanyakan tentang <strong>gelombang</strong> atau <strong>bunyi</strong>? Pilih salah satu topik di bawah atau tulis sendiri pertanyaanmu."
+        "Halo! Aku <strong>PHYSIA</strong> 👋<br>Ada yang ingin kamu tanyakan tentang <strong>gelombang</strong> atau <strong>bunyi</strong>? Pilih salah satu topik di bawah atau tulis sendiri pertanyaanmu."
       );
     }
     panel.classList.add("is-open");
@@ -324,7 +324,7 @@
     wrap.className = "ai-msg" + (role === "user" ? " user" : "");
     if (role === "bot") {
       wrap.innerHTML =
-        '<span class="ai-mini-avatar" aria-hidden="true">PN</span>' +
+        '<span class="ai-mini-avatar" aria-hidden="true">PH</span>' +
         '<div class="ai-bubble">' + html + "</div>";
     } else {
       wrap.innerHTML = '<div class="ai-bubble">' + html + "</div>";
@@ -364,8 +364,8 @@
     var typing = document.createElement("div");
     typing.className = "ai-msg ai-typing";
     typing.innerHTML =
-      '<span class="ai-mini-avatar" aria-hidden="true">PN</span>' +
-      '<div class="ai-bubble" aria-label="Prof. Nikki sedang mengetik"><i></i><i></i><i></i></div>';
+      '<span class="ai-mini-avatar" aria-hidden="true">PH</span>' +
+      '<div class="ai-bubble" aria-label="PHYSIA sedang mengetik"><i></i><i></i><i></i></div>';
     body.appendChild(typing);
     body.scrollTop = body.scrollHeight;
 
