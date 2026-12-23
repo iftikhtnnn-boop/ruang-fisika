@@ -111,7 +111,7 @@
     if (startBtn) {
       startBtn.addEventListener("click", function () {
         if (returningMode) {
-          window.location.href = "dashboard.html";
+          window.location.href = "home.html";
           return;
         }
         openForm(false);
@@ -171,7 +171,7 @@
         }
 
         RFIdentity.save(name, kelas);
-        window.location.href = "dashboard.html";
+        window.location.href = "home.html";
       });
 
       [nameInput, classInput].forEach(function (input) {
@@ -227,10 +227,69 @@
       if (chipName) chipName.textContent = data.name;
       if (chipClass) chipClass.textContent = "Kelas " + data.kelas;
     }
+    var bubble = document.getElementById("physiaBubble");
+    if (bubble) {
+      bubble.textContent = "Semangat ya, " + RFIdentity.firstName(data.name) + "! Tanya aku apa saja soal Gelombang & Bunyi.";
+    }
     if (editBtn) {
       editBtn.hidden = false;
       editBtn.href = "index.html?edit=1";
     }
+  }
+
+  /* ======================================================================
+     Motivasi Hari Ini (zona waktu WIB, sama untuk semua pengunjung)
+     ====================================================================== */
+  var MOTIVATIONS = [
+    "Rasa ingin tahu adalah gelombang pertama menuju pemahaman.",
+    "Setiap rumus yang kamu pahami hari ini adalah kunci rahasia alam semesta.",
+    "Gelombang kecil yang kamu buat hari ini bisa menjadi samudra pengetahuan esok hari.",
+    "Belajar fisika itu seperti mendengarkan bunyi: butuh kesabaran, lalu semuanya terdengar indah.",
+    "Jangan takut salah — setiap percobaan yang gagal adalah data, bukan kegagalan.",
+    "Sains dimulai dari satu pertanyaan sederhana: kenapa?",
+    "Kamu tidak perlu pintar untuk memulai; kamu hanya perlu mulai untuk menjadi pintar.",
+    "Amplitudo semangatmu menentukan kuat lemahnya caramu belajar.",
+    "Frekuensi latihanmu lebih menentukan hasil daripada lama waktu belajarmu.",
+    "Fisika adalah cara alam berbicara — hari ini, dengarkanlah satu bab saja.",
+    "Setiap eksperimen dimulai dari keberanian mencoba hal yang belum kamu kuasai.",
+    "Memahami satu konsep dengan tuntas jauh lebih berharga daripada menghafal sepuluh rumus.",
+    "Bayangkan kalau Newton menyerah saat apel jatuh — jangan menyerah di soal nomor tiga.",
+    "Kurva belajarmu mungkin tidak selalu naik lurus, tapi selama naik, kamu sedang maju.",
+    "Semua ahli fisika dulunya juga bingung membaca rumus pertama mereka.",
+    "Rasa penasaran hari ini adalah laboratorium masa depanmu.",
+    "Kecepatan belajar boleh berbeda, yang penting arah getarnanya maju.",
+    "Latihan hari ini adalah resonansi untuk keberhasilan esok hari.",
+    "Jangan bandingkan gelombangmu dengan gelombang orang lain; bandingkan dengan gelombangmu kemarin.",
+    "Fisika mengajarkan satu hal: semesta bekerja dengan aturan yang bisa dipahami.",
+    "Sedikit nekat dalam bereksperimen membuat pemahamanmu memantul lebih tinggi.",
+    "Hari yang berat bukan penghalang — gelombang pun butuh lembah untuk bergerak maju.",
+    "Kamu mungkin tidak melihat gelombang bunyi, tapi kamu merasakannya — begitu juga kemajuan belajarmu.",
+    "Satu jam fokus hari ini lebih bermakna daripada seluruh malam yang diisi penyesalan.",
+    "Penemuan terbesar dimulai dari siswa yang tidak malu bertanya.",
+    "Cahaya menembus gelap karena tetap merambat — pertahankan semangatmu.",
+    "Belajar itu bukan lomba lari, tapi seperti gelombang: konsisten dan terus merambat.",
+    "Setiap simbol dalam rumus punya cerita — temukan ceritanya, maka rumus tak lagi menakutkan.",
+    "Keingintahuanmu hari ini adalah energi yang tidak akan pernah hilang.",
+    "Tidak ada pertanyaan bodoh di laboratorium; yang ada hanya percobaan yang belum diulang.",
+    "Sudah lebih paham dibanding kemarin? Itu artinya kamu sedang merambat maju.",
+    "Fisika mengajarkan bahwa perubahan butuh gaya — beri gaya kecil setiap hari pada dirimu."
+  ];
+
+  function initMotivation() {
+    var text = document.getElementById("motivationText");
+    if (!text) return;
+    var dayKey;
+    try {
+      dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
+    } catch (e) {
+      dayKey = new Date().toISOString().slice(0, 10);
+    }
+    var hash = 0;
+    for (var i = 0; i < dayKey.length; i++) {
+      hash = (hash * 31 + dayKey.charCodeAt(i)) >>> 0;
+    }
+    var pick = MOTIVATIONS[hash % MOTIVATIONS.length];
+    text.textContent = "“" + pick + "”";
   }
 
   /* ======================================================================
@@ -250,11 +309,13 @@
     document.addEventListener("DOMContentLoaded", function () {
       initWelcome();
       initDashboardGreeting();
+      initMotivation();
       patchChatGreeting();
     });
   } else {
     initWelcome();
     initDashboardGreeting();
+    initMotivation();
     patchChatGreeting();
   }
 })();

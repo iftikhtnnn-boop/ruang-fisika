@@ -800,12 +800,23 @@ ol {
 }
 
 /* ---------- Responsive header ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .main-nav a {
-    padding: 9px 9px;
-    font-size: 13px;
+    padding: 9px 7px;
+    font-size: 12px;
   }
+  .header-actions .btn { padding: 8px 12px; font-size: 11.5px; }
   .brand-text small { display: none; }
+}
+
+@media (max-width: 1024px) {
+  .main-nav,
+  .header-actions .btn {
+    display: none;
+  }
+  .nav-toggle {
+    display: grid;
+  }
 }
 
 @media (max-width: 940px) {

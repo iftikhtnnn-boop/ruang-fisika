@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dashboard Ruang Fisika — enam menu utama: materi pembelajaran, simulasi interaktif, eksperimen virtual 3D, video pembelajaran, tes ujian akhir, dan profil pengembang.">
+  <meta name="description" content="Dashboard Ruang Fisika — enam menu utama: materi pembelajaran, simulasi interaktif, eksperimen virtual 3D, video pembelajaran, evaluasi pembelajaran, dan profil pengembang.">
   <meta name="theme-color" content="#FFFAF2">
   <title>Dashboard — Ruang Fisika</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
@@ -24,11 +24,11 @@
       </a>
       <nav class="main-nav" aria-label="Navigasi utama">
         <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
-        <a href="index.html" data-nav="home">Home</a>
+        <a href="home.html" data-nav="home">Home</a>
         <a href="profil.html" data-nav="profil">Profil</a>
         <a href="materi.html" data-nav="materi">Modul Materi</a>
         <a href="laboratorium.html" data-nav="lab">Laboratorium</a>
-        <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D</a>
+        <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D</a><a href="ujian.html" data-nav="evaluasi">Evaluasi</a><a href="video.html" data-nav="video">Video</a>
         <a href="pengembang.html" data-nav="kontak">Hubungi Kami</a>
       </nav>
       <div class="header-actions">
@@ -40,11 +40,11 @@
 
   <div class="mobile-nav" id="mobileNav">
     <a href="dashboard.html" data-nav="dashboard">Dashboard <span data-icon="chevron-right"></span></a>
-    <a href="index.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
+    <a href="home.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
     <a href="profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a>
     <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
     <a href="laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
-    <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D <span data-icon="chevron-right"></span></a>
+    <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D <span data-icon="chevron-right"></span></a><a href="ujian.html" data-nav="evaluasi">Evaluasi <span data-icon="chevron-right"></span></a><a href="video.html" data-nav="video">Video <span data-icon="chevron-right"></span></a>
     <a href="pengembang.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
     <a class="btn btn-primary" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
   </div>
@@ -57,17 +57,9 @@
             <a href="index.html">Home</a><span data-icon="chevron-right"></span><span aria-current="page">Dashboard</span>
           </div>
           <span class="eyebrow">Menu utama · Ruang Fisika</span>
-          <h1 id="dashGreeting">Selamat datang di dashboard belajarmu.</h1>
-          <p class="lead" id="dashLead">Enam pintu untuk menjelajahi fisika: baca materinya, coba simulasinya, masuk ke laboratorium 3D, tonton videonya, lalu buktikan lewat ujian akhir.</p>
+          <h1>Selamat datang di dashboard belajarmu.</h1>
+          <p class="lead">Enam pintu untuk menjelajahi fisika: baca materinya, coba simulasinya, masuk ke laboratorium 3D, tonton videonya, lalu buktikan lewat evaluasi akhir.</p>
           <div class="page-hero-meta">
-            <span class="badge badge-dark student-chip" id="studentChip" hidden>
-              <span data-icon="user"></span>
-              <strong id="studentChipName"></strong>
-              <span id="studentChipClass"></span>
-            </span>
-            <a class="badge badge-dark student-edit-chip" id="studentEditBtn" hidden href="index.html?edit=1">
-              <span data-icon="pencil"></span> Ubah identitas
-            </a>
             <span class="badge badge-dark"><span data-icon="layout-dashboard"></span> 6 menu utama</span>
             <span class="badge badge-dark"><span data-icon="graduation-cap"></span> Kelas X–XI SMA</span>
             <span class="badge badge-dark"><span data-icon="sparkles"></span> Interaktif &amp; menyenangkan</span>
@@ -176,7 +168,7 @@
             <span class="dash-card-foot"><span>Mulai Jelajahi</span><span data-icon="arrow-right"></span></span>
           </a>
 
-          <!-- 5. Tes Ujian Akhir -->
+          <!-- 5. Evaluasi Pembelajaran -->
           <a class="dash-card reveal" data-delay="1" href="ujian.html" data-accent="amber">
             <span class="dash-card-art" aria-hidden="true">
               <svg viewBox="0 0 200 112" fill="none">
@@ -193,7 +185,7 @@
             </span>
             <span class="dash-card-body">
               <span class="dash-card-kicker">20 soal · 30 menit</span>
-              <h3>Tes Ujian Akhir</h3>
+              <h3>Evaluasi Pembelajaran</h3>
               <p>20 soal pilihan ganda A–E Gelombang &amp; Bunyi dengan batas waktu, navigasi soal, nilai otomatis, dan pembahasan lengkap.</p>
             </span>
             <span class="dash-card-foot"><span>Mulai Jelajahi</span><span data-icon="arrow-right"></span></span>
@@ -246,7 +238,7 @@
           <li><a href="laboratorium.html#phet">Simulasi Interaktif</a></li>
           <li><a href="eksperimen-3d.html">Eksperimen Virtual 3D</a></li>
           <li><a href="video.html">Video Pembelajaran</a></li>
-          <li><a href="ujian.html">Tes Ujian Akhir</a></li>
+          <li><a href="ujian.html">Evaluasi Pembelajaran</a></li>
           <li><a href="pengembang.html">Hubungi Kami</a></li>
         </ul>
       </div>

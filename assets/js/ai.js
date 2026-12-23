@@ -6,6 +6,40 @@
 (function () {
   "use strict";
 
+  /* ---------- Pembatasan topik: khusus Fisika ---------- */
+  var OFF_TOPIC_WORDS = [
+    "presiden", "politik", "pemerintah", "menteri", "gubernur", "pemilu", "wakil rakyat",
+    "sejarah", "perang", "kolonial", "penjajah",
+    "agama", "tuhan", "allah", "nabi", "rasul", "ibadah", "puasa", "salat", "shalat", "doa",
+    "masak", "memasak", "resep", "bumbu", "nasi goreng",
+    "olahraga", "sepak bola", "sepakbola", "bola basket", "bola voli", "badminton", "voli", "futsal",
+    "selebriti", "artis", "penyanyi", "gosip", "pacar", "menikah", "pernikahan",
+    "kesehatan", "penyakit", "dokter", "rumah sakit", "obat", "vitamin", "virus",
+    "puisi", "pantun", "novel", "komik", "drama korea", "kpop", "k-pop",
+    "bahasa inggris", "bahasa indonesia", "sejarah indonesia", "kimia", "biologi", "akuntansi",
+    "tugas bahasa", "tugas ips", "tugas penjaskes", "tugas seni"
+  ];
+
+  function isOffTopic(q) {
+    var words = OFF_TOPIC_WORDS;
+    for (var i = 0; i < words.length; i++) {
+      if (q.indexOf(" " + words[i] + " ") !== -1 || q.indexOf(words[i] + " ") === 1) return true;
+    }
+    return false;
+  }
+
+  var REJECT_ANSWERS = [
+    "Maaf, aku <strong>PHYSIA</strong>, asisten pembelajaran khusus <strong>Fisika</strong>. Aku hanya bisa membantu menjawab pertanyaan seputar Fisika. Yuk, tanyakan sesuatu tentang <strong>Gelombang</strong> dan <strong>Bunyi</strong>!",
+    "Maaf, pertanyaan itu di luar bidang yang bisa aku bantu. Aku khusus membantu kamu belajar <strong>Fisika</strong>. Ada yang ingin kamu tanyakan tentang gelombang atau bunyi?",
+    "Hmm, itu di luar wilayahku! Aku <strong>PHYSIA</strong>, pendamping belajar <strong>Fisika</strong> — coba tanya tentang gelombang, bunyi, getaran, atau rumus fisika, ya. 🧪"
+  ];
+
+  function rejectAnswer(q) {
+    var h = 0;
+    for (var i = 0; i < q.length; i++) h = (h * 31 + q.charCodeAt(i)) >>> 0;
+    return { id: "reject", answer: REJECT_ANSWERS[h % REJECT_ANSWERS.length], follow: DEFAULT_SUGGESTIONS };
+  }
+
   /* ---------- Basis pengetahuan ---------- */
   var KB = [
     {
@@ -45,10 +79,31 @@
     },
     {
       id: "rumus",
-      keywords: ["rumus gelombang", "v = λ", "lambda f", "cepat rambat gelombang", "hubungan frekuensi", "rumus panjang gelombang", "cara menghitung panjang gelombang", "menghitung lambda"],
+      keywords: ["rumus gelombang", "v = λ", "lambda f", "cepat rambat gelombang", "hubungan frekuensi", "rumus panjang gelombang", "cara menghitung panjang gelombang", "menghitung lambda", "menghitung cepat rambat", "cara menghitung cepat rambat"],
       answer:
-        "Rumus inti gelombang:<br><strong>v = λ · f</strong> &nbsp;atau&nbsp; <strong>v = λ / T</strong><br><br>Dengan:<ul><li><strong>v</strong> = cepat rambat (m/s)</li><li><strong>λ</strong> = panjang gelombang (m)</li><li><strong>f</strong> = frekuensi (Hz), <strong>T</strong> = periode (s)</li></ul>Contoh: f = 1,5 Hz dan v = 4 m/s → λ = v / f = 4 ÷ 1,5 = <strong>2,67 m</strong>.<br><br>🎛️ Coba ubah nilainya di <a href=\"laboratorium.html\">laboratorium gelombang</a>.",
-      follow: ["Contoh soal panjang gelombang", "Apa itu periode dan frekuensi?", "Buka simulasi gelombang"]
+        "Rumus inti gelombang:<br><strong>v = λ · f</strong> &nbsp;atau&nbsp; <strong>v = λ / T</strong><br><br>Dengan:<ul><li><strong>v</strong> = cepat rambat (m/s)</li><li><strong>λ</strong> = panjang gelombang (m)</li><li><strong>f</strong> = frekuensi (Hz), <strong>T</strong> = periode (s)</li></ul><br>Contoh pengerjaan soal:<br><strong>Diketahui:</strong> λ = 4 m, f = 50 Hz<br><strong>Ditanyakan:</strong> v…?<br><strong>Rumus:</strong> v = λ · f<br><strong>Hitung:</strong> v = 4 × 50 = 200<br><strong>Jadi, cepat rambat gelombang = 200 m/s.</strong><br><br>🎛️ Coba ubah nilainya di <a href=\"laboratorium.html\">laboratorium gelombang</a>.",
+      follow: ["Contoh soal panjang gelombang", "Cara menghitung frekuensi", "Apa itu periode dan frekuensi?"]
+    },
+    {
+      id: "hitung-frekuensi",
+      keywords: ["menghitung frekuensi", "cara menghitung frekuensi", "rumus frekuensi", "hitung frekuensi", "frekuensi rumus"],
+      answer:
+        "Frekuensi bisa dihitung dengan dua rumus:<ul><li><strong>f = 1 / T</strong> (T = periode, s)</li><li><strong>f = v / λ</strong> (v = cepat rambat, λ = panjang gelombang)</li></ul>Contoh pengerjaan soal:<br><strong>Diketahui:</strong> periode T = 0,02 s<br><strong>Ditanyakan:</strong> f…?<br><strong>Rumus:</strong> f = 1 / T<br><strong>Hitung:</strong> f = 1 / 0,02 = 50<br><strong>Jadi, frekuensinya = 50 Hz.</strong><br><br>📘 <a href=\"materi/gelombang.html#besaran\">Materi besaran gelombang</a>.",
+      follow: ["Rumus v = λ · f", "Apa itu periode dan frekuensi?", "Contoh soal frekuensi"]
+    },
+    {
+      id: "besaran-satuan",
+      keywords: ["besaran", "satuan", "pengukuran", "alat ukur", "mistar", "jangka sorong", "besaran pokok", "besaran turunan", "satuan si"],
+      answer:
+        "Dalam fisika, <strong>besaran</strong> adalah segala sesuatu yang dapat diukur dan dinyatakan dengan angka beserta satuannya.<br><br><strong>Besaran pokok (7):</strong> panjang (m), massa (kg), waktu (s), suhu (K), kuat arus (A), jumlah zat (mol), intensitas cahaya (cd).<br><strong>Besaran turunan</strong> dibentuk dari besaran pokok, contoh: kecepatan (m/s), gaya (N), frekuensi (Hz).<br><br>Alat ukur yang sering dipakai: <strong>mistar</strong> (panjang), <strong>jangka sorong &amp; mikrometer sekrup</strong> (diameter kecil), <strong>stopwatch</strong> (waktu), <strong>termometer</strong> (suhu).",
+      follow: ["Apa itu frekuensi?", "Rumus v = λ · f", "Apa itu gelombang?"]
+    },
+    {
+      id: "evaluasi-ujian",
+      keywords: ["evaluasi", "ujian akhir", "tes akhir", "evaluasi pembelajaran", "penilaian akhir", "ujian fisika"],
+      answer:
+        "Uji seluruh pemahamanmu di halaman <strong>Evaluasi Pembelajaran</strong>: <strong>20 soal pilihan ganda A–E</strong> tentang Gelombang &amp; Bunyi dengan batas waktu 30 menit, navigasi soal, nilai otomatis, kunci jawaban, dan pembahasan lengkap.<br><br>📝 Buka: <a href=\"ujian.html\">Evaluasi Pembelajaran</a>. Sebelum itu, pastikan kamu sudah mencoba latihan di setiap submateri!",
+      follow: ["Contoh soal gelombang", "Apa itu gelombang bunyi?", "Ada video pembelajaran?"]
     },
     {
       id: "bunyi-def",
@@ -145,7 +200,7 @@
 
   var FALLBACK = {
     answer:
-      "Hmm, aku belum yakin dengan pertanyaan itu. 🤔 Aku paling paham topik <strong>Gelombang</strong> dan <strong>Bunyi</strong>.<br><br>Coba tanya dengan kata kunci seperti <em>gelombang transversal</em>, <em>panjang gelombang</em>, <em>efek Doppler</em>, <em>taraf intensitas</em>, atau <em>resonansi</em>.<br><br>📚 Kamu juga bisa menjelajah <a href=\"materi.html\">semua modul materi</a>.",
+      "Aku <strong>PHYSIA</strong>, pendamping belajar <strong>Fisika</strong> 🧪 Pertanyaanmu belum kuka tangkap dengan jelas. Aku hanya membantu topik <strong>Gelombang</strong> dan <strong>Bunyi</strong>.<br><br>Coba tanya dengan kata kunci seperti <em>gelombang transversal</em>, <em>panjang gelombang</em>, <em>efek Doppler</em>, <em>taraf intensitas</em>, atau <em>resonansi</em>.<br><br>📚 Kamu juga bisa menjelajah <a href=\"materi.html\">semua modul materi</a>.",
     follow: ["Apa itu gelombang?", "Apa itu efek Doppler?", "Apa itu taraf intensitas bunyi?"]
   };
 
@@ -191,7 +246,9 @@
       }
     });
 
-    return bestScore >= 4 ? best : FALLBACK;
+    if (bestScore >= 4) return best;
+    if (isOffTopic(q)) return rejectAnswer(q);
+    return FALLBACK;
   }
 
   /* ---------- UI ---------- */

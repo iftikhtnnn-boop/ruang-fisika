@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Home Ruang Fisika — sapaan personal dari PHYSIA, motivasi belajar harian, dan pintu masuk cepat ke materi, simulasi, dan eksperimen Gelombang & Bunyi.">
+  <meta name="theme-color" content="#FFFAF2">
+  <title>Home — Ruang Fisika</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home.html" aria-label="Ruang Fisika — Home">
+        <span class="brand-mark"><span data-icon="atom"></span></span>
+        <span class="brand-text"><strong>Ruang Fisika</strong><small>Explore Physics</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="home.html" data-nav="home">Home</a>
+        <a href="profil.html" data-nav="profil">Profil</a>
+        <a href="materi.html" data-nav="materi">Modul Materi</a>
+        <a href="laboratorium.html" data-nav="lab">Laboratorium</a>
+        <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D</a>
+        <a href="ujian.html" data-nav="evaluasi">Evaluasi</a>
+        <a href="video.html" data-nav="video">Video</a>
+        <a href="pengembang.html" data-nav="kontak">Hubungi Kami</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="dashboard.html" data-nav="dashboard">Dashboard <span data-icon="chevron-right"></span></a>
+    <a href="home.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
+    <a href="profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a>
+    <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
+    <a href="laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
+    <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D <span data-icon="chevron-right"></span></a>
+    <a href="ujian.html" data-nav="evaluasi">Evaluasi <span data-icon="chevron-right"></span></a>
+    <a href="video.html" data-nav="video">Video <span data-icon="chevron-right"></span></a>
+    <a href="pengembang.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
+    <a class="btn btn-primary" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
+  </div>
+
+  <main id="main">
+    <section class="page-hero home-hero">
+      <div class="container home-hero-grid">
+        <div>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a><span data-icon="chevron-right"></span><span aria-current="page">Home</span>
+          </div>
+          <span class="eyebrow">Ruang belajarmu hari ini</span>
+          <h1 id="dashGreeting">Selamat datang di Ruang Fisika!</h1>
+          <p class="lead" id="dashLead">Yuk, bersama PHYSIA kita jelajahi dunia Gelombang dan Bunyi melalui materi, simulasi, dan eksperimen yang seru!</p>
+          <div class="page-hero-meta">
+            <span class="badge badge-dark student-chip" id="studentChip" hidden>
+              <span data-icon="user"></span>
+              <strong id="studentChipName"></strong>
+              <span id="studentChipClass"></span>
+            </span>
+            <a class="badge badge-dark student-edit-chip" id="studentEditBtn" hidden href="index.html?edit=1">
+              <span data-icon="pencil"></span> Ubah identitas
+            </a>
+            <span class="badge badge-dark"><span data-icon="sparkles"></span> PHYSIA siap membantu</span>
+          </div>
+
+          <!-- Motivasi Hari Ini -->
+          <div class="motivation-card" id="motivationCard">
+            <span class="motivation-icon"><span data-icon="lightbulb"></span></span>
+            <div>
+              <strong id="motivationText">Semangat belajarmu hari ini adalah awal dari penemuan hebat.</strong>
+              <small><span data-icon="sparkles"></span> Semangat belajar dari PHYSIA</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-physia">
+          <img src="assets/img/physia.svg" alt="PHYSIA — asisten virtual" width="230" height="230">
+          <div class="dash-physia-card">
+            <strong>PHYSIA</strong>
+            <p id="physiaBubble">Tanya aku apa saja tentang gelombang dan bunyi, ya!</p>
+            <button class="btn btn-primary btn-sm" type="button" id="physiaBtn">
+              <span data-icon="message-square"></span> Tanya PHYSIA
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jalur belajar cepat -->
+    <section class="section home-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Jalur belajar</span>
+          <h2 class="section-title">Ayo mulai dari sini.</h2>
+          <p class="lead">Belajar Gelombang &amp; Bunyi itu seperti bereksperimen: pahami konsepnya, coba simulasinya, buktikan di lab 3D, lalu uji pemahamanmu.</p>
+        </div>
+
+        <div class="home-paths">
+          <a class="home-path reveal" href="materi.html" style="--c1:#38bdf8;--c2:#2563eb">
+            <span class="hp-icon"><span data-icon="book-open"></span></span>
+            <span class="hp-copy">
+              <small>Langkah 1 · Pahami</small>
+              <strong>Modul Materi</strong>
+              <p>Gelombang &amp; Bunyi dengan rumus, contoh soal, dan latihan di tiap submateri.</p>
+            </span>
+            <span class="hp-arrow" data-icon="arrow-right"></span>
+          </a>
+          <a class="home-path reveal" data-delay="1" href="laboratorium.html#phet" style="--c1:#a78bfa;--c2:#6d28d9">
+            <span class="hp-icon"><span data-icon="flask-conical"></span></span>
+            <span class="hp-copy">
+              <small>Langkah 2 · Coba</small>
+              <strong>Simulasi PhET</strong>
+              <p>Wave Interference, Sound Waves, dan Wave on a String langsung di browser.</p>
+            </span>
+            <span class="hp-arrow" data-icon="arrow-right"></span>
+          </a>
+          <a class="home-path reveal" data-delay="2" href="eksperimen-3d.html" style="--c1:#34d399;--c2:#0f766e">
+            <span class="hp-icon"><span data-icon="microscope"></span></span>
+            <span class="hp-copy">
+              <small>Langkah 3 · Bereksperimen</small>
+              <strong>Eksperimen 3D</strong>
+              <p>Lima stasiun eksperimen dengan karakter yang bisa kamu klik dan operasikan.</p>
+            </span>
+            <span class="hp-arrow" data-icon="arrow-right"></span>
+          </a>
+        </div>
+
+        <div class="home-secondary reveal">
+          <a class="hs-item" href="video.html"><span data-icon="youtube"></span> Video Pembelajaran <span data-icon="arrow-right"></span></a>
+          <a class="hs-item" href="ujian.html"><span data-icon="file-text"></span> Evaluasi Pembelajaran <span data-icon="arrow-right"></span></a>
+          <a class="hs-item" href="dashboard.html"><span data-icon="layout-dashboard"></span> Semua Menu <span data-icon="arrow-right"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info materi -->
+    <section class="section home-topics">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Materi utama</span>
+          <h2 class="section-title">Gelombang &amp; Bunyi</h2>
+          <p class="lead">Dua bab pembuka yang paling dekat dengan keseharian: dari riak air dan senar gitar, sampai nada musik dan gema.</p>
+        </div>
+        <div class="home-topics-grid">
+          <a class="home-topic reveal" href="materi/gelombang.html">
+            <span class="ht-badge">Materi 01</span>
+            <h3>Gelombang</h3>
+            <p>Pengertian, jenis, besaran, rumus v = λ · f, sampai gejala pemantulan, pembiasan, difraksi, dan interferensi.</p>
+            <span class="link-arrow">Buka materi <span data-icon="arrow-right"></span></span>
+          </a>
+          <a class="home-topic reveal" data-delay="1" href="materi/bunyi.html">
+            <span class="ht-badge ht-badge-emerald">Materi 02</span>
+            <h3>Bunyi</h3>
+            <p>Sifat gelombang bunyi, medium perambatan, tinggi nada, intensitas, resonansi, hingga efek Doppler.</p>
+            <span class="link-arrow">Buka materi <span data-icon="arrow-right"></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="home.html" aria-label="Ruang Fisika — Home">
+          <span class="brand-mark"><span data-icon="atom"></span></span>
+          <span class="brand-text"><strong>Ruang Fisika</strong><small>Explore Physics</small></span>
+        </a>
+        <p>Media pembelajaran fisika interaktif untuk Gelombang &amp; Bunyi — materi, simulasi, dan eksperimen virtual.</p>
+        <div class="social-row">
+          <a class="social-link" href="mailto:iftikhatunn@gmail.com" aria-label="Kirim email"><span data-icon="mail"></span></a>
+          <a class="social-link" href="https://www.instagram.com/Iftikhtnn_" target="_blank" rel="noopener" aria-label="Instagram"><span data-icon="instagram"></span></a>
+          <a class="social-link" href="https://wa.me/6285764920827" target="_blank" rel="noopener" aria-label="WhatsApp"><span data-icon="phone"></span></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-title">Menu Utama</h2>
+        <ul class="footer-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="materi.html">Materi Pembelajaran</a></li>
+          <li><a href="laboratorium.html#phet">Simulasi Interaktif</a></li>
+          <li><a href="eksperimen-3d.html">Eksperimen Virtual 3D</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Evaluasi &amp; Media</h2>
+        <ul class="footer-links">
+          <li><a href="ujian.html">Evaluasi Pembelajaran</a></li>
+          <li><a href="video.html">Video Pembelajaran</a></li>
+          <li><a href="video.html#gelombang">Video Gelombang</a></li>
+          <li><a href="video.html#bunyi">Video Bunyi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Kontak</h2>
+        <ul class="footer-contact">
+          <li><span data-icon="mail"></span><span>iftikhatunn@gmail.com</span></li>
+          <li><span data-icon="map-pin"></span><span>Universitas Nurul Huda · Indonesia</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah <span class="dot">●</span> Semua hak dilindungi.</span>
+      <span class="footer-made">Dibuat untuk pembelajaran yang bermakna <span data-icon="sparkles"></span></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/welcome.js" defer></script>
+  <script src="assets/js/dashboard.js" defer></script>
+  <script src="assets/js/ai.js" defer></script>
+</body>
+</html>
