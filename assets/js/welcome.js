@@ -185,7 +185,7 @@
   }
 
   /* ======================================================================
-     Dashboard — sapaan personal + chip identitas
+     Home — sapaan personal + chip identitas
      ====================================================================== */
   function initDashboardGreeting() {
     var greeting = document.getElementById("dashGreeting");
@@ -199,7 +199,7 @@
     var editBtn = document.getElementById("studentEditBtn");
 
     if (!data) {
-      greeting.textContent = "Selamat datang di dashboard belajarmu.";
+      greeting.textContent = "Selamat datang di Ruang Fisika!";
       if (chip) chip.hidden = true;
       if (editBtn) {
         editBtn.hidden = false;

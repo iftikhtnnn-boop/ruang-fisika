@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Home Ruang Fisika — sapaan personal dari PHYSIA, motivasi belajar harian, dan pintu masuk cepat ke materi, simulasi, dan eksperimen Gelombang & Bunyi.">
+  <meta name="description" content="Home Ruang Fisika - sapaan personal dari PHYSIA, motivasi belajar harian, dan seluruh menu utama: materi, simulasi, eksperimen 3D, video, evaluasi, profil, dan kontak.">
   <meta name="theme-color" content="#FFFAF2">
-  <title>Home — Ruang Fisika</title>
+  <title>Home - Ruang Fisika</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,12 +18,11 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="home.html" aria-label="Ruang Fisika — Home">
+      <a class="brand" href="home.html" aria-label="Ruang Fisika - Home">
         <span class="brand-mark"><span data-icon="atom"></span></span>
         <span class="brand-text"><strong>Ruang Fisika</strong><small>Explore Physics</small></span>
       </a>
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
         <a href="home.html" data-nav="home">Home</a>
         <a href="profil.html" data-nav="profil">Profil</a>
         <a href="materi.html" data-nav="materi">Modul Materi</a>
@@ -41,7 +40,6 @@
   </header>
 
   <div class="mobile-nav" id="mobileNav">
-    <a href="dashboard.html" data-nav="dashboard">Dashboard <span data-icon="chevron-right"></span></a>
     <a href="home.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
     <a href="profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a>
     <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
@@ -57,9 +55,6 @@
     <section class="page-hero home-hero">
       <div class="container home-hero-grid">
         <div>
-          <div class="breadcrumb">
-            <a href="dashboard.html">Dashboard</a><span data-icon="chevron-right"></span><span aria-current="page">Home</span>
-          </div>
           <span class="eyebrow">Ruang belajarmu hari ini</span>
           <h1 id="dashGreeting">Selamat datang di Ruang Fisika!</h1>
           <p class="lead" id="dashLead">Yuk, bersama PHYSIA kita jelajahi dunia Gelombang dan Bunyi melalui materi, simulasi, dan eksperimen yang seru!</p>
@@ -80,80 +75,152 @@
             <span class="motivation-icon"><span data-icon="lightbulb"></span></span>
             <div>
               <strong id="motivationText">Semangat belajarmu hari ini adalah awal dari penemuan hebat.</strong>
-              <small><span data-icon="sparkles"></span> Semangat belajar dari PHYSIA</small>
+              <small><span data-icon="sparkles"></span> Motivasi Hari Ini · dari PHYSIA</small>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Jalur belajar cepat -->
-    <section class="section home-section">
+    <!-- ====== Menu Utama ====== -->
+    <section class="section dash-section menu-section" id="menu-utama" aria-labelledby="menuUtamaTitle">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Jalur belajar</span>
-          <h2 class="section-title">Ayo mulai dari sini.</h2>
-          <p class="lead">Belajar Gelombang &amp; Bunyi itu seperti bereksperimen: pahami konsepnya, coba simulasinya, buktikan di lab 3D, lalu uji pemahamanmu.</p>
+        <div class="section-head center reveal">
+          <span class="eyebrow">Menu utama</span>
+          <h2 class="section-title" id="menuUtamaTitle">Jelajahi Ruang Fisika</h2>
+          <p class="lead">Semua pintu belajar ada di sini: materi, simulasi, eksperimen 3D, video, evaluasi, profil, dan kontak.</p>
         </div>
 
-        <div class="home-paths">
-          <a class="home-path reveal" href="materi.html" style="--c1:#38bdf8;--c2:#2563eb">
-            <span class="hp-icon"><span data-icon="book-open"></span></span>
-            <span class="hp-copy">
-              <small>Langkah 1 · Pahami</small>
-              <strong>Modul Materi</strong>
-              <p>Gelombang &amp; Bunyi dengan rumus, contoh soal, dan latihan di tiap submateri.</p>
-            </span>
-            <span class="hp-arrow" data-icon="arrow-right"></span>
-          </a>
-          <a class="home-path reveal" data-delay="1" href="laboratorium.html#phet" style="--c1:#a78bfa;--c2:#6d28d9">
-            <span class="hp-icon"><span data-icon="flask-conical"></span></span>
-            <span class="hp-copy">
-              <small>Langkah 2 · Coba</small>
-              <strong>Simulasi PhET</strong>
-              <p>Wave Interference, Sound Waves, dan Wave on a String langsung di browser.</p>
-            </span>
-            <span class="hp-arrow" data-icon="arrow-right"></span>
-          </a>
-          <a class="home-path reveal" data-delay="2" href="eksperimen-3d.html" style="--c1:#34d399;--c2:#0f766e">
-            <span class="hp-icon"><span data-icon="microscope"></span></span>
-            <span class="hp-copy">
-              <small>Langkah 3 · Bereksperimen</small>
-              <strong>Eksperimen 3D</strong>
-              <p>Physics Lab 3D, Sound Studio audio, atau Sound Frequency Lab.</p>
-            </span>
-            <span class="hp-arrow" data-icon="arrow-right"></span>
-          </a>
-        </div>
+        <div class="menu-grid">
 
-        <div class="home-secondary reveal">
-          <a class="hs-item" href="video.html"><span data-icon="youtube"></span> Video Pembelajaran <span data-icon="arrow-right"></span></a>
-          <a class="hs-item" href="ujian.html"><span data-icon="file-text"></span> Evaluasi Pembelajaran <span data-icon="arrow-right"></span></a>
-          <a class="hs-item" href="dashboard.html"><span data-icon="layout-dashboard"></span> Semua Menu <span data-icon="arrow-right"></span></a>
+          <!-- Materi Pembelajaran -->
+          <a class="menu-card reveal" href="materi.html" data-accent="violet">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M32 21c-5-4-12-5-20-4v30c8-1 15 0 20 4 5-4 12-5 20-4V17c-8-1-15 0-20 4z" fill="currentColor" opacity=".13"/>
+                <path d="M32 21c-5-4-12-5-20-4v30c8-1 15 0 20 4 5-4 12-5 20-4V17c-8-1-15 0-20 4z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M32 21v34" stroke="currentColor" stroke-width="3"/>
+                <path d="M18 25c4-.3 7 .1 10 1.5M18 32c4-.3 7 .1 10 1.5M36 26.5c3-1.4 6-1.8 10-1.5M36 33.5c3-1.4 6-1.8 10-1.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+              </svg>
+            </span>
+            <h3>Materi Pembelajaran</h3>
+            <p>Modul Gelombang &amp; Bunyi lengkap dengan konsep, rumus, contoh soal, dan latihan.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
+          </a>
+
+          <!-- Simulasi Interaktif -->
+          <a class="menu-card reveal" data-delay="1" href="laboratorium.html#phet" data-accent="orange">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M32 7c8 5 12 14 12 24l-6 7H26l-6-7c0-10 4-19 12-24z" fill="currentColor" opacity=".13"/>
+                <path d="M32 7c8 5 12 14 12 24l-6 7H26l-6-7c0-10 4-19 12-24z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="32" cy="25" r="5" fill="currentColor"/>
+                <path d="M26 38l-8 5 2 8 8-6M38 38l8 5-2 8-8-6" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M27 47c1.5 4 3 6.5 5 8 2-1.5 3.5-4 5-8" fill="currentColor" opacity=".55"/>
+              </svg>
+            </span>
+            <h3>Simulasi Interaktif</h3>
+            <p>Simulasi gelombang dan bunyi: coba PhET Wave Interference serta Sound Waves langsung di browser.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
+          </a>
+
+          <!-- Eksperimen Virtual 3D -->
+          <a class="menu-card reveal" data-delay="2" href="eksperimen-3d.html" data-accent="teal">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M27 9h10M29 9v16L15 47a6.5 6.5 0 0 0 5.5 10h23a6.5 6.5 0 0 0 5.5-10L35 25V9" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21.5 41h21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="27" cy="48" r="2.2" fill="currentColor"/>
+                <circle cx="36" cy="46" r="1.8" fill="currentColor" opacity=".6"/>
+                <circle cx="32" cy="53" r="1.5" fill="currentColor" opacity=".6"/>
+              </svg>
+            </span>
+            <h3>Eksperimen Virtual 3D</h3>
+            <p>Tiga laboratorium: Physics Lab 3D, Sound Studio audio, dan Sound Frequency Lab.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
+          </a>
+
+          <!-- Video Pembelajaran -->
+          <a class="menu-card reveal" href="video.html" data-accent="rose">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="7" y="12" width="50" height="35" rx="8" fill="currentColor" opacity=".13"/>
+                <rect x="7" y="12" width="50" height="35" rx="8" stroke="currentColor" stroke-width="3"/>
+                <path d="M28 22.5l12 7-12 7v-14z" fill="currentColor"/>
+                <path d="M32 47v7M23 54h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Video Pembelajaran</h3>
+            <p>Tonton video pilihan tentang Gelombang dan Bunyi langsung di dalam situs.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
+          </a>
+
+          <!-- Evaluasi Pembelajaran -->
+          <a class="menu-card reveal" data-delay="1" href="ujian.html" data-accent="amber">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="13" y="12" width="38" height="44" rx="8" fill="currentColor" opacity=".1"/>
+                <rect x="13" y="12" width="38" height="44" rx="8" stroke="currentColor" stroke-width="3"/>
+                <rect x="24" y="8" width="16" height="9" rx="4" fill="currentColor"/>
+                <path d="M21 31l4.5 4.5L34 26.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M39 32h6M21 44h22M21 51h15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>
+              </svg>
+            </span>
+            <h3>Evaluasi Pembelajaran</h3>
+            <p>Kerjakan 20 soal berbatas waktu dengan penilaian otomatis dan pembahasan.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
+          </a>
+
+          <!-- Profil Pengembang -->
+          <a class="menu-card reveal" data-delay="2" href="profil.html" data-accent="indigo">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="7" y="14" width="50" height="36" rx="8" fill="currentColor" opacity=".1"/>
+                <rect x="7" y="14" width="50" height="36" rx="8" stroke="currentColor" stroke-width="3"/>
+                <circle cx="23" cy="27" r="5" fill="currentColor"/>
+                <path d="M14 43c1.5-5.5 5.5-8 9-8s7.5 2.5 9 8z" fill="currentColor" opacity=".7"/>
+                <path d="M36.5 26h12M36.5 33h8.5M36.5 40h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" opacity=".6"/>
+              </svg>
+            </span>
+            <h3>Profil Pengembang</h3>
+            <p>Kenali pengembang di balik media pembelajaran Ruang Fisika.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
+          </a>
+
+          <!-- Hubungi Kami -->
+          <a class="menu-card reveal" href="pengembang.html" data-accent="cyan">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="8" y="15" width="48" height="34" rx="8" fill="currentColor" opacity=".1"/>
+                <rect x="8" y="15" width="48" height="34" rx="8" stroke="currentColor" stroke-width="3"/>
+                <path d="M11 20l21 15 21-15" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M11 45l14-12M53 45L39 33" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>
+              </svg>
+            </span>
+            <h3>Hubungi Kami</h3>
+            <p>Kirim pertanyaan, saran, atau ajakan kolaborasi melalui kontak yang tersedia.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
+          </a>
+
         </div>
       </div>
     </section>
 
-    <!-- Info materi -->
-    <section class="section home-topics">
+    <!-- ====== Sound Studio ====== -->
+    <section class="section dash-section sf-promo-section" aria-labelledby="sfPromoHomeTitle">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Materi utama</span>
-          <h2 class="section-title">Gelombang &amp; Bunyi</h2>
-          <p class="lead">Dua bab pembuka yang paling dekat dengan keseharian: dari riak air dan senar gitar, sampai nada musik dan gema.</p>
-        </div>
-        <div class="home-topics-grid">
-          <a class="home-topic reveal" href="materi/gelombang.html">
-            <span class="ht-badge">Materi 01</span>
-            <h3>Gelombang</h3>
-            <p>Pengertian, jenis, besaran, rumus v = λ · f, sampai gejala pemantulan, pembiasan, difraksi, dan interferensi.</p>
-            <span class="link-arrow">Buka materi <span data-icon="arrow-right"></span></span>
-          </a>
-          <a class="home-topic reveal" data-delay="1" href="materi/bunyi.html">
-            <span class="ht-badge ht-badge-emerald">Materi 02</span>
-            <h3>Bunyi</h3>
-            <p>Sifat gelombang bunyi, medium perambatan, tinggi nada, intensitas, resonansi, hingga efek Doppler.</p>
-            <span class="link-arrow">Buka materi <span data-icon="arrow-right"></span></span>
+        <div class="sf-promo sf-promo--dash">
+          <svg class="sf-promo-wave" viewBox="0 0 320 110" aria-hidden="true">
+            <path d="M0 62 C 30 22, 56 22, 86 62 S 142 102, 172 62 S 228 22, 258 62 S 300 92, 320 68"/>
+            <path d="M0 78 C 34 48, 60 48, 92 78 S 150 108, 182 78 S 240 48, 272 78 S 304 98, 320 84"/>
+          </svg>
+          <div class="sf-promo-main">
+            <span class="sf-promo-badge"><span data-icon="sparkles"></span> Baru · Sound Studio</span>
+            <h3 class="sf-promo-title" id="sfPromoHomeTitle">Sound Frequency Lab: <em>Eksplorasi Infrasonik &amp; Ultrasonik</em></h3>
+            <p class="sf-promo-text">Jelajahi bunyi 1–40.000 Hz lewat delapan eksperimen interaktif — dari gema ultrasonik kelelawar hingga perbandingan pendengaran manusia dan hewan.</p>
+          </div>
+          <a class="sf-promo-btn" href="sound-frequency-lab.html">
+            <span data-icon="waves"></span> Buka Sound Frequency Lab <span data-icon="arrow-right"></span>
           </a>
         </div>
       </div>
@@ -163,11 +230,11 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="home.html" aria-label="Ruang Fisika — Home">
+        <a class="brand" href="home.html" aria-label="Ruang Fisika - Home">
           <span class="brand-mark"><span data-icon="atom"></span></span>
           <span class="brand-text"><strong>Ruang Fisika</strong><small>Explore Physics</small></span>
         </a>
-        <p>Media pembelajaran fisika interaktif untuk Gelombang &amp; Bunyi — materi, simulasi, dan eksperimen virtual.</p>
+        <p>Media pembelajaran fisika interaktif untuk Gelombang &amp; Bunyi - materi, simulasi, dan eksperimen virtual.</p>
         <div class="social-row">
           <a class="social-link" href="mailto:iftikhatunnn@gmail.com" aria-label="Kirim email"><span data-icon="mail"></span></a>
           <a class="social-link" href="https://www.instagram.com/Iftikhtnn_" target="_blank" rel="noopener" aria-label="Instagram"><span data-icon="instagram"></span></a>
@@ -177,7 +244,6 @@
       <div>
         <h2 class="footer-title">Menu Utama</h2>
         <ul class="footer-links">
-          <li><a href="dashboard.html">Dashboard</a></li>
           <li><a href="home.html">Home</a></li>
           <li><a href="profil.html">Profil</a></li>
           <li><a href="materi.html">Materi Pembelajaran</a></li>
