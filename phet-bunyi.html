@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulasi PhET Bunyi - Sound Waves, Waves Intro mode Sound, dan Wave Interference mode Sound. Jalankan simulasi resmi PhET langsung di Ruang Fisika.">
+  <meta name="theme-color" content="#FFFAF2">
+  <title>Simulasi PhET Bunyi - Ruang Fisika</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="phet">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home.html" aria-label="Ruang Fisika - Home">
+        <span class="brand-mark"><span data-icon="atom"></span></span>
+        <span class="brand-text"><strong>Ruang Fisika</strong><small>Explore Physics</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="home.html" data-nav="home">Home</a>
+        <a href="materi.html" data-nav="materi">Modul Materi</a>
+        <a href="laboratorium.html" data-nav="lab">Laboratorium</a>
+        <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D</a>
+        <a href="video.html" data-nav="video">Video</a>
+        <a href="ujian.html" data-nav="evaluasi">Evaluasi</a>
+        <a href="profil.html" data-nav="profil">Profil</a>
+        <a href="pengembang.html" data-nav="kontak">Hubungi Kami</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="home.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
+    <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
+    <a href="laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
+    <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D <span data-icon="chevron-right"></span></a>
+    <a href="video.html" data-nav="video">Video <span data-icon="chevron-right"></span></a>
+    <a href="ujian.html" data-nav="evaluasi">Evaluasi <span data-icon="chevron-right"></span></a>
+    <a href="profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a>
+    <a href="pengembang.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
+    <a class="btn btn-primary" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
+  </div>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="home.html">Home</a><span data-icon="chevron-right"></span>
+          <a href="phet.html">Simulasi PhET</a><span data-icon="chevron-right"></span>
+          <span aria-current="page">Bunyi</span>
+        </div>
+        <h1>Simulasi PhET Bunyi</h1>
+        <p class="page-intro-lead">Tiga simulasi untuk memahami bunyi: sumber getaran, perambatan, frekuensi, amplitudo, hingga interferensi. Dua di antaranya memakai mode Sound dari simulasi yang sama dengan submenu Gelombang.</p>
+        <div class="page-intro-actions">
+          <a class="btn btn-outline btn-sm" href="phet-gelombang.html"><span data-icon="waves"></span> Simulasi Gelombang</a>
+          <a class="btn btn-outline btn-sm" href="phet.html"><span data-icon="arrow-left"></span> Semua Simulasi</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section phet-section" aria-label="Pilihan simulasi PhET bunyi">
+      <div class="container">
+        <div class="phet-grid">
+
+          <!-- Sound Waves -->
+          <article class="phet-sim-card reveal">
+            <span class="phet-thumb">
+              <img src="assets/img/phet/sound-waves.png" alt="Pratinjau simulasi PhET Sound Waves" decoding="async">
+              <span class="phet-thumb-play"><span data-icon="play"></span></span>
+            </span>
+            <div class="phet-sim-body">
+              <div class="phet-sim-head"><h3>Sound Waves</h3><span class="phet-badge">Bunyi</span></div>
+              <p>Nyalakan sumber bunyi, amati partikel udara bergetar, dan lihat bagaimana frekuensi serta amplitudo mengubah gelombang dan bunyi yang terdengar.</p>
+              <ul class="phet-focus">
+                <li>Sumber bunyi</li><li>Perambatan bunyi</li><li>Frekuensi &amp; tinggi nada</li><li>Amplitudo &amp; kenyaringan</li><li>Panjang gelombang</li><li>Periode &amp; cepat rambat</li>
+              </ul>
+              <div class="phet-sim-actions">
+                <button class="btn btn-primary btn-sm" type="button"
+                  data-media-type="phet"
+                  data-src="https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_en.html"
+                  data-title="PhET · Sound Waves"
+                  data-subtitle="Gelombang bunyi & pendengaran"
+                  data-external="https://phet.colorado.edu/en/simulations/sound-waves"
+                  data-note="Simulasi resmi PhET Interactive Simulations (University of Colorado Boulder). Aktifkan suara di dalam simulasi untuk mendengar nada; perubahan frekuensi akan mengubah nada yang terdengar apabila perangkat mendukungnya.">
+                  <span data-icon="play"></span> Mulai Simulasi
+                </button>
+                <a class="phet-link" href="https://phet.colorado.edu/en/simulations/sound-waves" target="_blank" rel="noopener">Situs PhET <span data-icon="external-link"></span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Waves Intro - Sound -->
+          <article class="phet-sim-card reveal" data-delay="1">
+            <span class="phet-thumb">
+              <img src="assets/img/phet/waves-intro.png" alt="Pratinjau simulasi PhET Waves Intro" decoding="async">
+              <span class="phet-thumb-play"><span data-icon="play"></span></span>
+            </span>
+            <div class="phet-sim-body">
+              <div class="phet-sim-head"><h3>Waves Intro - Sound</h3><span class="phet-badge">Bunyi</span></div>
+              <p>Mode Sound dari Waves Intro: lihat partikel udara bergetar secara longitudinal saat sumber bunyi dinyalakan.</p>
+              <ul class="phet-focus">
+                <li>Gelombang bunyi</li><li>Perambatan longitudinal</li><li>Pengaruh frekuensi</li><li>Pengaruh amplitudo</li><li>Sumber getaran → gelombang</li>
+              </ul>
+              <div class="phet-sim-actions">
+                <button class="btn btn-primary btn-sm" type="button"
+                  data-media-type="phet"
+                  data-src="https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_en.html"
+                  data-title="PhET · Waves Intro (mode Sound)"
+                  data-subtitle="Gelombang bunyi"
+                  data-external="https://phet.colorado.edu/en/simulations/waves-intro"
+                  data-note="Ini simulasi yang sama dengan Waves Intro di submenu Gelombang - pilih mode Sound di dalamnya. Simulasi resmi PhET Interactive Simulations (University of Colorado Boulder).">
+                  <span data-icon="play"></span> Mulai Simulasi
+                </button>
+                <a class="phet-link" href="https://phet.colorado.edu/en/simulations/waves-intro" target="_blank" rel="noopener">Situs PhET <span data-icon="external-link"></span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Wave Interference - Sound -->
+          <article class="phet-sim-card reveal">
+            <span class="phet-thumb">
+              <img src="assets/img/phet/wave-interference.png" alt="Pratinjau simulasi PhET Wave Interference" decoding="async">
+              <span class="phet-thumb-play"><span data-icon="play"></span></span>
+            </span>
+            <div class="phet-sim-body">
+              <div class="phet-sim-head"><h3>Wave Interference - Sound</h3><span class="phet-badge">Bunyi</span></div>
+              <p>Mode Sound dari Wave Interference: nyalakan dua sumber bunyi dan amati pola interferensi yang terbentuk.</p>
+              <ul class="phet-focus">
+                <li>Interferensi bunyi</li><li>Pertemuan dua gelombang</li><li>Konstruktif &amp; destruktif</li><li>Pengaruh dua sumber</li>
+              </ul>
+              <div class="phet-sim-actions">
+                <button class="btn btn-primary btn-sm" type="button"
+                  data-media-type="phet"
+                  data-src="https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_en.html"
+                  data-title="PhET · Wave Interference (mode Sound)"
+                  data-subtitle="Interferensi bunyi"
+                  data-external="https://phet.colorado.edu/en/simulations/wave-interference"
+                  data-note="Ini simulasi yang sama dengan Wave Interference di submenu Gelombang - pilih mode Sound di dalamnya. Simulasi resmi PhET Interactive Simulations (University of Colorado Boulder).">
+                  <span data-icon="play"></span> Mulai Simulasi
+                </button>
+                <a class="phet-link" href="https://phet.colorado.edu/en/simulations/wave-interference" target="_blank" rel="noopener">Situs PhET <span data-icon="external-link"></span></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="phet-note"><span data-icon="headphones"></span><span>Audio hanya berasal dari fitur resmi di dalam simulasi PhET, bukan dari tambahan suara buatan Ruang Fisika. Nada yang terdengar berubah bila frekuensi diubah dan didukung perangkat. Untuk simulasi tanpa fenomena bunyi, tidak ada audio yang dipaksakan.</span></div>
+        <div class="phet-note"><span data-icon="info"></span><span>Jika simulasi tidak muncul di jendela, tekan <strong>Buka di tab baru</strong> di dalam jendela simulasi. Diperlukan koneksi internet untuk memuat simulasi dari server PhET.</span></div>
+
+        <nav class="phet-subnav" aria-label="Navigasi simulasi">
+          <a class="btn btn-outline btn-sm" href="phet-gelombang.html"><span data-icon="arrow-left"></span> Simulasi Gelombang</a>
+          <a class="btn btn-primary btn-sm" href="phet.html">Semua Simulasi <span data-icon="arrow-right"></span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="home.html" aria-label="Ruang Fisika - Home">
+          <span class="brand-mark"><span data-icon="atom"></span></span>
+          <span class="brand-text"><strong>Ruang Fisika</strong><small>Explore Physics</small></span>
+        </a>
+        <p>Media pembelajaran fisika interaktif untuk Gelombang &amp; Bunyi - materi, simulasi, dan eksperimen virtual.</p>
+        <div class="social-row">
+          <a class="social-link" href="mailto:iftikhatunnn@gmail.com" aria-label="Kirim email"><span data-icon="mail"></span></a>
+          <a class="social-link" href="https://www.instagram.com/Iftikhtnn_" target="_blank" rel="noopener" aria-label="Instagram"><span data-icon="instagram"></span></a>
+          <a class="social-link" href="https://wa.me/6285764920827" target="_blank" rel="noopener" aria-label="WhatsApp"><span data-icon="phone"></span></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-title">Menu Utama</h2>
+        <ul class="footer-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="materi.html">Modul Materi</a></li>
+          <li><a href="laboratorium.html">Laboratorium</a></li>
+          <li><a href="eksperimen-3d.html">Eksperimen Virtual 3D</a></li>
+          <li><a href="phet.html">Simulasi PhET</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Evaluasi &amp; Media</h2>
+        <ul class="footer-links">
+          <li><a href="ujian.html">Evaluasi Pembelajaran</a></li>
+          <li><a href="video.html">Video Pembelajaran</a></li>
+          <li><a href="profil.html">Profil Pengembang</a></li>
+          <li><a href="pengembang.html">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Kontak</h2>
+        <ul class="footer-contact">
+          <li><span data-icon="mail"></span><span>iftikhatunnn@gmail.com</span></li>
+          <li><span data-icon="map-pin"></span><span>Universitas Nurul Huda · OKU Timur, Sumatera Selatan</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah <span class="dot">●</span> Semua hak dilindungi.</span>
+      <span class="footer-made">Dibuat untuk pembelajaran yang bermakna <span data-icon="sparkles"></span></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/media.js" defer></script>
+  <script src="assets/js/ai.js" defer></script>
+</body>
+</html>

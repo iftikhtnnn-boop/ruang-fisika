@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -24,13 +24,13 @@
       </a>
       <nav class="main-nav" aria-label="Navigasi utama">
         <a href="home.html" data-nav="home">Home</a>
-        <a href="profil.html" data-nav="profil">Profil</a>
+        
         <a href="materi.html" data-nav="materi">Modul Materi</a>
         <a href="laboratorium.html" data-nav="lab">Laboratorium</a>
         <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D</a>
-        <a href="ujian.html" data-nav="evaluasi">Evaluasi</a>
-        <a href="video.html" data-nav="video">Video</a>
-        <a href="pengembang.html" data-nav="kontak">Hubungi Kami</a>
+        <a href="video.html" data-nav="video">Video</a><a href="ujian.html" data-nav="evaluasi">Evaluasi</a>
+        
+        <a href="profil.html" data-nav="profil">Profil</a><a href="pengembang.html" data-nav="kontak">Hubungi Kami</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
@@ -41,13 +41,13 @@
 
   <div class="mobile-nav" id="mobileNav">
     <a href="home.html" data-nav="home">Home <span data-icon="chevron-right"></span></a>
-    <a href="profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a>
+    
     <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
     <a href="laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
     <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D <span data-icon="chevron-right"></span></a>
-    <a href="ujian.html" data-nav="evaluasi">Evaluasi <span data-icon="chevron-right"></span></a>
-    <a href="video.html" data-nav="video">Video <span data-icon="chevron-right"></span></a>
-    <a href="pengembang.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
+    <a href="video.html" data-nav="video">Video <span data-icon="chevron-right"></span></a><a href="ujian.html" data-nav="evaluasi">Evaluasi <span data-icon="chevron-right"></span></a>
+    
+    <a href="profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a><a href="pengembang.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
     <a class="btn btn-primary" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
   </div>
 
@@ -93,7 +93,7 @@
 
         <div class="menu-grid">
 
-          <!-- Materi Pembelajaran -->
+          <!-- Modul Materi -->
           <a class="menu-card reveal" href="materi.html" data-accent="violet">
             <span class="menu-icon" aria-hidden="true">
               <svg viewBox="0 0 64 64" fill="none">
@@ -103,13 +103,30 @@
                 <path d="M18 25c4-.3 7 .1 10 1.5M18 32c4-.3 7 .1 10 1.5M36 26.5c3-1.4 6-1.8 10-1.5M36 33.5c3-1.4 6-1.8 10-1.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
               </svg>
             </span>
-            <h3>Materi Pembelajaran</h3>
+            <h3>Modul Materi</h3>
             <p>Modul Gelombang &amp; Bunyi lengkap dengan konsep, rumus, contoh soal, dan latihan.</p>
             <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
           </a>
 
-          <!-- Simulasi Interaktif -->
-          <a class="menu-card reveal" data-delay="1" href="laboratorium.html#phet" data-accent="orange">
+          <!-- Simulasi PhET -->
+          <a class="menu-card reveal" data-delay="1" href="phet.html" data-accent="orange">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="7" y="10" width="50" height="36" rx="8" fill="currentColor" opacity=".12"/>
+                <rect x="7" y="10" width="50" height="36" rx="8" stroke="currentColor" stroke-width="3"/>
+                <path d="M13 30c4-9 8-9 12 0s8 9 12 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M25 38c4-9 8-9 12 0s8 9 12 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>
+                <path d="M32 46v7M23 53h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="45" cy="19" r="3" fill="currentColor"/>
+              </svg>
+            </span>
+            <h3>Simulasi PhET</h3>
+            <p>Dua submenu simulasi resmi PhET: Gelombang dan Bunyi, langsung di dalam situs.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
+          </a>
+
+          <!-- Laboratorium -->
+          <a class="menu-card reveal" data-delay="2" href="laboratorium.html" data-accent="blue">
             <span class="menu-icon" aria-hidden="true">
               <svg viewBox="0 0 64 64" fill="none">
                 <path d="M32 7c8 5 12 14 12 24l-6 7H26l-6-7c0-10 4-19 12-24z" fill="currentColor" opacity=".13"/>
@@ -119,8 +136,8 @@
                 <path d="M27 47c1.5 4 3 6.5 5 8 2-1.5 3.5-4 5-8" fill="currentColor" opacity=".55"/>
               </svg>
             </span>
-            <h3>Simulasi Interaktif</h3>
-            <p>Simulasi gelombang dan bunyi: coba PhET Wave Interference serta Sound Waves langsung di browser.</p>
+            <h3>Laboratorium</h3>
+            <p>Simulasi gelombang harmonik, generator bunyi, dan eksperimen PhET di satu tempat.</p>
             <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
           </a>
 

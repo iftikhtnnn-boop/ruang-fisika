@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Ruang Fisika - halaman Simulasi PhET + header halaman ringkas
+   ========================================================================== */
+
+/* ---------- Intro ringkas untuk halaman selain Home ---------- */
+.page-intro {
+  padding: 26px 0 6px;
+  background: linear-gradient(180deg, #f7fbff 0%, #fffaf2 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.page-intro .breadcrumb {
+  margin-bottom: 12px;
+}
+
+.page-intro h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-head);
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #0b2135;
+}
+
+.page-intro-lead {
+  margin: 0 0 18px;
+  max-width: 72ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--slate-600);
+}
+
+.page-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+/* ---------- Halaman Simulasi PhET ---------- */
+.phet-section {
+  padding-top: 26px;
+}
+
+.phet-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.phet-sub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--slate-200);
+  box-shadow: 0 16px 34px -28px rgba(15, 23, 42, 0.5);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+
+.phet-sub-card::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--sub-soft, rgba(6, 182, 212, 0.1));
+  pointer-events: none;
+}
+
+.phet-sub-card:hover,
+.phet-sub-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--sub-c, #0891b2);
+  box-shadow: 0 24px 40px -28px rgba(15, 23, 42, 0.45);
+}
+
+.phet-sub-card:focus-visible {
+  outline: 3px solid rgba(14, 165, 233, 0.35);
+  outline-offset: 3px;
+}
+
+.phet-sub-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--sub-soft, rgba(6, 182, 212, 0.1));
+  color: var(--sub-c, #0e7490);
+}
+
+.phet-sub-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.phet-sub-card h2 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 21px;
+  font-weight: 800;
+  color: #0b2135;
+}
+
+.phet-sub-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--slate-600);
+}
+
+.phet-sub-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--slate-500);
+}
+
+.phet-sub-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub-c, #0e7490);
+}
+
+.phet-sub-go svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Kartu simulasi ---------- */
+.phet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.phet-sim-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--slate-200);
+  overflow: hidden;
+  box-shadow: 0 14px 30px -30px rgba(15, 23, 42, 0.55);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.phet-sim-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 36px -30px rgba(15, 23, 42, 0.5);
+}
+
+.phet-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(150deg, #eef6ff, #f8fafc);
+  border-bottom: 1px solid var(--slate-200);
+  overflow: hidden;
+}
+
+.phet-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.phet-thumb-play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(15, 42, 64, 0.9);
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.6);
+}
+
+.phet-thumb-play svg {
+  width: 15px;
+  height: 15px;
+  margin-left: 1px;
+}
+
+.phet-sim-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  flex: 1;
+}
+
+.phet-sim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.phet-sim-head h3 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 800;
+  color: #0b2135;
+}
+
+.phet-badge {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.09);
+  border: 1px solid rgba(6, 182, 212, 0.24);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #0e7490;
+  white-space: nowrap;
+}
+
+.phet-sim-body > p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--slate-600);
+}
+
+.phet-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phet-focus li {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid var(--slate-200);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--slate-600);
+}
+
+.phet-sim-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.phet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--slate-500);
+  text-decoration: none;
+}
+
+.phet-link:hover {
+  color: #0e7490;
+}
+
+.phet-link svg {
+  width: 12px;
+  height: 12px;
+}
+
+.phet-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: rgba(14, 165, 233, 0.055);
+  border: 1px solid rgba(14, 165, 233, 0.16);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--slate-600);
+}
+
+.phet-note svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-top: 1px;
+  color: #0e7490;
+}
+
+.phet-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+@media (max-width: 860px) {
+  .phet-grid,
+  .phet-sub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .page-intro { padding: 20px 0 4px; }
+  .page-intro-lead { font-size: 13px; }
+  .phet-sim-body { padding: 13px; }
+  .phet-thumb img { padding: 6px; }
+}
