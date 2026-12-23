@@ -1,4 +1,4 @@
-/* Ruang Fisika — stylesheet entry point */
+﻿/* Ruang Fisika — stylesheet entry point */
 @import url("base.css");
 @import url("home.css");
 @import url("pages.css");
@@ -9,3 +9,4 @@
 @import url("lab3d.css");
 @import url("dashboard.css");
 @import url("sound-lab.css");
+@import url("sound-studio.css");

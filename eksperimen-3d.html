@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Eksperimen Virtual 3D Ruang Fisika — laboratorium 3D dengan karakter yang melakukan percobaan gelombang transversal, longitudinal, garpu tala, frekuensi bunyi, dan pemantulan bunyi.">
+  <meta name="description" content="Eksperimen 3D Ruang Fisika - pilih Physics Lab (laboratorium virtual 3D berkarakter) atau Sound Studio (laboratorium audio digital untuk merekam, menghasilkan, dan menganalisis gelombang bunyi).">
   <meta name="theme-color" content="#FFFAF2">
-  <title>Eksperimen Virtual 3D — Ruang Fisika</title>
+  <title>Eksperimen 3D - Ruang Fisika</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Ruang Fisika — beranda">
+      <a class="brand" href="index.html" aria-label="Ruang Fisika - beranda">
         <span class="brand-mark"><span data-icon="atom"></span></span>
         <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
       </a>
@@ -48,213 +48,133 @@
   </div>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero hub-hero">
       <div class="container">
         <a class="btn btn-outline btn-sm dash-back" href="dashboard.html"><span data-icon="arrow-left"></span> Kembali ke Dashboard</a>
         <div class="breadcrumb">
-          <a href="index.html">Home</a><span data-icon="chevron-right"></span><span aria-current="page">Eksperimen Virtual 3D</span>
+          <a href="index.html">Home</a><span data-icon="chevron-right"></span><span aria-current="page">Eksperimen 3D</span>
         </div>
-        <span class="eyebrow">Laboratorium 3D · karakter hidup</span>
-        <h1>Masuk ke laboratorium 3D dan saksikan eksperimen berlangsung.</h1>
-        <p class="lead">Karakter-karakter di ruangan ini benar-benar melakukan percobaan: mengayunkan tali, menekan pegas, memukul garpu tala, mengatur speaker, hingga menguji gema di depan dinding. Pilih eksperimen, atur frekuensi &amp; amplitudo, lalu putar suaranya.</p>
+        <span class="eyebrow">Eksperimen 3D · Dua laboratorium digital</span>
+        <h1>Pilih laboratoriummu: jelajahi ruang 3D, atau bedah gelombang bunyi.</h1>
+        <p class="lead">Menu Eksperimen 3D kini punya dua pintu. <strong>Physics Lab</strong> membawamu ke ruangan laboratorium virtual berkarakter, sedangkan <strong>Sound Studio</strong> mengajakmu merekam, menghasilkan, dan menganalisis bunyi dengan data audio sungguhan.</p>
         <div class="page-hero-meta">
-          <span class="badge badge-dark"><span data-icon="microscope"></span> 5 stasiun eksperimen</span>
-          <span class="badge badge-dark"><span data-icon="users"></span> Karakter beranimasi</span>
-          <span class="badge badge-dark"><span data-icon="headphones"></span> Bunyi nyata (Web Audio)</span>
-          <span class="badge badge-dark"><span data-icon="rotate-ccw"></span> Bisa diputar &amp; diulang</span>
+          <span class="badge badge-dark"><span data-icon="flask-conical"></span> Physics Lab · 5 stasiun 3D</span>
+          <span class="badge badge-dark"><span data-icon="audio-lines"></span> Sound Studio · 6 modul audio</span>
+          <span class="badge badge-dark"><span data-icon="shield-check"></span> WebGL &amp; Web Audio API</span>
         </div>
       </div>
     </section>
 
-    <section class="section lab-page exp3d-page">
+    <section class="section hub-section" aria-label="Pilihan laboratorium eksperimen 3D">
       <div class="container">
-        <div class="lab-tabs" role="tablist" aria-label="Pilih eksperimen 3D">
-          <button class="lab-tab is-active" type="button" role="tab" aria-selected="true" data-exp3d-tab="rope" id="tabRope">
-            <span data-icon="waves"></span> Gelombang Transversal
-          </button>
-          <button class="lab-tab" type="button" role="tab" aria-selected="false" data-exp3d-tab="spring" id="tabSpring">
-            <span data-icon="activity"></span> Gelombang Longitudinal
-          </button>
-          <button class="lab-tab" type="button" role="tab" aria-selected="false" data-exp3d-tab="fork" id="tabFork">
-            <span data-icon="music"></span> Getaran Garpu Tala
-          </button>
-          <button class="lab-tab" type="button" role="tab" aria-selected="false" data-exp3d-tab="speaker" id="tabSpeaker">
-            <span data-icon="volume-2"></span> Frekuensi Bunyi
-          </button>
-          <button class="lab-tab" type="button" role="tab" aria-selected="false" data-exp3d-tab="echo" id="tabEcho">
-            <span data-icon="arrow-up-right"></span> Pemantulan Bunyi
-          </button>
+        <div class="hub-grid">
+
+          <a class="hub-card hub-card--physics reveal" href="physics-lab.html">
+            <span class="hub-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 220" fill="none" role="presentation">
+                <defs>
+                  <linearGradient id="hubPhysBg" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0EA5E9" stop-opacity=".16"/>
+                    <stop offset="1" stop-color="#7C3AED" stop-opacity=".16"/>
+                  </linearGradient>
+                  <linearGradient id="hubPhysLine" x1="60" y1="50" x2="300" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0EA5E9"/>
+                    <stop offset="1" stop-color="#7C3AED"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="360" height="220" rx="18" fill="url(#hubPhysBg)"/>
+                <g opacity=".28" stroke="#0EA5E9">
+                  <path d="M0 176 180 88l180 88"/>
+                  <path d="M0 198 180 110l180 88"/>
+                  <path d="M60 220V120M180 220V88M300 220V120"/>
+                </g>
+                <ellipse cx="180" cy="74" rx="58" ry="22" stroke="url(#hubPhysLine)" stroke-width="2.4"/>
+                <ellipse cx="180" cy="74" rx="58" ry="22" stroke="url(#hubPhysLine)" stroke-width="2.4" transform="rotate(60 180 74)"/>
+                <ellipse cx="180" cy="74" rx="58" ry="22" stroke="url(#hubPhysLine)" stroke-width="2.4" transform="rotate(120 180 74)"/>
+                <circle cx="180" cy="74" r="9" fill="#10233F"/>
+                <circle cx="180" cy="74" r="4" fill="#67E8F9"/>
+                <path d="M92 150c14-18 28 18 42 0s28 18 42 0 28 18 42 0 28 18 42 0" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/>
+                <path d="M92 168c14-18 28 18 42 0s28 18 42 0 28 18 42 0 28 18 42 0" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>
+                <g stroke="#10233F" stroke-width="2.6" stroke-linecap="round">
+                  <path d="M262 130v34M250 170h24"/>
+                  <circle cx="262" cy="122" r="8" fill="#FDE68A"/>
+                </g>
+                <g stroke="#F97316" stroke-width="2.6" stroke-linecap="round">
+                  <path d="M118 128v34M106 168h24"/>
+                  <path d="M118 118v-10M118 108h8"/>
+                </g>
+                <circle cx="118" cy="106" r="4" fill="#F97316"/>
+              </svg>
+            </span>
+            <span class="hub-body">
+              <span class="hub-kicker"><span data-icon="microscope"></span> Laboratorium virtual 3D</span>
+              <span class="hub-title-row">
+                <span class="hub-title">Physics Lab</span>
+                <span class="hub-arrow"><span data-icon="arrow-right"></span></span>
+              </span>
+              <span class="hub-desc">Masuk ke ruangan laboratorium 3D dengan karakter manusia yang bisa disentuh dan diajak berinteraksi. Amati gelombang transversal pada tali, dorongan pegas longitudinal, getaran garpu tala, frekuensi speaker, dan gema di depan dinding.</span>
+              <span class="hub-tags">
+                <span>5 stasiun eksperimen</span><span>Karakter 3D</span><span>Bunyi Web Audio</span>
+              </span>
+              <span class="hub-cta">Masuk Physics Lab <span data-icon="arrow-right"></span></span>
+            </span>
+          </a>
+
+          <a class="hub-card hub-card--sound reveal" data-delay="1" href="sound-studio.html">
+            <span class="hub-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 220" fill="none" role="presentation">
+                <defs>
+                  <linearGradient id="hubSoundBg" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#22D3EE" stop-opacity=".16"/>
+                    <stop offset="1" stop-color="#8B5CF6" stop-opacity=".18"/>
+                  </linearGradient>
+                  <linearGradient id="hubSoundWave" x1="24" y1="110" x2="336" y2="110" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#22D3EE"/>
+                    <stop offset=".55" stop-color="#8B5CF6"/>
+                    <stop offset="1" stop-color="#FBBF24"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="360" height="220" rx="18" fill="url(#hubSoundBg)"/>
+                <g stroke="#E2E8F0" stroke-opacity=".6">
+                  <path d="M24 48h312M24 82h312M24 118h312M24 154h312M24 188h312" stroke-dasharray="2 8"/>
+                </g>
+                <path d="M24 110c9-42 18-42 27 0s18 42 27 0 18-54 27 0 18 54 27 0 18-30 27 0 18 30 27 0 18-48 27 0 18 48 27 0 18-36 27 0 18 36 27 0 18-24 27 0 18 24 27 0" stroke="url(#hubSoundWave)" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="24" y="156" width="312" height="26" rx="9" fill="#10233F" opacity=".08"/>
+                <g fill="#8B5CF6" opacity=".85">
+                  <rect x="38" y="164" width="5" height="10" rx="2.5"/><rect x="50" y="160" width="5" height="18" rx="2.5"/><rect x="62" y="166" width="5" height="6" rx="2.5"/><rect x="74" y="158" width="5" height="22" rx="2.5"/><rect x="86" y="163" width="5" height="12" rx="2.5"/><rect x="98" y="170" width="5" height="4" rx="2.5"/><rect x="110" y="161" width="5" height="16" rx="2.5"/><rect x="122" y="166" width="5" height="6" rx="2.5"/><rect x="134" y="157" width="5" height="24" rx="2.5"/>
+                </g>
+                <g fill="#22D3EE" opacity=".8">
+                  <rect x="150" y="162" width="5" height="14" rx="2.5"/><rect x="162" y="168" width="5" height="4" rx="2.5"/><rect x="174" y="160" width="5" height="18" rx="2.5"/><rect x="186" y="165" width="5" height="8" rx="2.5"/><rect x="198" y="158" width="5" height="22" rx="2.5"/><rect x="210" y="167" width="5" height="6" rx="2.5"/><rect x="222" y="162" width="5" height="14" rx="2.5"/><rect x="234" y="171" width="5" height="2" rx="2.5"/><rect x="246" y="159" width="5" height="20" rx="2.5"/>
+                </g>
+                <g fill="#FBBF24" opacity=".8">
+                  <rect x="262" y="165" width="5" height="8" rx="2.5"/><rect x="274" y="161" width="5" height="16" rx="2.5"/><rect x="286" y="168" width="5" height="4" rx="2.5"/><rect x="298" y="163" width="5" height="12" rx="2.5"/><rect x="310" y="166" width="5" height="6" rx="2.5"/>
+                </g>
+                <g transform="translate(48 60)" stroke="#10233F" stroke-width="2.4" stroke-linecap="round">
+                  <rect x="-9" y="-12" width="18" height="24" rx="8" fill="#E0F2FE"/>
+                  <path d="M0 12v7M-7 19h14"/>
+                </g>
+                <g transform="translate(310 60)" stroke="#10233F" stroke-width="2.4" stroke-linecap="round" fill="none">
+                  <path d="M-10-8h6l10-6v28l-10-6h-6z" fill="#FEF3C7"/>
+                  <path d="M10-4c4 2 4 8 0 10M15-8c7 4 7 13 0 17"/>
+                </g>
+              </svg>
+            </span>
+            <span class="hub-body">
+              <span class="hub-kicker"><span data-icon="audio-lines"></span> Laboratorium audio digital</span>
+              <span class="hub-title-row">
+                <span class="hub-title">Sound Studio</span>
+                <span class="hub-arrow"><span data-icon="arrow-right"></span></span>
+              </span>
+              <span class="hub-desc">Rekam suara lewat mikrofon, putar koleksi suara, buat nada sendiri, lalu bedah waveform dan spektrum frekuensinya. Bandingkan dua suara dan selesaikan tantangan bunyi dengan data pengukuran nyata.</span>
+              <span class="hub-tags">
+                <span>Live Sound</span><span>Sound Library</span><span>Generator</span><span>Analisis FFT</span>
+              </span>
+              <span class="hub-cta">Masuk Sound Studio <span data-icon="arrow-right"></span></span>
+            </span>
+          </a>
+
         </div>
-
-        <div class="exp3d-workspace">
-          <div class="sim-stage exp3d-stage">
-            <div class="sim-stage-top">
-              <span class="sim-stage-title"><i class="live-dot" aria-hidden="true"></i> <span id="exp3dStageName">stasiun-gelombang-transversal</span></span>
-              <span class="badge badge-dark"><span data-icon="activity"></span> WebGL 3D</span>
-            </div>
-            <div class="sim-canvas-area exp3d-canvas-area">
-              <canvas id="exp3dCanvas" aria-label="Laboratorium 3D interaktif: klik alat percobaan untuk mengoperasikannya. Drag untuk memutar kamera, scroll untuk zoom."></canvas>
-              <div class="exp3d-cam-hint" aria-hidden="true">
-                <span data-icon="mouse-pointer"></span> Klik alat untuk mencoba · seret untuk memutar kamera
-              </div>
-              <div class="exp3d-loading" id="exp3dLoading" role="status">Menyiapkan laboratorium 3D…</div>
-
-              <!-- Panel percobaan (muncul saat alat diklik) -->
-              <div class="exp3d-panel" id="exp3dPanel" hidden>
-                <div class="exp3d-panel-head">
-                  <span class="exp3d-panel-icon"><span data-icon="flask-conical"></span></span>
-                  <div class="exp3d-panel-title">
-                    <strong id="exp3dPanelTitle">Percobaan</strong>
-                    <small id="exp3dPanelGoal"></small>
-                  </div>
-                  <button class="exp3d-panel-close" type="button" id="exp3dPanelClose" aria-label="Kembali ke ruangan laboratorium">
-                    <span data-icon="x"></span>
-                  </button>
-                </div>
-                <div class="exp3d-panel-body">
-                  <p class="exp3d-panel-steps" id="exp3dPanelSteps"></p>
-
-                  <div class="exp3d-panel-sliders">
-                    <div class="exp3d-mini-slider">
-                      <label for="exp3dPAmp" id="exp3dPAmpLabel">Amplitudo</label>
-                      <input type="range" id="exp3dPAmp" min="10" max="100" value="45" step="1" aria-label="Atur amplitudo percobaan">
-                      <span id="exp3dPAmpOut">—</span>
-                    </div>
-                    <div class="exp3d-mini-slider">
-                      <label for="exp3dPFreq" id="exp3dPFreqLabel">Frekuensi</label>
-                      <input type="range" id="exp3dPFreq" min="10" max="100" value="35" step="1" aria-label="Atur frekuensi percobaan">
-                      <span id="exp3dPFreqOut">—</span>
-                    </div>
-                  </div>
-
-                  <div class="exp3d-panel-actions">
-                    <button class="btn btn-primary btn-sm" type="button" id="exp3dPanelPlay">
-                      <span data-icon="play"></span> <span id="exp3dPanelPlayText">Mulai</span>
-                    </button>
-                    <button class="btn btn-outline btn-sm" type="button" id="exp3dPanelReset">
-                      <span data-icon="rotate-ccw"></span> Ulangi
-                    </button>
-                    <button class="btn btn-emerald btn-sm" type="button" id="exp3dPanelAction" hidden>
-                      <span data-icon="zap"></span> <span id="exp3dPanelActionText">Lakukan</span>
-                    </button>
-                    <button class="btn btn-outline btn-sm" type="button" id="exp3dPanelSound" aria-pressed="false">
-                      <span data-icon="volume-x"></span> <span id="exp3dPanelSoundText">Suara mati</span>
-                    </button>
-                  </div>
-
-                  <div class="exp3d-panel-result" id="exp3dPanelResult" aria-live="polite"></div>
-                </div>
-              </div>
-            </div>
-            <div class="sim-stage-bottom">
-              <div class="stage-readouts" aria-hidden="true">
-                <span><i></i> <span id="exp3dReadout1">A = 0.35 m</span></span>
-                <span><i></i> <span id="exp3dReadout2">f = 1.2 Hz</span></span>
-                <span><i></i> <span id="exp3dReadout3">status: berjalan</span></span>
-              </div>
-              <div class="stage-actions">
-                <button class="icon-btn is-active" type="button" id="exp3dPlay" aria-label="Jeda animasi eksperimen">
-                  <span data-icon="pause"></span>
-                </button>
-                <button class="icon-btn" type="button" id="exp3dReset" aria-label="Ulangi eksperimen dari awal">
-                  <span data-icon="rotate-ccw"></span>
-                </button>
-                <button class="icon-btn" type="button" id="exp3dSound" aria-label="Bunyi mati — klik untuk menyalakan" aria-pressed="false">
-                  <span data-icon="volume-x"></span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <aside class="control-panel" aria-label="Kontrol eksperimen 3D">
-            <div class="control-panel-head">
-              <h3>Kontrol eksperimen</h3>
-              <span class="badge badge-emerald"><span data-icon="zap"></span> Live</span>
-            </div>
-
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="exp3dAmp" id="exp3dAmpLabel">Amplitudo <span>A</span></label>
-                <span class="slider-value" id="exp3dAmpOut">0.35 m</span>
-              </div>
-              <input type="range" id="exp3dAmp" min="10" max="100" value="45" step="1">
-            </div>
-
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="exp3dFreq" id="exp3dFreqLabel">Frekuensi <span>f</span></label>
-                <span class="slider-value" id="exp3dFreqOut">1.2 Hz</span>
-              </div>
-              <input type="range" id="exp3dFreq" min="10" max="100" value="35" step="1">
-            </div>
-
-            <div class="control-note">
-              <span data-icon="info"></span>
-              <span id="exp3dFormula">Saat tangan bergerak naik-turun, energi merambat sepanjang tali membentuk gelombang transversal.</span>
-            </div>
-
-            <div class="control-note">
-              <span data-icon="lightbulb"></span>
-              <span id="exp3dHint">Amati: ujung tali di tangan naik-turun mengikuti tangan, tetapi bagian tali yang jauh baru bergerak beberapa saat kemudian — itulah waktu rambat gelombang.</span>
-            </div>
-
-            <p class="exp3d-note">Kamera bebas: seret area 3D untuk memutar, scroll untuk zoom. Bunyi aktif hanya setelah tombol suara dinyalakan (aturan browser).</p>
-          </aside>
-        </div>
-
-        <div class="lab-guide">
-          <article class="guide-card">
-            <span class="icon"><span data-icon="target"></span></span>
-            <div>
-              <h3 id="exp3dGuideTitle">Eksperimen 1 · Gelombang transversal</h3>
-              <p id="exp3dGuideText">Karakter mengayunkan ujung tali ke atas dan ke bawah. Puncak dan lembah merambat menjauh dari tangan menuju penjepit di ujung tali. Naikkan frekuensi dan lihat gelombang makin rapat.</p>
-            </div>
-          </article>
-          <article class="guide-card">
-            <span class="icon"><span data-icon="activity"></span></span>
-            <div>
-              <h3>Eksperimen 2 · Gelombang longitudinal</h3>
-              <p>Karakter mendorong dan menarik ujung pegas sepanjang arah pegas. Rapatan (coil memadat) dan renggangan (coil mengendur) merambat sepanjang pegas.</p>
-            </div>
-          </article>
-          <article class="guide-card">
-            <span class="icon"><span data-icon="music"></span></span>
-            <div>
-              <h3>Eksperimen 3 · Getaran garpu tala</h3>
-              <p>Karakter memukul garpu tala dengan pemukul. Kedua cabang bergetar cepat, lalu bunyi dengan nada sesuai frekuensi garpu tala terdengar.</p>
-            </div>
-          </article>
-          <article class="guide-card">
-            <span class="icon"><span data-icon="volume-2"></span></span>
-            <div>
-              <h3>Eksperimen 4 · Frekuensi bunyi</h3>
-              <p>Karakter memutar knob speaker. Naikkan frekuensi untuk nada makin tinggi — gelombang bunyi yang memancar juga makin rapat. Nyalakan suara untuk mendengarnya.</p>
-            </div>
-          </article>
-          <article class="guide-card">
-            <span class="icon"><span data-icon="arrow-up-right"></span></span>
-            <div>
-              <h3>Eksperimen 5 · Pemantulan bunyi</h3>
-              <p>Karakter menepuk tangan di depan dinding. Gelombang bunyi merambat ke dinding, memantul, dan kembali — itulah gema. Semakin dekat dinding, gema makin sulit dibedakan.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="lab-disclaimer">
-          <span data-icon="shield-check"></span>
-          <span>Laboratorium 3D dirender langsung di peramban dengan WebGL (three.js). Bunyi dibuat sintetis memakai Web Audio API — tidak ada audio yang diunggah atau disimpan. Simulasi PhET dan laboratorium 2D tetap tersedia.</span>
-        </div>
-
-        <div class="eval-cta reveal">
-          <span class="eval-cta-icon"><span data-icon="notebook-pen"></span></span>
-          <div>
-            <h3>Sudah mencoba semua percobaan?</h3>
-            <p>Uji pemahamanmu lewat 5 pertanyaan evaluasi tentang kelima eksperimen — lengkap dengan pembahasan.</p>
-          </div>
-          <button class="btn btn-primary" type="button" data-open-eval>
-            <span data-icon="play"></span> Ikuti Evaluasi Eksperimen
-          </button>
-        </div>
+        <p class="hub-note"><span data-icon="info"></span> Kedua laboratorium saling melengkapi: Physics Lab menampilkan percobaan tiga dimensi berkarakter, sedangkan Sound Studio berfokus pada data audio yang benar-benar diukur di perangkatmu.</p>
       </div>
     </section>
   </main>
@@ -312,45 +232,8 @@
     </div>
   </footer>
 
-  <!-- Modal evaluasi eksperimen -->
-  <div class="quiz-modal" id="evalModal" aria-hidden="true">
-    <div class="quiz-modal-card">
-      <button class="quiz-modal-close" type="button" data-close-eval aria-label="Tutup evaluasi"><span data-icon="x"></span></button>
-      <div class="latihan-block" data-latihan="exp3d-eval"></div>
-    </div>
-  </div>
-
   <script src="assets/js/main.js" defer></script>
-
-  <script src="assets/js/vendor/three.min.js" defer></script>
-  <script src="assets/js/lab3d.js" defer></script>
   <script src="assets/js/ai.js" defer></script>
-  <script src="assets/js/latihan-data.js" defer></script>
-  <script src="assets/js/latihan.js" defer></script>
   <script src="assets/js/back.js" defer></script>
-  <script>
-    (function () {
-      var modal = document.getElementById("evalModal");
-      if (!modal) return;
-      document.querySelectorAll("[data-open-eval]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          modal.classList.add("is-open");
-          document.body.style.overflow = "hidden";
-        });
-      });
-      modal.addEventListener("click", function (e) {
-        if (e.target === modal || e.target.closest("[data-close-eval]")) {
-          modal.classList.remove("is-open");
-          document.body.style.overflow = "";
-        }
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && modal.classList.contains("is-open")) {
-          modal.classList.remove("is-open");
-          document.body.style.overflow = "";
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
