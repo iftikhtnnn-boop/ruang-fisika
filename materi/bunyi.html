@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Modul Bunyi: sifat gelombang bunyi, medium, rentang pendengaran, tinggi nada, resonansi, dan Efek Doppler lengkap dengan contoh soal.">
+  <meta name="description" content="Modul Bunyi lengkap: sumber dan perambatan bunyi, cepat rambat, rentang pendengaran, tinggi nada dan kuat bunyi, intensitas dan taraf intensitas, resonansi, pemantulan/gaung/gema, serta Efek Doppler — dengan contoh soal dan kuis.">
   <meta name="theme-color" content="#FFFAF2">
   <title>Bunyi &amp; Pendengaran — Modul Fisika | Ruang Fisika</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
@@ -61,8 +61,8 @@
             <h1>Bunyi &amp; Pendengaran: dari getaran menjadi pengalaman.</h1>
             <p class="lead">Bunyi adalah gelombang yang membawa informasi dan emosi. Pelajari bagaimana getaran menjadi nada, mengapa gitar bisa bergema, dan bagaimana Efek Doppler bekerja.</p>
             <div class="article-meta-row">
-              <span><span data-icon="clock"></span> 22 menit baca</span>
-              <span><span data-icon="layers"></span> 7 sub-topik</span>
+              <span><span data-icon="clock"></span> 40 menit baca</span>
+              <span><span data-icon="layers"></span> 9 sub-topik</span>
               <span><span data-icon="graduation-cap"></span> SMA kelas XI</span>
               <span><span data-icon="volume-2"></span> Audio interaktif</span>
             </div>
@@ -90,7 +90,9 @@
               <li><a href="#medium">Medium &amp; cepat rambat</a></li>
               <li><a href="#pendengaran">Rentang pendengaran</a></li>
               <li><a href="#pitch">Tinggi nada &amp; kuat bunyi</a></li>
+              <li><a href="#intensitas">Intensitas &amp; taraf intensitas</a></li>
               <li><a href="#resonansi">Resonansi</a></li>
+              <li><a href="#pemantulan">Pemantulan, gaung &amp; gema</a></li>
               <li><a href="#doppler">Efek Doppler</a></li>
               <li><a href="#rangkuman">Rangkuman &amp; kuis</a></li>
             </ul>
@@ -103,6 +105,13 @@
               <small>Buka <a href="../laboratorium.html#sound">generator nada</a> dan bandingkan 100 Hz dengan 1.000 Hz.</small>
             </div>
           </div>
+          <div class="sidebar-cta">
+            <span class="icon"><span data-icon="notebook-pen"></span></span>
+            <div>
+              <strong>Latihan &amp; navigasi</strong>
+              <small><a href="#latihan-soal">Kerjakan latihan soal</a> · <a href="../materi.html">Kembali ke daftar materi</a></small>
+            </div>
+          </div>
         </div>
       </aside>
 
@@ -113,8 +122,14 @@
             Ketika kamu berbicara atau memetik gitar, sesuatu bergetar. Getaran itu mendorong partikel udara
             di sekitarnya, menciptakan daerah <strong>rapatan</strong> (partikel lebih rapat) dan
             <strong>renggangan</strong> (partikel lebih renggang). Pola ini merambat ke segala arah hingga
-            mencapai telingamu.
+            mencapai telingamu, lalu otak menafsirkannya sebagai bunyi.
           </p>
+          <p>
+            Bunyi adalah salah satu gelombang paling dekat dengan kehidupan kita: suara guru, musik, klakson,
+            gemuruh hujan, hingga denyut jantung. Semua itu adalah getaran materi yang diterjemahkan oleh
+            telinga dan otak menjadi pengalaman.
+          </p>
+
           <div class="key-concept">
             <span class="kc-icon"><span data-icon="lightbulb"></span></span>
             <div>
@@ -122,16 +137,77 @@
               <p>Bunyi adalah <strong>gelombang longitudinal mekanik</strong> yang dihasilkan oleh benda bergetar dan merambat melalui medium material.</p>
             </div>
           </div>
+
+          <h3>Bagaimana bunyi terbentuk?</h3>
           <p>
-            Karena bunyi adalah gelombang longitudinal, arah getar partikel udara sejajar dengan arah rambat
-            bunyi. Ini berbeda dengan gelombang pada dawai yang arah getarnya tegak lurus arah rambat.
+            Prosesnya berjalan dalam tiga tahap. Pertama, <strong>sumber bunyi bergetar</strong> ke depan dan
+            ke belakang. Kedua, gerakan itu <strong>memampatkan dan merenggangkan medium</strong> di dekatnya:
+            saat sumber bergerak maju, partikel udara terdesak (rapatan); saat mundur, partikel merenggang
+            (renggangan). Ketiga, karena partikel saling menumbuk, <strong>pola rapatan–renggangan merambat</strong>
+            ke segala arah dengan kecepatan yang ditentukan medium, bukan oleh kekuatan sumber.
           </p>
+
+          <figure>
+            <svg viewBox="0 0 440 150" role="img" aria-label="Diagram perambatan bunyi: sumber bergetar di kiri mengirim pola rapatan dan renggangan melalui partikel udara menuju telinga di kanan" style="width:100%;height:auto;display:block">
+              <rect width="440" height="150" fill="#f8fafc" rx="12"/>
+              <g transform="translate(18 52)" fill="#0f172a">
+                <rect x="0" y="8" width="16" height="30" rx="4" opacity=".85"/>
+                <path d="M16 8 38 0v46L16 38z" opacity=".7"/>
+              </g>
+              <g stroke="#06b6d4" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8">
+                <path d="M62 56a18 18 0 0 1 0 38"/>
+                <path d="M70 50a26 26 0 0 1 0 50"/>
+                <path d="M78 44a34 34 0 0 1 0 62"/>
+              </g>
+              <g fill="#22d3ee">
+                <circle cx="112" cy="75" r="3"/><circle cx="122" cy="75" r="3"/><circle cx="131" cy="75" r="3"/><circle cx="139" cy="75" r="3"/><circle cx="146" cy="75" r="3"/>
+                <circle cx="166" cy="75" r="3"/><circle cx="184" cy="75" r="3"/><circle cx="202" cy="75" r="3"/>
+                <circle cx="224" cy="75" r="3"/><circle cx="232" cy="75" r="3"/><circle cx="239" cy="75" r="3"/><circle cx="245" cy="75" r="3"/><circle cx="250" cy="75" r="3"/>
+                <circle cx="270" cy="75" r="3"/><circle cx="288" cy="75" r="3"/><circle cx="306" cy="75" r="3"/>
+                <circle cx="326" cy="75" r="3"/><circle cx="334" cy="75" r="3"/><circle cx="341" cy="75" r="3"/>
+              </g>
+              <g stroke="#10b981" stroke-width="1.4" fill="none">
+                <path d="M108 50h42" stroke-dasharray="3 3"/><path d="M108 45v10M150 45v10"/>
+                <text x="129" y="38" fill="#047857" font-family="monospace" font-size="9" text-anchor="middle">rapatan</text>
+              </g>
+              <g stroke="#f59e0b" stroke-width="1.4" fill="none">
+                <path d="M168 50h76" stroke-dasharray="3 3"/><path d="M168 45v10M244 45v10"/>
+                <text x="206" y="38" fill="#b45309" font-family="monospace" font-size="9" text-anchor="middle">renggangan</text>
+              </g>
+              <g stroke="#0f172a" stroke-width="2.6" fill="none" stroke-linecap="round">
+                <path d="M386 54c-16 0-25 13-25 28 0 12 6 19 13 24 5 4 7 8 7 14"/>
+                <path d="M381 66c-7 0-12 6-12 14 0 6 4 9 8 12 3 2 5 4 5 8"/>
+              </g>
+              <text x="372" y="132" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">telinga</text>
+              <g stroke="#7c3aed" stroke-width="1.6" fill="#7c3aed">
+                <path d="M96 110h240" stroke-dasharray="5 4"/>
+                <path d="m330 105 7 5-7 5"/>
+              </g>
+              <text x="216" y="126" fill="#6d28d9" font-family="monospace" font-size="9" text-anchor="middle">arah rambat bunyi</text>
+              <text x="34" y="105" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">sumber</text>
+            </svg>
+            <figcaption>Perambatan bunyi: pola rapatan–renggangan merambat, bukan molekul udaranya.</figcaption>
+          </figure>
+
+          <h3>Sumber bunyi</h3>
+          <p>
+            Setiap benda yang bergetar dapat menjadi sumber bunyi: senar gitar, membran drum, pita suara,
+            garpu tala, kolom udara di seruling, hingga diafragma speaker. Yang penting bukan bahannya,
+            melainkan adanya getaran yang diteruskan ke medium di sekitarnya.
+          </p>
+
           <h3>Tiga syarat bunyi dapat terdengar</h3>
           <ul>
             <li><strong>Ada sumber bunyi</strong> — benda yang bergetar.</li>
             <li><strong>Ada medium</strong> — udara, air, atau zat padat sebagai perantara.</li>
-            <li><strong>Ada pendengar</strong> — telinga atau alat penerima dalam jangkauan frekuensi.</li>
+            <li><strong>Ada pendengar</strong> — telinga atau alat penerima, dan frekuensinya berada dalam jangkauan penerima.</li>
           </ul>
+
+          <p>
+            Karena bunyi adalah gelombang longitudinal, arah getar partikel udara sejajar dengan arah rambat
+            bunyi. Ini berbeda dengan gelombang pada dawai yang arah getarnya tegak lurus arah rambat.
+          </p>
+
           <div class="mascot-callout alert">
             <div class="mascot-mini"><img src="../assets/img/physia-avatar.svg" alt="PHYSIA"></div>
             <div>
@@ -139,12 +215,51 @@
               <p>Di ruang hampa tidak ada medium, sehingga <strong>bunyi tidak dapat merambat</strong>. Ledakan besar di luar angkasa tidak akan terdengar walau cahayanya terlihat. Yang merambat adalah getaran, bukan partikel udara itu sendiri.</p>
             </div>
           </div>
+
+          <div class="mascot-callout">
+            <div class="mascot-mini"><img src="../assets/img/physia-avatar.svg" alt="PHYSIA"></div>
+            <div>
+              <span class="callout-label">Coba di lab</span>
+              <p>Buka <a href="../sound-studio.html">Sound Studio</a> modul <strong>Live Sound</strong> lalu rekam dirimu mengucapkan satu kalimat. Amati bentuk waveform-nya: setiap suku kata menghasilkan pola amplitudo yang berbeda!</p>
+            </div>
+          </div>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh konseptual</span> Mengapa kita tidak mendengar bunyi di ruang hampa? <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Ruang hampa berarti hampir tidak ada partikel material.</p>
+              <div class="step"><b>1</b><span>Bunyi adalah gelombang <code>mekanik</code>: ia membutuhkan partikel untuk saling mendorong.</span></div>
+              <div class="step"><b>2</b><span>Tanpa partikel, rapatan dan renggangan tidak dapat terbentuk, sehingga energi getaran tidak diteruskan.</span></div>
+              <div class="step"><b>3</b><span>Cahaya tetap bisa sampai karena ia gelombang elektromagnetik yang tidak memerlukan medium.</span></div>
+              <span class="answer">Kesimpulan: bunyi memerlukan medium material.</span>
+            </div>
+          </details>
+
+          <div class="quiz-card" data-quiz>
+            <div class="quiz-head">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div><strong>Latihan · Bunyi sebagai gelombang</strong><small>1 soal singkat</small></div>
+            </div>
+            <div class="quiz-question" data-correct="b" data-explanation="Tepat. Bunyi adalah gelombang longitudinal: partikel medium bergetar sejajar arah rambat sehingga terbentuk rapatan dan renggangan.">
+              <p>1. Bunyi termasuk gelombang longitudinal karena…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b1a" value="a"> getarannya tegak lurus arah rambat</label>
+                <label class="quiz-option"><input type="radio" name="b1a" value="b"> getarannya sejajar arah rambat</label>
+                <label class="quiz-option"><input type="radio" name="b1a" value="c"> tidak memerlukan medium</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa</button>
+              <span class="quiz-score" data-quiz-score></span>
+            </div>
+          </div>
         </section>
 
         <section id="medium" class="prose reveal">
           <h2><span class="h2-icon"><span data-icon="gauge"></span></span> Medium &amp; cepat rambat bunyi</h2>
           <p>
-            Cepat rambat bunyi bergantung pada sifat medium, terutama <strong>kekakuan</strong> dan
+            Cepat rambat bunyi bergantung pada sifat medium, terutama <strong>kekakuan (elastisitas)</strong> dan
             <strong>kerapatan</strong> partikelnya. Umumnya bunyi merambat paling cepat di zat padat,
             lalu cairan, dan paling lambat di gas.
           </p>
@@ -154,23 +269,83 @@
                 <tr><th>Medium</th><th>Cepat rambat (perkiraan)</th><th>Keterangan</th></tr>
               </thead>
               <tbody>
+                <tr><td>Udara (0 °C)</td><td><strong>331 m/s</strong></td><td>Nilai acuan pada suhu beku.</td></tr>
                 <tr><td>Udara (20 °C)</td><td><strong>343 m/s</strong></td><td>Sering dibulatkan menjadi 340 m/s.</td></tr>
-                <tr><td>Air</td><td><strong>±1.480 m/s</strong></td><td>Lebih cepat karena partikel lebih rapat.</td></tr>
-                <tr><td>Besi</td><td><strong>±5.120 m/s</strong></td><td>Sangat cepat; bunyi merambat baik di logam.</td></tr>
+                <tr><td>Air (± 25 °C)</td><td><strong>± 1.480 m/s</strong></td><td>Lebih cepat daripada di udara.</td></tr>
+                <tr><td>Air laut</td><td><strong>± 1.530 m/s</strong></td><td>Dipakai pada sonar.</td></tr>
+                <tr><td>Kayu</td><td><strong>± 3.300 m/s</strong></td><td>Bergantung jenis dan arah serat.</td></tr>
+                <tr><td>Besi</td><td><strong>± 5.120 m/s</strong></td><td>Sangat cepat; bunyi merambat baik di logam.</td></tr>
                 <tr><td>Ruang hampa</td><td><strong>Tidak merambat</strong></td><td>Tidak ada partikel medium.</td></tr>
               </tbody>
             </table>
           </div>
           <p>
-            Suhu juga memengaruhi cepat rambat bunyi di udara. Semakin tinggi suhu, partikel bergerak lebih
-            cepat sehingga bunyi merambat sedikit lebih cepat. Namun untuk soal-soal dasar, nilai
-            <code>v = 340 m/s</code> biasanya sudah cukup.
+            Mengapa zat padat lebih cepat? Partikel zat padat terikat sangat kuat dan berdekatan, sehingga
+            dorongan dari satu partikel cepat diteruskan ke partikel berikutnya. Meskipun zat padat lebih rapat,
+            kekakuannya jauh lebih besar dan efek itulah yang menang. Pada gas, partikel berjauhan dan hanya
+            berinteraksi saat bertumbukan, sehingga perambatan lebih lambat.
           </p>
+
+          <h3>Pengaruh suhu pada bunyi di udara</h3>
+          <p>
+            Suhu juga memengaruhi cepat rambat bunyi di udara. Semakin tinggi suhu, partikel bergerak lebih
+            cepat sehingga bunyi merambat sedikit lebih cepat. Untuk udara kering, pendekatan yang sering
+            dipakai adalah:
+          </p>
+          <div class="formula-card">
+            <div class="formula-main"><span class="var">v</span> <span class="op">≈</span> <span class="num">331</span> <span class="op">+</span> <span class="num">0,6</span><span class="var">t</span></div>
+            <div class="formula-desc">v = cepat rambat (m/s) · t = suhu udara (°C) · berlaku untuk udara kering pada rentang suhu biasa</div>
+          </div>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 1</span> Cepat rambat bunyi pada suhu 25 °C <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Berapa perkiraan cepat rambat bunyi di udara pada suhu 25 °C?</p>
+              <div class="step"><b>Diketahui</b><span><code>t = 25 °C</code>.</span></div>
+              <div class="step"><b>Rumus</b><span><code>v ≈ 331 + 0,6 t</code>.</span></div>
+              <div class="step"><b>Hitung</b><span><code>v ≈ 331 + 0,6 × 25 = 331 + 15 = 346 m/s</code>.</span></div>
+              <span class="answer">v ≈ 346 m/s</span>
+              <p>Lebih hangat → bunyi sedikit lebih cepat.</p>
+            </div>
+          </details>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 2</span> Jarak kilat dari selisih waktu petir <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Kamu melihat kilat lalu mendengar guntur 3 s kemudian. Jika v bunyi = 340 m/s, perkirakan jarak sumber petir. (Cahaya kilat dianggap tiba hampir seketika.)</p>
+              <div class="step"><b>Diketahui</b><span><code>v = 340 m/s</code>, <code>t = 3 s</code>.</span></div>
+              <div class="step"><b>Rumus</b><span><code>s = v · t</code>.</span></div>
+              <div class="step"><b>Hitung</b><span><code>s = 340 × 3 = 1.020 m</code>.</span></div>
+              <span class="answer">s ≈ 1.020 m ≈ 1 km</span>
+              <p>Aturan praktis: setiap 3 detik selisih ≈ 1 km jarak petir.</p>
+            </div>
+          </details>
+
           <div class="mascot-callout">
             <div class="mascot-mini"><img src="../assets/img/physia-avatar.svg" alt="PHYSIA"></div>
             <div>
               <span class="callout-label">Trivia</span>
               <p>Karena bunyi merambat lebih cepat di air, suara bisa terdengar lebih jauh di bawah air. Namun telinga manusia tidak berevolusi untuk mendengar optimal di air — arah datangnya suara jadi sulit ditentukan.</p>
+            </div>
+          </div>
+
+          <div class="quiz-card" data-quiz>
+            <div class="quiz-head">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div><strong>Latihan · Medium</strong><small>1 soal singkat</small></div>
+            </div>
+            <div class="quiz-question" data-correct="c" data-explanation="Tepat. Umumnya v(udara) < v(air) < v(besi) karena kekakuan medium yang lebih besar meneruskan getaran lebih cepat.">
+              <p>1. Urutan cepat rambat bunyi dari yang paling lambat ke tercepat adalah…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b2a" value="a"> besi → air → udara</label>
+                <label class="quiz-option"><input type="radio" name="b2a" value="b"> air → udara → besi</label>
+                <label class="quiz-option"><input type="radio" name="b2a" value="c"> udara → air → besi</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa</button>
+              <span class="quiz-score" data-quiz-score></span>
             </div>
           </div>
         </section>
@@ -210,6 +385,13 @@
             </div>
           </div>
 
+          <p>
+            Batas 20 Hz–20 kHz adalah perkiraan untuk orang muda dengan pendengaran sehat. Seiring usia,
+            sel-sel rambut di koklea perlahan berkurang, terutama untuk frekuensi tinggi: orang dewasa sering
+            sudah tidak mendengar di atas 15 kHz. Hewan memiliki jangkauan berbeda: anjing hingga ± 45 kHz,
+            kelelawar dan lumba-lumba hingga ratusan kHz, sedangkan gajah dapat mendengar infrasonik.
+          </p>
+
           <h3>Skala desibel: seberapa kuat?</h3>
           <div class="table-wrap">
             <table>
@@ -224,6 +406,30 @@
                 <tr><td>120 dB</td><td>Konser sangat keras</td><td>Ambang rasa sakit</td></tr>
               </tbody>
             </table>
+          </div>
+          <p>
+            Angka desibel di atas adalah <strong>taraf intensitas</strong> yang mengukur kuat bunyi secara logaritmik.
+            Rumus dan cara menghitungnya dibahas lengkap di bagian <a href="#intensitas">intensitas bunyi</a>.
+          </p>
+
+          <div class="quiz-card" data-quiz>
+            <div class="quiz-head">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div><strong>Latihan · Rentang dengar</strong><small>1 soal singkat</small></div>
+            </div>
+            <div class="quiz-question" data-correct="a" data-explanation="Tepat. Manusia tidak mendengar infrasonik (< 20 Hz) maupun ultrasonik (> 20 kHz); keduanya di luar jangkauan normal.">
+              <p>1. Manusia normal tidak dapat mendengar…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b3a" value="a"> infrasonik dan ultrasonik</label>
+                <label class="quiz-option"><input type="radio" name="b3a" value="b"> semua suara di atas 100 Hz</label>
+                <label class="quiz-option"><input type="radio" name="b3a" value="c"> hanya suara di bawah 20 Hz</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa</button>
+              <span class="quiz-score" data-quiz-score></span>
+            </div>
           </div>
         </section>
 
@@ -259,11 +465,149 @@
             pola ini sebagai nada yang “sama” pada oktaf berbeda.
           </p>
 
+          <h3>Warna bunyi (timbre)</h3>
+          <p>
+            Dua alat musik dapat memainkan nada yang sama (misalnya 440 Hz) tetapi terdengar berbeda. Perbedaannya
+            ada pada <strong>timbre</strong> atau warna bunyi, yang ditentukan oleh campuran harmonisa. Gitar yang
+            dipetik dan seruling sama-sama menghasilkan 440 Hz, tetapi gitar memiliki harmonisa 880 Hz, 1.320 Hz,
+            dan seterusnya dengan kekuatan tertentu, sedangkan seruling lebih didominasi fundamental.
+          </p>
+
           <div class="mascot-callout">
             <div class="mascot-mini"><img src="../assets/img/physia-avatar.svg" alt="PHYSIA"></div>
             <div>
               <span class="callout-label">Eksperimen mendengar</span>
-              <p>Buka <a href="../laboratorium.html#sound">generator nada</a>, lalu tekan preset <strong>C4 (262 Hz)</strong> dan <strong>A4 (440 Hz)</strong>. Perhatikan: keduanya terdengar berbeda tinggi, tetapi volume bisa kamu atur terpisah.</p>
+              <p>Buka <a href="../laboratorium.html#sound">generator nada</a>, lalu tekan preset <strong>C4 (262 Hz)</strong> dan <strong>A4 (440 Hz)</strong>. Perhatikan: keduanya terdengar berbeda tinggi, tetapi volume bisa kamu atur terpisah. Setelah itu coba <a href="../sound-studio.html">Sound Studio</a> untuk melihat spektrum harmonisanya.</p>
+            </div>
+          </div>
+
+          <div class="quiz-card" data-quiz>
+            <div class="quiz-head">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div><strong>Latihan · Pitch &amp; loudness</strong><small>1 soal singkat</small></div>
+            </div>
+            <div class="quiz-question" data-correct="b" data-explanation="Tepat. Frekuensi menentukan tinggi nada; amplitudo menentukan kuat bunyi. Dua besaran ini independen.">
+              <p>1. Jika sebuah nada diperbesar volumenya tanpa mengubah frekuensi, yang berubah adalah…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b4a" value="a"> tinggi nadanya</label>
+                <label class="quiz-option"><input type="radio" name="b4a" value="b"> amplitudonya</label>
+                <label class="quiz-option"><input type="radio" name="b4a" value="c"> panjang gelombangnya</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa</button>
+              <span class="quiz-score" data-quiz-score></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="intensitas" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="bar-chart"></span></span> Intensitas &amp; taraf intensitas bunyi</h2>
+          <p>
+            “Keras” adalah persepsi. Untuk mengukurnya secara kuantitatif, fisika memakai
+            <strong>intensitas bunyi</strong> (daya per satuan luas) dan <strong>taraf intensitas</strong>
+            (dalam desibel).
+          </p>
+
+          <div class="formula-card">
+            <div class="formula-main"><span class="var">I</span> <span class="op">=</span> <span class="frac"><span class="num"><span class="var">P</span></span><span class="den"><span class="var">A</span></span></span> <span class="op">=</span> <span class="frac"><span class="num"><span class="var">P</span></span><span class="den">4π<span class="var">r</span><sup>2</sup></span></span></div>
+            <div class="formula-desc">I = intensitas (W/m²) · P = daya bunyi (W) · A = luas bidang bola 4πr² (m²) · r = jarak dari sumber (m)</div>
+          </div>
+          <p>
+            Bunyi dari sumber titik menyebar ke segala arah seperti permukaan bola yang mengembang. Energi
+            totalnya tetap, tetapi tersebar pada luas yang makin besar, sehingga intensitas mengecil sebanding
+            <code>1/r²</code> (hukum kuadrat terbalik).
+          </p>
+
+          <div class="formula-card">
+            <div class="formula-main"><span class="var">TI</span> <span class="op">=</span> <span class="num">10</span> log <span class="op">(</span><span class="frac"><span class="num"><span class="var">I</span></span><span class="den"><span class="var">I</span><sub>0</sub></span></span><span class="op">)</span> dB</div>
+            <div class="formula-desc">TI = taraf intensitas (dB) · I = intensitas (W/m²) · I₀ = 10⁻¹² W/m² (ambang pendengaran pada 1 kHz)</div>
+          </div>
+          <p>
+            Skala desibel bersifat logaritmik karena telinga manusia merespons rentang intensitas yang sangat
+            lebar (dari 10⁻¹² sampai lebih dari 1 W/m²). Kenaikan 10 dB berarti intensitasnya sepuluh kali
+            lebih besar; kenaikan 3 dB berarti dua kali lipat.
+          </p>
+
+          <h3>Sifat praktis skala dB</h3>
+          <ul>
+            <li><strong>2 sumber identik</strong> → TI bertambah 10 log 2 ≈ 3 dB.</li>
+            <li><strong>n sumber identik</strong> → <code>TIₙ = TI₁ + 10 log n</code>.</li>
+            <li><strong>Jarak dua kali lipat</strong> (sumber titik) → intensitas jadi ¼ → TI turun 20 log 2 ≈ 6 dB.</li>
+            <li><strong>Jarak sepuluh kali lipat</strong> → TI turun 20 dB.</li>
+          </ul>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 1</span> Intensitas dan TI dari daya sumber <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Sumber bunyi berdaya 0,1 W memancar ke segala arah. Tentukan intensitas dan taraf intensitas pada jarak 5 m.</p>
+              <div class="step"><b>Diketahui</b><span><code>P = 0,1 W</code>, <code>r = 5 m</code>.</span></div>
+              <div class="step"><b>Ditanya</b><span>I dan TI.</span></div>
+              <div class="step"><b>Rumus</b><span><code>I = P / (4πr²)</code>, lalu <code>TI = 10 log(I/I₀)</code>.</span></div>
+              <div class="step"><b>Hitung</b><span><code>I = 0,1 / (4π × 25) = 0,1 / 314 ≈ 3,18 × 10⁻⁴ W/m²</code>.</span></div>
+              <div class="step"><b>TI</b><span><code>TI = 10 log(3,18 × 10⁻⁴ / 10⁻¹²) = 10 log(3,18 × 10⁸) ≈ 85 dB</code>.</span></div>
+              <span class="answer">I ≈ 3,18 × 10⁻⁴ W/m² dan TI ≈ 85 dB</span>
+              <p>Setara lalu lintas padat: cukup keras, dan berisiko bila didengar lama.</p>
+            </div>
+          </details>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 2</span> Menghitung TI dari intensitas <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Intensitas sebuah bunyi adalah 10⁻⁵ W/m². Berapa taraf intensitasnya?</p>
+              <div class="step"><b>Rumus</b><span><code>TI = 10 log(I/I₀)</code>.</span></div>
+              <div class="step"><b>Hitung</b><span><code>TI = 10 log(10⁻⁵ / 10⁻¹²) = 10 log(10⁷) = 70 dB</code>.</span></div>
+              <span class="answer">TI = 70 dB</span>
+            </div>
+          </details>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 3</span> Empat sumber identik <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Satu mesin menghasilkan 70 dB. Berapa taraf intensitas total 4 mesin identik?</p>
+              <div class="step"><b>Rumus</b><span><code>TIₙ = TI₁ + 10 log n</code>.</span></div>
+              <div class="step"><b>Hitung</b><span><code>TI₄ = 70 + 10 log 4 = 70 + 6 = 76 dB</code>.</span></div>
+              <span class="answer">TI₄ = 76 dB</span>
+              <p>Empat kali energi hanya menambah 6 dB — karena skala logaritmik.</p>
+            </div>
+          </details>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 4</span> Pengaruh jarak <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Taraf intensitas pada jarak 1 m adalah 80 dB. Berapa pada jarak 10 m (sumber titik)?</p>
+              <div class="step"><b>Rumus</b><span><code>TI₂ = TI₁ − 20 log(r₂/r₁)</code>.</span></div>
+              <div class="step"><b>Hitung</b><span><code>TI₂ = 80 − 20 log 10 = 80 − 20 = 60 dB</code>.</span></div>
+              <span class="answer">TI₂ = 60 dB</span>
+            </div>
+          </details>
+
+          <div class="mascot-callout">
+            <div class="mascot-mini"><img src="../assets/img/physia-avatar.svg" alt="PHYSIA"></div>
+            <div>
+              <span class="callout-label">Coba di lab</span>
+              <p>Di <a href="../sound-studio.html">Sound Studio</a> modul <strong>Amplitude Analyzer</strong>, bandingkan suara pelan dan keras. Ingat: angka persen di sana adalah amplitudo digital relatif, bukan dB SPL terkalibrasi.</p>
+            </div>
+          </div>
+
+          <div class="quiz-card" data-quiz>
+            <div class="quiz-head">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div><strong>Latihan · Intensitas</strong><small>1 soal singkat</small></div>
+            </div>
+            <div class="quiz-question" data-correct="b" data-explanation="Tepat. 10 log 100 = 20 dB, jadi 60 + 20 = 80 dB.">
+              <p>1. Bunyi 60 dB diperkuat 100 kali intensitasnya menjadi…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b5a" value="a"> 160 dB</label>
+                <label class="quiz-option"><input type="radio" name="b5a" value="b"> 80 dB</label>
+                <label class="quiz-option"><input type="radio" name="b5a" value="c"> 600 dB</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa</button>
+              <span class="quiz-score" data-quiz-score></span>
             </div>
           </div>
         </section>
@@ -279,18 +623,160 @@
             <div class="formula-main"><span class="var">f</span><sub>0</sub> <span class="op">=</span> <span class="frac"><span class="num">1</span><span class="den">2π</span></span> <span class="op">·</span> <span class="frac"><span class="num">1</span><span class="den"><span class="var">T</span></span></span></div>
             <div class="formula-desc">Frekuensi alami bergantung pada sifat osilator; pada ayunan sederhana f₀ = 1/T.</div>
           </div>
+
+          <figure>
+            <svg viewBox="0 0 340 170" role="img" aria-label="Kurva resonansi: amplitudo getaran paling besar saat frekuensi penggetar sama dengan frekuensi alami f nol">
+              <rect width="340" height="170" fill="#f8fafc" rx="12"/>
+              <line x1="40" y1="140" x2="326" y2="140" stroke="#94a3b8"/>
+              <line x1="40" y1="20" x2="40" y2="140" stroke="#94a3b8"/>
+              <path d="M40 138 C 110 136 122 32 170 32 C 218 32 230 136 300 138" fill="none" stroke="#7c3aed" stroke-width="2.6"/>
+              <line x1="170" y1="32" x2="170" y2="140" stroke="#f59e0b" stroke-dasharray="4 4"/>
+              <text x="170" y="156" fill="#b45309" font-family="monospace" font-size="9" text-anchor="middle">f₀ (frekuensi alami)</text>
+              <text x="32" y="24" fill="#64748b" font-family="monospace" font-size="9" text-anchor="end">A</text>
+              <text x="326" y="154" fill="#64748b" font-family="monospace" font-size="9" text-anchor="end">frekuensi penggetar</text>
+            </svg>
+            <figcaption>Kurva resonansi: amplitudo maksimum saat frekuensi penggetar = frekuensi alami.</figcaption>
+          </figure>
+
+          <p>
+            Mekanismenya mirip mendorong ayunan: dorongan kecil tetapi tepat waktu (seiring fase ayunan)
+            akan menambah energi setiap siklus, sehingga amplitudo membesar. Jika dorongan tidak seiring,
+            energi justru saling melemahkan. Karena itu resonansi sangat bergantung pada kecocokan frekuensi.
+          </p>
+
           <h3>Contoh resonansi di sekitar kita</h3>
           <ul>
             <li><strong>Ayunan</strong> — dorongan kecil pada waktu yang tepat membuat ayunan makin tinggi.</li>
             <li><strong>Alat musik</strong> — badan gitar dan kotak biola memperkuat getaran senar.</li>
             <li><strong>Gelas kristal</strong> — suara pada frekuensi yang tepat dapat membuat gelas bergetar hebat.</li>
             <li><strong>Jembatan</strong> — angin atau langkah serempak dapat memicu getaran besar jika mendekati frekuensi alaminya.</li>
+            <li><strong>Radio dan alat musik tiup</strong> — kolom udara beresonansi pada nada-nada tertentu.</li>
           </ul>
+
           <div class="mascot-callout alert">
             <div class="mascot-mini"><img src="../assets/img/physia-avatar.svg" alt="PHYSIA"></div>
             <div>
               <span class="callout-label">Concept alert</span>
               <p>Resonansi tidak selalu berbahaya. Pada alat musik, resonansi justru membuat suara lebih kaya. Yang perlu diwaspadai adalah resonansi tak terkendali pada struktur besar seperti jembatan atau gedung.</p>
+            </div>
+          </div>
+
+          <div class="quiz-card" data-quiz>
+            <div class="quiz-head">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div><strong>Latihan · Resonansi</strong><small>1 soal singkat</small></div>
+            </div>
+            <div class="quiz-question" data-correct="a" data-explanation="Tepat. Resonansi terjadi ketika frekuensi penggetar sama (atau sangat dekat) dengan frekuensi alami benda.">
+              <p>1. Resonansi paling kuat terjadi ketika…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b6a" value="a"> frekuensi penggetar = frekuensi alami benda</label>
+                <label class="quiz-option"><input type="radio" name="b6a" value="b"> amplitudo penggetar paling kecil</label>
+                <label class="quiz-option"><input type="radio" name="b6a" value="c"> benda berada di ruang hampa</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa</button>
+              <span class="quiz-score" data-quiz-score></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="pemantulan" class="prose reveal">
+          <h2><span class="h2-icon"><span data-icon="rotate-ccw"></span></span> Pemantulan bunyi: gaung &amp; gema</h2>
+          <p>
+            Seperti cahaya, bunyi juga dapat dipantulkan ketika mengenai permukaan keras. Dinding, batu, kaca,
+            dan permukaan air memantulkan bunyi dengan baik; karpet, gorden, dan busa menyerapnya. Pemantulan
+            bunyi menjelaskan gema, gaung, sonar, dan USG.
+          </p>
+          <p>
+            Hukum pemantulannya sederhana: <strong>sudut datang = sudut pantul</strong>, diukur terhadap garis
+            normal permukaan. Yang membedakan gema dan gaung adalah <strong>selang waktu</strong> antara bunyi
+            asli dan bunyi pantulnya.
+          </p>
+
+          <div class="concept-grid">
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="rotate-ccw"></span></span><strong>Gema</strong></div>
+              <p>Bunyi pantul terdengar jelas dan terpisah setelah bunyi asli selesai. Terjadi jika selang waktu ≥ 0,1 s, biasanya di ruang luas atau tebing.</p>
+            </div>
+            <div class="concept-card">
+              <div class="cc-head"><span class="cc-icon"><span data-icon="waves"></span></span><strong>Gaung</strong></div>
+              <p>Bunyi pantul yang tumpang-tindih dengan bunyi asli sehingga terdengar bergema tidak jelas. Terjadi di ruangan sempit atau berpermukaan keras.</p>
+            </div>
+          </div>
+
+          <p>
+            Mengapa 0,1 s? Telinga manusia membutuhkan jeda sekitar sepersepuluh detik untuk memisahkan dua bunyi.
+            Jika pantulan datang lebih cepat, otak mendengarnya menyatu dengan bunyi asli.
+          </p>
+
+          <div class="formula-card">
+            <div class="formula-main"><span class="var">s</span> <span class="op">=</span> <span class="frac"><span class="num"><span class="var">v</span> × <span class="var">t</span></span><span class="den">2</span></span></div>
+            <div class="formula-desc">s = jarak ke pemantul (m) · v = cepat rambat bunyi (m/s) · t = waktu pulang-pergi (s)</div>
+          </div>
+          <p>
+            Faktor ½ muncul karena bunyi menempuh jarak ke dinding lalu kembali, sehingga total jarak
+            <code>v × t</code> adalah dua kali jarak dinding.
+          </p>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 1</span> Jarak tebing dari waktu gema <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Seorang siswa berteriak di depan tebing dan mendengar gemanya 0,4 s kemudian. Jika v = 340 m/s, berapa jarak ke tebing?</p>
+              <div class="step"><b>Diketahui</b><span><code>t = 0,4 s</code>, <code>v = 340 m/s</code>.</span></div>
+              <div class="step"><b>Rumus</b><span><code>s = v × t / 2</code>.</span></div>
+              <div class="step"><b>Hitung</b><span><code>s = 340 × 0,4 / 2 = 68 m</code>.</span></div>
+              <span class="answer">s = 68 m</span>
+            </div>
+          </details>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 2</span> Kedalaman laut dengan sonar <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Kapal mengirim pulsa bunyi ke dasar laut dan menerima pantulannya setelah 2 s. Jika v = 1.500 m/s di air laut, berapa kedalamannya?</p>
+              <div class="step"><b>Rumus</b><span><code>s = v × t / 2</code>.</span></div>
+              <div class="step"><b>Hitung</b><span><code>s = 1.500 × 2 / 2 = 1.500 m</code>.</span></div>
+              <span class="answer">s = 1.500 m</span>
+              <p>Sonar memanfaatkan gema untuk memetakan dasar laut dan mendeteksi objek.</p>
+            </div>
+          </details>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 3</span> Apakah terdengar sebagai gema? <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Kamu bertepuk tangan di ruangan dengan dinding berjarak 10 m. Apakah pantulannya terdengar terpisah?</p>
+              <div class="step"><b>Hitung waktu</b><span><code>t = 2s / v = 20 / 340 ≈ 0,059 s</code>.</span></div>
+              <div class="step"><b>Bandingkan</b><span><code>0,059 s &lt; 0,1 s</code>, jadi pantulan menyatu dengan bunyi asli.</span></div>
+              <span class="answer">Tidak terpisah → terdengar sebagai gaung, bukan gema.</span>
+            </div>
+          </details>
+
+          <div class="mascot-callout">
+            <div class="mascot-mini"><img src="../assets/img/physia-avatar.svg" alt="PHYSIA"></div>
+            <div>
+              <span class="callout-label">Coba di lab</span>
+              <p>Di <a href="physics-lab.html">Physics Lab</a> stasiun <strong>Pemantulan Bunyi</strong>, perhatikan cincin gelombang yang kembali dari dinding, lalu di <a href="#ultrasonic-echo">Ultrasonic Explorer</a> bandingkan perhitungan <code>s = v × t / 2</code> dengan jarak yang kamu atur.</p>
+            </div>
+          </div>
+
+          <div class="quiz-card" data-quiz>
+            <div class="quiz-head">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div><strong>Latihan · Pemantulan bunyi</strong><small>1 soal singkat</small></div>
+            </div>
+            <div class="quiz-question" data-correct="c" data-explanation="Tepat. s = v t / 2 = 340 × 0,6 / 2 = 102 m.">
+              <p>1. Gema terdengar 0,6 s setelah bunyi asli (v = 340 m/s). Jarak pemantulnya…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b7a" value="a"> 204 m</label>
+                <label class="quiz-option"><input type="radio" name="b7a" value="b"> 340 m</label>
+                <label class="quiz-option"><input type="radio" name="b7a" value="c"> 102 m</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa</button>
+              <span class="quiz-score" data-quiz-score></span>
             </div>
           </div>
         </section>
@@ -302,6 +788,29 @@
             <strong>Efek Doppler</strong>: perubahan frekuensi yang diterima pengamat karena gerak relatif
             antara sumber bunyi dan pengamat.
           </p>
+
+          <figure>
+            <svg viewBox="0 0 420 180" role="img" aria-label="Diagram Efek Doppler: sumber bunyi bergerak ke kanan, muka gelombang lebih rapat di depan dan lebih renggang di belakang">
+              <rect width="420" height="180" fill="#f8fafc" rx="12"/>
+              <g fill="none" stroke-width="2">
+                <circle cx="120" cy="92" r="92" stroke="#22d3ee" opacity=".28"/>
+                <circle cx="146" cy="92" r="74" stroke="#22d3ee" opacity=".36"/>
+                <circle cx="172" cy="92" r="56" stroke="#22d3ee" opacity=".46"/>
+                <circle cx="198" cy="92" r="38" stroke="#22d3ee" opacity=".6"/>
+              </g>
+              <circle cx="212" cy="92" r="10" fill="#7c3aed"/>
+              <circle cx="212" cy="92" r="4" fill="#c4b5fd"/>
+              <path d="M224 92h34" stroke="#7c3aed" stroke-width="2.4"/>
+              <path d="m252 86 8 6-8 6" fill="#7c3aed"/>
+              <text x="246" y="76" fill="#6d28d9" font-family="monospace" font-size="9" text-anchor="middle">v sumber</text>
+              <text x="330" y="60" fill="#0e7490" font-family="monospace" font-size="9" text-anchor="middle">muka gelombang rapat</text>
+              <text x="330" y="72" fill="#0e7490" font-family="monospace" font-size="9" text-anchor="middle">→ f terdengar lebih tinggi</text>
+              <text x="96" y="150" fill="#b45309" font-family="monospace" font-size="9" text-anchor="middle">muka gelombang renggang</text>
+              <text x="96" y="162" fill="#b45309" font-family="monospace" font-size="9" text-anchor="middle">→ f terdengar lebih rendah</text>
+            </svg>
+            <figcaption>Efek Doppler: muka gelombang termampat di depan sumber yang bergerak, merenggang di belakang.</figcaption>
+          </figure>
+
           <div class="key-concept">
             <span class="kc-icon"><span data-icon="lightbulb"></span></span>
             <div>
@@ -323,13 +832,24 @@
           </p>
 
           <details class="worked-example">
-            <summary><span class="we-tag">Contoh</span> Ambulans mendekati pengamat <span class="chev" data-icon="chevron-down"></span></summary>
+            <summary><span class="we-tag">Contoh 1</span> Ambulans mendekati pengamat <span class="chev" data-icon="chevron-down"></span></summary>
             <div class="we-body">
               <p>Sebuah ambulans membunyikan sirene 800 Hz sambil bergerak mendekati pengamat diam dengan kecepatan 20 m/s. Jika cepat rambat bunyi 340 m/s, berapa frekuensi yang terdengar?</p>
-              <div class="step"><b>1</b><span>Diketahui: <code>fₛ = 800 Hz</code>, <code>vₛ = 20 m/s</code>, <code>vₚ = 0</code>, <code>v = 340 m/s</code>.</span></div>
-              <div class="step"><b>2</b><span>Karena saling mendekat, gunakan tanda atas pada pembilang dan bawah pada penyebut: <code>fₚ = v/(v − vₛ) × fₛ</code>.</span></div>
-              <div class="step"><b>3</b><span>Hitung: <code>fₚ = 340/(340 − 20) × 800 = 340/320 × 800</code>.</span></div>
+              <div class="step"><b>Diketahui</b><span><code>fₛ = 800 Hz</code>, <code>vₛ = 20 m/s</code>, <code>vₚ = 0</code>, <code>v = 340 m/s</code>.</span></div>
+              <div class="step"><b>Rumus</b><span>Karena saling mendekat, gunakan tanda atas pada pembilang dan bawah pada penyebut: <code>fₚ = v/(v − vₛ) × fₛ</code>.</span></div>
+              <div class="step"><b>Hitung</b><span><code>fₚ = 340/(340 − 20) × 800 = 340/320 × 800</code>.</span></div>
               <span class="answer">fₚ = 850 Hz → nada terdengar lebih tinggi</span>
+            </div>
+          </details>
+
+          <details class="worked-example">
+            <summary><span class="we-tag">Contoh 2</span> Pengamat bergerak menjauhi sumber <span class="chev" data-icon="chevron-down"></span></summary>
+            <div class="we-body">
+              <p>Pengamat bergerak menjauhi sumber diam yang berfrekuensi 500 Hz dengan kecepatan 10 m/s. Hitung frekuensi yang diterima (v = 340 m/s).</p>
+              <div class="step"><b>Diketahui</b><span><code>fₛ = 500 Hz</code>, <code>vₚ = 10 m/s</code>, <code>vₛ = 0</code>.</span></div>
+              <div class="step"><b>Rumus</b><span>Menjauh → tanda bawah pada pembilang: <code>fₚ = (v − vₚ)/v × fₛ</code>.</span></div>
+              <div class="step"><b>Hitung</b><span><code>fₚ = (340 − 10)/340 × 500 = 330/340 × 500 ≈ 485,3 Hz</code>.</span></div>
+              <span class="answer">fₚ ≈ 485,3 Hz → lebih rendah dari 500 Hz</span>
             </div>
           </details>
 
@@ -340,6 +860,26 @@
             <li><strong>Astronomi</strong> — pergeseran spektrum cahaya menunjukkan bintang yang menjauh (redshift).</li>
             <li><strong>Navigasi sonar</strong> — kapal dan kelelawar memanfaatkan pantulan gelombang untuk mendeteksi objek.</li>
           </ul>
+
+          <div class="quiz-card" data-quiz>
+            <div class="quiz-head">
+              <span class="icon"><span data-icon="target"></span></span>
+              <div><strong>Latihan · Doppler</strong><small>1 soal singkat</small></div>
+            </div>
+            <div class="quiz-question" data-correct="a" data-explanation="Tepat. Saat sumber mendekat, muka gelombang termampat sehingga frekuensi yang diterima lebih besar.">
+              <p>1. Saat sumber bunyi bergerak mendekati pengamat diam, frekuensi yang terdengar…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b8a" value="a"> lebih besar</label>
+                <label class="quiz-option"><input type="radio" name="b8a" value="b"> lebih kecil</label>
+                <label class="quiz-option"><input type="radio" name="b8a" value="c"> tetap</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa</button>
+              <span class="quiz-score" data-quiz-score></span>
+            </div>
+          </div>
         </section>
 
         <section id="rangkuman" class="prose reveal">
@@ -347,15 +887,33 @@
           <div class="key-concept">
             <span class="kc-icon"><span data-icon="notebook-pen"></span></span>
             <div>
-              <strong>Rangkuman singkat</strong>
-              <p>Bunyi adalah gelombang longitudinal mekanik yang memerlukan medium. Frekuensi menentukan tinggi nada, amplitudo menentukan kuat bunyi. Manusia mendengar 20–20.000 Hz. Resonansi terjadi pada frekuensi alami, sedangkan Efek Doppler menjelaskan perubahan frekuensi akibat gerak relatif sumber dan pengamat.</p>
+              <strong>Rangkuman modul</strong>
+              <p>Bunyi adalah gelombang longitudinal mekanik yang dihasilkan benda bergetar dan memerlukan medium. Cepat rambatnya paling besar di zat padat, lalu cairan, lalu gas. Frekuensi menentukan tinggi nada, amplitudo menentukan kuat bunyi, dan campuran harmonisa menentukan timbre. Intensitas bunyi diukur dalam W/m² dan taraf intensitas dalam dB. Resonansi terjadi pada frekuensi alami, pemantulan menghasilkan gaung atau gema, dan Efek Doppler mengubah frekuensi yang diterima akibat gerak relatif.</p>
             </div>
           </div>
+
+          <ul>
+            <li><strong>Tiga syarat bunyi:</strong> sumber bergetar, medium, dan pendengar.</li>
+            <li><strong>Cepat rambat:</strong> <code>v = λ f</code>; bergantung pada medium dan suhu (<code>v ≈ 331 + 0,6t</code> di udara).</li>
+            <li><strong>Pendengaran manusia:</strong> ± 20 Hz–20 kHz; paling sensitif 2–4 kHz.</li>
+            <li><strong>Intensitas:</strong> <code>I = P/(4πr²)</code>; <strong>taraf intensitas:</strong> <code>TI = 10 log(I/I₀)</code>, <code>I₀ = 10⁻¹² W/m²</code>.</li>
+            <li><strong>Pemantulan:</strong> <code>s = v t / 2</code>; gema terpisah jika <code>t ≥ 0,1 s</code> (jarak ± 17 m), selain itu gaung.</li>
+            <li><strong>Doppler:</strong> <code>fₚ = (v ± vₚ)/(v ∓ vₛ) · fₛ</code>; mendekat → frekuensi naik.</li>
+          </ul>
+
+          <h3>Rumus penting</h3>
+          <div class="formula-card">
+            <div class="formula-main"><span class="var">v</span> <span class="op">=</span> <span class="var">λ</span><span class="var">f</span> <span class="op">,</span> <span class="var">I</span> <span class="op">=</span> <span class="frac"><span class="num"><span class="var">P</span></span><span class="den">4π<span class="var">r</span><sup>2</sup></span></span> <span class="op">,</span> <span class="var">TI</span> <span class="op">=</span> <span class="num">10</span> log<span class="frac"><span class="num"><span class="var">I</span></span><span class="den"><span class="var">I</span><sub>0</sub></span></span> <span class="op">,</span> <span class="var">s</span> <span class="op">=</span> <span class="frac"><span class="num"><span class="var">v</span><span class="var">t</span></span><span class="den">2</span></span></div>
+            <div class="formula-desc">v (m/s) · λ (m) · f (Hz) · I (W/m²) · P (W) · r (m) · TI (dB) · s (m) · t (s)</div>
+          </div>
+
+          <h3 id="latihan-soal">Latihan soal</h3>
+          <p>Kerjakan soal berikut untuk mengukur pemahamanmu. Jawaban langsung diperiksa dan pembahasannya muncul setelah kamu memilih.</p>
 
           <div class="quiz-card" data-quiz>
             <div class="quiz-head">
               <span class="icon"><span data-icon="target"></span></span>
-              <div><strong>Uji pemahaman</strong><small>3 soal · pilih satu jawaban yang paling tepat</small></div>
+              <div><strong>Uji pemahaman</strong><small>5 soal · pilih satu jawaban yang paling tepat</small></div>
             </div>
 
             <div class="quiz-question" data-correct="c" data-explanation="Tepat. Bunyi memerlukan medium material; di ruang hampa tidak ada partikel yang bisa bergetar dan meneruskan gelombang.">
@@ -388,6 +946,26 @@
               <div class="quiz-feedback"></div>
             </div>
 
+            <div class="quiz-question" data-correct="c" data-explanation="Tepat. TI = 10 log(10⁻⁴/10⁻¹²) = 10 log 10⁸ = 80 dB.">
+              <p>4. Intensitas bunyi 10⁻⁴ W/m² memiliki taraf intensitas… (I₀ = 10⁻¹² W/m²)</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b4" value="a"> 40 dB</label>
+                <label class="quiz-option"><input type="radio" name="b4" value="b"> 60 dB</label>
+                <label class="quiz-option"><input type="radio" name="b4" value="c"> 80 dB</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-question" data-correct="a" data-explanation="Tepat. s = v t / 2 = 340 × 1 / 2 = 170 m.">
+              <p>5. Bunyi pantul diterima 1 s setelah dipancarkan (v = 340 m/s). Jarak benda pemantul…</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="b5" value="a"> 170 m</label>
+                <label class="quiz-option"><input type="radio" name="b5" value="b"> 340 m</label>
+                <label class="quiz-option"><input type="radio" name="b5" value="c"> 680 m</label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
             <div class="quiz-actions">
               <button class="btn btn-primary btn-sm" type="button" data-quiz-check><span data-icon="check"></span> Periksa jawaban</button>
               <button class="btn btn-outline btn-sm" type="button" data-quiz-reset><span data-icon="rotate-ccw"></span> Ulangi</button>
@@ -399,7 +977,7 @@
             <div class="mascot-mini"><img src="../assets/img/physia-avatar.svg" alt="PHYSIA"></div>
             <div>
               <span class="callout-label">Langkah berikutnya</span>
-              <p>Uji pendengaranmu di <a href="../laboratorium.html#sound">Generator Bunyi</a>: bandingkan nada rendah dan tinggi, lalu ubah bentuk gelombang untuk merasakan perbedaan timbre. Setelah itu, coba kerjakan kembali kuis tanpa melihat catatan. Ingin menjelajah lebih jauh? Buka <a href="../sound-frequency-lab.html">Sound Frequency Lab</a> untuk bereksperimen dengan infrasonik, audiosonik, dan ultrasonik.</p>
+              <p>Uji pendengaranmu di <a href="../laboratorium.html#sound">Generator Bunyi</a>: bandingkan nada rendah dan tinggi, lalu ubah bentuk gelombang untuk merasakan perbedaan timbre. Setelah itu, coba kerjakan kembali kuis tanpa melihat catatan. Ingin menjelajah lebih jauh? Buka <a href="../sound-frequency-lab.html">Sound Frequency Lab</a> untuk bereksperimen dengan infrasonik, audiosonik, dan ultrasonik, atau <a href="../sound-studio.html">Sound Studio</a> untuk menganalisis waveform dan spektrum suara nyata.</p>
             </div>
           </div>
 
