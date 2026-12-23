@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dashboard Ruang Fisika — enam menu utama: materi pembelajaran, simulasi interaktif, eksperimen virtual 3D, video pembelajaran, evaluasi pembelajaran, dan profil pengembang.">
+  <meta name="description" content="Dashboard Ruang Fisika — menu pembelajaran berbentuk kartu ikon: materi, simulasi interaktif, eksperimen virtual 3D, video, tes ujian akhir, profil pengembang, dan hubungi kami.">
   <meta name="theme-color" content="#FFFAF2">
   <title>Dashboard — Ruang Fisika</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
@@ -58,11 +58,11 @@
           </div>
           <span class="eyebrow">Menu utama · Ruang Fisika</span>
           <h1>Selamat datang di dashboard belajarmu.</h1>
-          <p class="lead">Enam pintu untuk menjelajahi fisika: baca materinya, coba simulasinya, masuk ke laboratorium 3D, tonton videonya, lalu buktikan lewat evaluasi akhir.</p>
+          <p class="lead">Pilih menu yang ingin kamu jelajahi: baca materinya, coba simulasinya, masuk ke laboratorium 3D, tonton videonya, lalu uji pemahamanmu di tes ujian akhir.</p>
           <div class="page-hero-meta">
-            <span class="badge badge-dark"><span data-icon="layout-dashboard"></span> 6 menu utama</span>
+            <span class="badge badge-dark"><span data-icon="layout-dashboard"></span> 6 menu belajar</span>
+            <span class="badge badge-dark"><span data-icon="user"></span> 2 menu pengembang</span>
             <span class="badge badge-dark"><span data-icon="graduation-cap"></span> Kelas X–XI SMA</span>
-            <span class="badge badge-dark"><span data-icon="sparkles"></span> Interaktif &amp; menyenangkan</span>
           </div>
         </div>
         <div class="dash-physia-card" style="margin-top:18px">
@@ -75,137 +75,158 @@
       </div>
     </section>
 
-    <section class="section dash-section">
+    <!-- ====== Menu Utama ====== -->
+    <section class="section dash-section menu-section" id="menu-utama" aria-labelledby="menuUtamaTitle">
       <div class="container">
-        <div class="dash-grid">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Menu utama</span>
+          <h2 class="section-title" id="menuUtamaTitle">Mau belajar apa hari ini?</h2>
+          <p class="lead">Pilih kartu menu untuk langsung membuka halaman pembelajaran yang kamu butuhkan.</p>
+        </div>
 
-          <!-- 1. Materi Pembelajaran -->
-          <a class="dash-card reveal" href="materi.html" data-accent="blue">
-            <span class="dash-card-art" aria-hidden="true">
-              <svg viewBox="0 0 200 112" fill="none">
-                <circle cx="164" cy="26" r="46" fill="rgba(255,255,255,.14)"/>
-                <rect x="38" y="30" width="124" height="64" rx="8" fill="#fff" opacity=".92"/>
-                <path d="M100 38v52" stroke="#e2e8f0" stroke-width="2"/>
-                <path d="M48 50h40M48 58h34M48 66h40M48 74h28" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
-                <path d="M112 56c8-10 16-10 24 0s16 10 22 0" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round"/>
-                <path d="M112 68c8-10 16-10 24 0s16 10 22 0" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-                <rect x="30" y="24" width="10" height="76" rx="4" fill="#0284c7"/>
-                <rect x="160" y="24" width="10" height="76" rx="4" fill="#7c3aed"/>
+        <div class="menu-grid">
+
+          <!-- Dashboard -->
+          <a class="menu-card reveal" href="dashboard.html" data-accent="blue">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="9" y="12" width="46" height="40" rx="8" fill="currentColor" opacity=".13"/>
+                <rect x="9" y="12" width="46" height="40" rx="8" stroke="currentColor" stroke-width="3"/>
+                <path d="M9 23h46" stroke="currentColor" stroke-width="3"/>
+                <circle cx="16" cy="17.5" r="1.7" fill="currentColor"/>
+                <circle cx="22" cy="17.5" r="1.7" fill="currentColor" opacity=".55"/>
+                <rect x="17" y="37" width="6" height="9" rx="2" fill="currentColor"/>
+                <rect x="27" y="31" width="6" height="15" rx="2" fill="currentColor"/>
+                <rect x="37" y="34" width="6" height="12" rx="2" fill="currentColor" opacity=".6"/>
               </svg>
             </span>
-            <span class="dash-card-body">
-              <span class="dash-card-kicker">Materi 01 &amp; 02</span>
-              <h3>Materi Pembelajaran</h3>
-              <p>Gelombang &amp; Bunyi disusun runtut: konsep, rumus, contoh soal, dan latihan soal tersendiri di setiap materi.</p>
-            </span>
-            <span class="dash-card-foot"><span>Mulai Jelajahi</span><span data-icon="arrow-right"></span></span>
+            <h3>Dashboard</h3>
+            <p>Ringkasan menu belajar dan akses cepat ke seluruh fitur Ruang Fisika.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
           </a>
 
-          <!-- 2. Simulasi Interaktif -->
-          <a class="dash-card reveal" data-delay="1" href="laboratorium.html#phet" data-accent="violet">
-            <span class="dash-card-art" aria-hidden="true">
-              <svg viewBox="0 0 200 112" fill="none">
-                <circle cx="40" cy="30" r="40" fill="rgba(255,255,255,.14)"/>
-                <ellipse cx="100" cy="60" rx="56" ry="18" stroke="#fff" stroke-width="3" opacity=".85"/>
-                <ellipse cx="100" cy="60" rx="34" ry="34" stroke="#fff" stroke-width="3" opacity=".55"/>
-                <circle cx="100" cy="60" r="9" fill="#fff"/>
-                <circle cx="152" cy="42" r="7" fill="#fbbf24"/>
-                <circle cx="58" cy="76" r="5" fill="#5eead4"/>
-                <path d="M74 96c10-12 20-12 30 0s20 12 30 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          <!-- Materi Pembelajaran -->
+          <a class="menu-card reveal" data-delay="1" href="materi.html" data-accent="violet">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M32 21c-5-4-12-5-20-4v30c8-1 15 0 20 4 5-4 12-5 20-4V17c-8-1-15 0-20 4z" fill="currentColor" opacity=".13"/>
+                <path d="M32 21c-5-4-12-5-20-4v30c8-1 15 0 20 4 5-4 12-5 20-4V17c-8-1-15 0-20 4z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M32 21v34" stroke="currentColor" stroke-width="3"/>
+                <path d="M18 25c4-.3 7 .1 10 1.5M18 32c4-.3 7 .1 10 1.5M36 26.5c3-1.4 6-1.8 10-1.5M36 33.5c3-1.4 6-1.8 10-1.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
               </svg>
             </span>
-            <span class="dash-card-body">
-              <span class="dash-card-kicker">PhET Simulations</span>
-              <h3>Simulasi Interaktif</h3>
-              <p>Simulasi resmi PhET: Wave Interference, Sound Waves, dan Wave on a String — langsung dipraktikkan.</p>
-            </span>
-            <span class="dash-card-foot"><span>Mulai Jelajahi</span><span data-icon="arrow-right"></span></span>
+            <h3>Materi Pembelajaran</h3>
+            <p>Modul Gelombang &amp; Bunyi lengkap dengan konsep, rumus, contoh, dan latihan.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
           </a>
 
-          <!-- 3. Eksperimen Virtual 3D -->
-          <a class="dash-card reveal" data-delay="2" href="eksperimen-3d.html" data-accent="emerald">
-            <span class="dash-card-art" aria-hidden="true">
-              <svg viewBox="0 0 200 112" fill="none">
-                <circle cx="160" cy="24" r="44" fill="rgba(255,255,255,.14)"/>
-                <path d="M100 22l34 18v38l-34 18-34-18V40l34-18z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M66 40l34 18 34-18M100 58v38" stroke="#fff" stroke-width="2.4" opacity=".7"/>
-                <circle cx="100" cy="58" r="8" fill="#34d399"/>
-                <path d="M126 84c12-4 22-4 34 0" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/>
-                <path d="M40 88c10-12 20-12 30 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <!-- Simulasi Interaktif -->
+          <a class="menu-card reveal" data-delay="2" href="laboratorium.html#phet" data-accent="orange">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M32 7c8 5 12 14 12 24l-6 7H26l-6-7c0-10 4-19 12-24z" fill="currentColor" opacity=".13"/>
+                <path d="M32 7c8 5 12 14 12 24l-6 7H26l-6-7c0-10 4-19 12-24z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="32" cy="25" r="5" fill="currentColor"/>
+                <path d="M26 38l-8 5 2 8 8-6M38 38l8 5-2 8-8-6" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M27 47c1.5 4 3 6.5 5 8 2-1.5 3.5-4 5-8" fill="currentColor" opacity=".55"/>
               </svg>
             </span>
-            <span class="dash-card-body">
-              <span class="dash-card-kicker">Laboratorium 3D</span>
-              <h3>Eksperimen Virtual 3D</h3>
-              <p>Masuk ruang lab 3D: karakter sungguhan mengayun tali, menekan pegas, memukul garpu tala — dan kamu bisa mengoperasikannya.</p>
-            </span>
-            <span class="dash-card-foot"><span>Mulai Jelajahi</span><span data-icon="arrow-right"></span></span>
+            <h3>Simulasi Interaktif</h3>
+            <p>Coba simulasi PhET gelombang, bunyi, dan dawai secara langsung.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
           </a>
 
-          <!-- 4. Video Pembelajaran -->
-          <a class="dash-card reveal" href="video.html" data-accent="rose">
-            <span class="dash-card-art" aria-hidden="true">
-              <svg viewBox="0 0 200 112" fill="none">
-                <circle cx="42" cy="82" r="42" fill="rgba(255,255,255,.14)"/>
-                <rect x="52" y="26" width="96" height="60" rx="10" fill="#fff" opacity=".95"/>
-                <path d="M92 46l22 12-22 12V46z" fill="#e11d48"/>
-                <rect x="30" y="36" width="14" height="10" rx="3" fill="#fb7185"/>
-                <rect x="30" y="52" width="14" height="10" rx="3" fill="#fb7185" opacity=".7"/>
-                <rect x="30" y="68" width="14" height="10" rx="3" fill="#fb7185" opacity=".45"/>
-                <rect x="156" y="36" width="14" height="10" rx="3" fill="#fb7185"/>
-                <rect x="156" y="52" width="14" height="10" rx="3" fill="#fb7185" opacity=".7"/>
-                <rect x="156" y="68" width="14" height="10" rx="3" fill="#fb7185" opacity=".45"/>
+          <!-- Eksperimen Virtual 3D -->
+          <a class="menu-card reveal" href="eksperimen-3d.html" data-accent="teal">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M27 9h10M29 9v16L15 47a6.5 6.5 0 0 0 5.5 10h23a6.5 6.5 0 0 0 5.5-10L35 25V9" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21.5 41h21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="27" cy="48" r="2.2" fill="currentColor"/>
+                <circle cx="36" cy="46" r="1.8" fill="currentColor" opacity=".6"/>
+                <circle cx="32" cy="53" r="1.5" fill="currentColor" opacity=".6"/>
               </svg>
             </span>
-            <span class="dash-card-body">
-              <span class="dash-card-kicker">Tonton &amp; pahami</span>
-              <h3>Video Pembelajaran</h3>
-              <p>Kumpulan video pilihan Gelombang &amp; Bunyi berbahasa Indonesia — diputar langsung di jendela besar.</p>
-            </span>
-            <span class="dash-card-foot"><span>Mulai Jelajahi</span><span data-icon="arrow-right"></span></span>
+            <h3>Eksperimen Virtual 3D</h3>
+            <p>Masuk laboratorium 3D interaktif dengan karakter dan alat percobaan.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
           </a>
 
-          <!-- 5. Evaluasi Pembelajaran -->
-          <a class="dash-card reveal" data-delay="1" href="ujian.html" data-accent="amber">
-            <span class="dash-card-art" aria-hidden="true">
-              <svg viewBox="0 0 200 112" fill="none">
-                <circle cx="158" cy="30" r="44" fill="rgba(255,255,255,.14)"/>
-                <rect x="66" y="20" width="72" height="80" rx="10" fill="#fff" opacity=".95"/>
-                <rect x="88" y="14" width="28" height="12" rx="5" fill="#f59e0b"/>
-                <path d="M78 44h8m10 0h8m10 0h8" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-                <path d="M78 44h8" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="82" cy="60" r="5" stroke="#94a3b8" stroke-width="2.5"/>
-                <path d="M90 60h30M78 76h8m10 0h24" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="132" cy="82" r="14" fill="#f59e0b"/>
-                <path d="M132 75v7l5 3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Video Pembelajaran -->
+          <a class="menu-card reveal" data-delay="1" href="video.html" data-accent="rose">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="7" y="12" width="50" height="35" rx="8" fill="currentColor" opacity=".13"/>
+                <rect x="7" y="12" width="50" height="35" rx="8" stroke="currentColor" stroke-width="3"/>
+                <path d="M28 22.5l12 7-12 7v-14z" fill="currentColor"/>
+                <path d="M32 47v7M23 54h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
               </svg>
             </span>
-            <span class="dash-card-body">
-              <span class="dash-card-kicker">20 soal · 30 menit</span>
-              <h3>Evaluasi Pembelajaran</h3>
-              <p>20 soal pilihan ganda A–E Gelombang &amp; Bunyi dengan batas waktu, navigasi soal, nilai otomatis, dan pembahasan lengkap.</p>
-            </span>
-            <span class="dash-card-foot"><span>Mulai Jelajahi</span><span data-icon="arrow-right"></span></span>
+            <h3>Video Pembelajaran</h3>
+            <p>Tonton video pilihan tentang Gelombang dan Bunyi langsung di dalam situs.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
           </a>
 
-          <!-- 6. Hubungi Kami / Pengembang -->
-          <a class="dash-card reveal" data-delay="2" href="pengembang.html" data-accent="coral">
-            <span class="dash-card-art" aria-hidden="true">
-              <svg viewBox="0 0 200 112" fill="none">
-                <circle cx="40" cy="26" r="42" fill="rgba(255,255,255,.14)"/>
-                <circle cx="100" cy="44" r="20" fill="#fff" opacity=".95"/>
-                <path d="M64 96c4-18 18-28 36-28s32 10 36 28" fill="#fff" opacity=".95"/>
-                <circle cx="100" cy="44" r="8" fill="#ff7a59"/>
-                <path d="M148 34h26a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8h-4l-8 8v-8h-14a8 8 0 0 1-8-8V42a8 8 0 0 1 8-8z" fill="#fff" opacity=".9"/>
-                <path d="M152 44h22M152 52h16" stroke="#ff7a59" stroke-width="3" stroke-linecap="round"/>
+          <!-- Tes Ujian Akhir -->
+          <a class="menu-card reveal" data-delay="2" href="ujian.html" data-accent="amber">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="13" y="12" width="38" height="44" rx="8" fill="currentColor" opacity=".1"/>
+                <rect x="13" y="12" width="38" height="44" rx="8" stroke="currentColor" stroke-width="3"/>
+                <rect x="24" y="8" width="16" height="9" rx="4" fill="currentColor"/>
+                <path d="M21 31l4.5 4.5L34 26.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M39 32h6M21 44h22M21 51h15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>
               </svg>
             </span>
-            <span class="dash-card-body">
-              <span class="dash-card-kicker">Kenali pembuatnya</span>
-              <h3>Hubungi Kami</h3>
-              <p>Profil pengembang aplikasi: Iftikhatun Nikmah — Pendidikan Fisika, Universitas Nurul Huda. Hubungi lewat email, Instagram, atau WhatsApp.</p>
+            <h3>Tes Ujian Akhir</h3>
+            <p>Kerjakan 20 soal berbatas waktu dengan penilaian otomatis dan pembahasan.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Menu Pengembang ====== -->
+    <section class="section dash-section menu-section menu-section--dev" id="menu-pengembang" aria-labelledby="menuPengembangTitle">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Menu pengembang</span>
+          <h2 class="section-title" id="menuPengembangTitle">Kenali &amp; hubungi pengembang.</h2>
+          <p class="lead">Informasi pembuat media pembelajaran Ruang Fisika dan kanal komunikasinya.</p>
+        </div>
+
+        <div class="menu-grid menu-grid--dev">
+
+          <!-- Profil Pengembang -->
+          <a class="menu-card reveal" href="profil.html" data-accent="indigo">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="7" y="14" width="50" height="36" rx="8" fill="currentColor" opacity=".1"/>
+                <rect x="7" y="14" width="50" height="36" rx="8" stroke="currentColor" stroke-width="3"/>
+                <circle cx="23" cy="27" r="5" fill="currentColor"/>
+                <path d="M14 43c1.5-5.5 5.5-8 9-8s7.5 2.5 9 8z" fill="currentColor" opacity=".7"/>
+                <path d="M36.5 26h12M36.5 33h8.5M36.5 40h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" opacity=".6"/>
+              </svg>
             </span>
-            <span class="dash-card-foot"><span>Mulai Jelajahi</span><span data-icon="arrow-right"></span></span>
+            <h3>Profil Pengembang</h3>
+            <p>Kenali pengembang di balik media pembelajaran Ruang Fisika.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
+          </a>
+
+          <!-- Hubungi Kami -->
+          <a class="menu-card reveal" data-delay="1" href="pengembang.html" data-accent="cyan">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="8" y="15" width="48" height="34" rx="8" fill="currentColor" opacity=".1"/>
+                <rect x="8" y="15" width="48" height="34" rx="8" stroke="currentColor" stroke-width="3"/>
+                <path d="M11 20l21 15 21-15" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M11 45l14-12M53 45L39 33" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>
+              </svg>
+            </span>
+            <h3>Hubungi Kami</h3>
+            <p>Kirim pertanyaan, saran, atau ajakan kolaborasi melalui kontak yang tersedia.</p>
+            <span class="menu-card-go">Buka <span data-icon="arrow-right"></span></span>
           </a>
 
         </div>
@@ -222,7 +243,7 @@
         </a>
         <p>Personal learning hub untuk belajar fisika dengan cara yang visual, interaktif, dan menyenangkan.</p>
         <div class="social-row">
-          <a class="social-link" href="mailto:iftikhatunn@gmail.com" aria-label="Kirim email"><span data-icon="mail"></span></a>
+          <a class="social-link" href="mailto:iftikhatunnn@gmail.com" aria-label="Kirim email"><span data-icon="mail"></span></a>
           <a class="social-link" href="https://www.instagram.com/Iftikhtnn_" target="_blank" rel="noopener" aria-label="Instagram"><span data-icon="instagram"></span></a>
           <a class="social-link" href="https://wa.me/6285764920827" target="_blank" rel="noopener" aria-label="WhatsApp"><span data-icon="phone"></span></a>
           <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><span data-icon="linkedin"></span></a>
@@ -251,8 +272,8 @@
       <div>
         <h2 class="footer-title">Kontak</h2>
         <ul class="footer-contact">
-          <li><span data-icon="mail"></span><span>iftikhatunn@gmail.com</span></li>
-          <li><span data-icon="map-pin"></span><span>Universitas Nurul Huda · Indonesia</span></li>
+          <li><span data-icon="mail"></span><span>iftikhatunnn@gmail.com</span></li>
+          <li><span data-icon="map-pin"></span><span>Universitas Nurul Huda · OKU Timur, Sumatera Selatan</span></li>
           <li><span data-icon="clock"></span><span>Balasan dalam 1–2 hari kerja</span></li>
         </ul>
         <a class="btn btn-outline btn-sm mt-2" href="admin/login.html">
