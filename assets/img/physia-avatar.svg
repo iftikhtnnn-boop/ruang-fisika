@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 120 200 200" fill="none" role="img" aria-labelledby="mascotTitle mascotDesc">
+  <title id="mascotTitle">Mahasiswi berhijab berjaket almamater hijau tua sedang menyapa</title>
+  <desc id="mascotDesc">Ilustrasi mahasiswi mengenakan hijab dan jaket almamater hijau tua dengan emblem universitas, tersenyum hangat sambil melambaikan tangan.</desc>
+  <defs>
+    <linearGradient id="skin" x1="240" y1="170" x2="330" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F9D3B4"/>
+      <stop offset="1" stop-color="#EDB48B"/>
+    </linearGradient>
+    <linearGradient id="hijab" x1="200" y1="140" x2="360" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6F3EE"/>
+      <stop offset="1" stop-color="#DCD5CC"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="210" y1="340" x2="370" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1F7A4A"/>
+      <stop offset="1" stop-color="#123F2A"/>
+    </linearGradient>
+    <linearGradient id="sleeve" x1="340" y1="390" x2="460" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1F7A4A"/>
+      <stop offset="1" stop-color="#14532D"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#10233F" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#soft)">
+    <!-- ====== lengan kanan (melambai, digambar dulu agar pangkalnya tertutup badan) ====== -->
+    <path d="M332 366C396 348 422 308 436 252" stroke="url(#sleeve)" stroke-width="34" stroke-linecap="round"/>
+    <!-- manset putih -->
+    <circle cx="440" cy="244" r="16" fill="#F8FAFC"/>
+    <circle cx="440" cy="244" r="16" stroke="#D7E4D9" stroke-width="1.5"/>
+    <!-- jari-jari tangan -->
+    <g stroke="#F9D3B4" stroke-width="10" stroke-linecap="round">
+      <path d="M434 210L424 182"/>
+      <path d="M444 208L442 176"/>
+      <path d="M454 212L460 184"/>
+      <path d="M462 230L484 222"/>
+    </g>
+    <!-- telapak -->
+    <ellipse cx="446" cy="224" rx="18" ry="22" fill="url(#skin)" transform="rotate(-12 446 224)"/>
+    <g stroke="#E8B58F" stroke-width="2" stroke-linecap="round">
+      <path d="M440 208v10"/>
+      <path d="M449 206v10"/>
+    </g>
+    <!-- goyangan sapa -->
+    <g stroke="#34D399" stroke-width="3.5" stroke-linecap="round" opacity=".85" fill="none">
+      <path d="M478 178c12 10 15 26 9 40"/>
+      <path d="M492 166c18 14 22 38 12 58"/>
+    </g>
+    <circle cx="506" cy="148" r="4" fill="#FBBF24"/>
+
+    <!-- ====== lengan kiri (sedikit keluar dari siluet badan) ====== -->
+    <path d="M224 384C200 414 190 450 196 486" stroke="url(#jacket)" stroke-width="32" stroke-linecap="round"/>
+    <circle cx="194" cy="488" r="15" fill="#F8FAFC"/>
+    <circle cx="194" cy="488" r="15" stroke="#D7E4D9" stroke-width="1.5"/>
+    <circle cx="198" cy="506" r="13" fill="url(#skin)"/>
+    <circle cx="207" cy="499" r="5.5" fill="url(#skin)"/>
+
+    <!-- ====== jaket almamater ====== -->
+    <path d="M280 336C240 336 212 356 204 392 196 428 190 484 190 540L370 540C370 484 364 428 356 392 348 356 320 336 280 336Z" fill="url(#jacket)"/>
+    <!-- garis putih khas jaket almamater -->
+    <g stroke="#E7F3EA" stroke-width="6" stroke-linecap="round" opacity=".92">
+      <path d="M226 372C218 416 214 470 214 532"/>
+      <path d="M334 372C342 416 346 470 346 532"/>
+    </g>
+    <!-- resleting -->
+    <path d="M280 352v188" stroke="#7FA98A" stroke-width="4" stroke-linecap="round"/>
+    <path d="M280 352v188" stroke="#EDF7EF" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+    <rect x="276" y="372" width="8" height="14" rx="3" fill="#5B7E63"/>
+    <!-- hem bawah -->
+    <path d="M188 524C188 520 191 518 195 518H365C369 518 372 520 372 524V540H188Z" fill="#0E3B25"/>
+    <!-- emblem universitas di dada -->
+    <g transform="translate(238 436)">
+      <circle r="16" fill="#FFF7E0" stroke="#D9A441" stroke-width="2"/>
+      <circle r="10.5" fill="#14532D"/>
+      <ellipse rx="8" ry="2.8" stroke="#A7F3D0" stroke-width="1.3" transform="rotate(-22)"/>
+      <ellipse rx="8" ry="2.8" stroke="#A7F3D0" stroke-width="1.3" opacity=".75" transform="rotate(52)"/>
+      <circle r="2" fill="#FDE68A"/>
+    </g>
+
+    <!-- ====== tudung hijab (belakang, menutupi bahu & dada atas) ====== -->
+    <path d="M280 130C218 130 194 194 198 262 200 300 206 324 216 340 242 356 318 356 344 340 354 324 360 300 362 262 366 194 342 130 280 130Z" fill="url(#hijab)"/>
+
+    <!-- ====== wajah ====== -->
+    <ellipse cx="280" cy="224" rx="57" ry="62" fill="url(#skin)"/>
+    <!-- mata -->
+    <ellipse cx="262" cy="232" rx="10" ry="12" fill="#1F2937"/>
+    <ellipse cx="298" cy="232" rx="10" ry="12" fill="#1F2937"/>
+    <circle cx="265" cy="227" r="3" fill="#FFFFFF"/>
+    <circle cx="301" cy="227" r="3" fill="#FFFFFF"/>
+    <!-- alis -->
+    <g stroke="#4E382B" stroke-width="3.6" stroke-linecap="round">
+      <path d="M248 212q12-8 24-3"/>
+      <path d="M288 209q12-5 24 3"/>
+    </g>
+    <!-- blush -->
+    <ellipse cx="254" cy="254" rx="8" ry="5.5" fill="#F5A9A0" opacity=".55"/>
+    <ellipse cx="306" cy="254" rx="8" ry="5.5" fill="#F5A9A0" opacity=".55"/>
+    <!-- hidung -->
+    <path d="M277 244q5 7-1 11" stroke="#E2A77B" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- senyum -->
+    <path d="M260 256C268 278 292 278 300 256 292 262 268 262 260 256Z" fill="#8C3A2B"/>
+
+    <!-- ====== hijab depan (dahi, sisi, dan dagu) ====== -->
+    <path d="M228 200C234 162 254 142 280 142 306 142 326 162 332 200 314 186 246 186 228 200Z" fill="url(#hijab)"/>
+    <path d="M228 200C246 186 314 186 332 200" stroke="#D8D0C6" stroke-width="2" opacity=".8"/>
+    <path d="M226 202C218 242 218 272 230 306L252 306C240 272 240 238 248 202Z" fill="url(#hijab)"/>
+    <path d="M334 202C342 242 342 272 330 306L308 306C320 272 320 238 312 202Z" fill="url(#hijab)"/>
+    <path d="M254 306C264 320 296 320 306 306L312 320C298 332 262 332 248 320Z" fill="url(#hijab)"/>
+    <!-- lipatan kain halus -->
+    <g stroke="#D3CCC2" stroke-width="2.2" stroke-linecap="round" opacity=".85">
+      <path d="M210 216C204 246 204 276 212 304"/>
+      <path d="M350 216C356 246 356 276 348 304"/>
+      <path d="M262 316C274 324 286 324 298 316"/>
+    </g>
+  </g>
+</svg>

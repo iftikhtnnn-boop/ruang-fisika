@@ -6,6 +6,13 @@
 (function () {
   "use strict";
 
+  /* Path gambar avatar menyesuaikan lokasi halaman (root / materi/) */
+  var IMG_BASE = (function () {
+    try {
+      return location.pathname.indexOf("/materi/") !== -1 ? "../assets/img/" : "assets/img/";
+    } catch (err) { return "assets/img/"; }
+  })();
+
   /* ---------- Pembatasan topik: khusus Fisika ---------- */
   var OFF_TOPIC_WORDS = [
     "presiden", "politik", "pemerintah", "menteri", "gubernur", "pemilu", "wakil rakyat",
@@ -271,7 +278,7 @@
     fab.setAttribute("aria-expanded", "false");
     fab.setAttribute("aria-controls", "aiPanel");
     fab.innerHTML =
-      '<span class="ai-fab-icon"><span data-icon="sparkles"></span></span>' +
+      '<span class="ai-fab-avatar"><img src="' + IMG_BASE + 'physia-avatar.svg" alt="" aria-hidden="true"></span>' +
       '<span>Tanya PHYSIA</span>' +
       '<span class="ai-fab-dot" aria-hidden="true"></span>';
 
@@ -283,10 +290,10 @@
     panel.setAttribute("aria-labelledby", "aiPanelTitle");
     panel.innerHTML =
       '<div class="ai-head">' +
-        '<span class="ai-avatar">PH</span>' +
+        '<span class="ai-avatar"><img src="' + IMG_BASE + 'physia-avatar.svg" alt="Avatar PHYSIA"></span>' +
         '<div class="ai-head-copy">' +
           '<strong id="aiPanelTitle"><i aria-hidden="true"></i> PHYSIA</strong>' +
-          '<small>Asisten materi Gelombang &amp; Bunyi · demo lokal</small>' +
+          '<small>Asisten Pembelajaran Fisika</small>' +
         '</div>' +
         '<div class="ai-head-actions">' +
           '<button class="ai-icon-btn" type="button" data-ai-reset aria-label="Mulai ulang percakapan">' +
@@ -384,7 +391,7 @@
     wrap.className = "ai-msg" + (role === "user" ? " user" : "");
     if (role === "bot") {
       wrap.innerHTML =
-        '<span class="ai-mini-avatar" aria-hidden="true">PH</span>' +
+        '<span class="ai-mini-avatar" aria-hidden="true"><img src="' + IMG_BASE + 'physia-avatar.svg" alt=""></span>' +
         '<div class="ai-bubble">' + html + "</div>";
     } else {
       wrap.innerHTML = '<div class="ai-bubble">' + html + "</div>";
@@ -424,7 +431,7 @@
     var typing = document.createElement("div");
     typing.className = "ai-msg ai-typing";
     typing.innerHTML =
-      '<span class="ai-mini-avatar" aria-hidden="true">PH</span>' +
+      '<span class="ai-mini-avatar" aria-hidden="true"><img src="' + IMG_BASE + 'physia-avatar.svg" alt=""></span>' +
       '<div class="ai-bubble" aria-label="PHYSIA sedang mengetik"><i></i><i></i><i></i></div>';
     body.appendChild(typing);
     body.scrollTop = body.scrollHeight;

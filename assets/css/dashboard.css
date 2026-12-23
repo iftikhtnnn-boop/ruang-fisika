@@ -31,9 +31,9 @@
 
 .welcome-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 30px;
-  align-items: center;
+  align-items: start;
 }
 
 .welcome-tagline {
@@ -79,11 +79,16 @@
 .identity-points svg { width: 15px; height: 15px; color: #0d9488; flex: none; margin-top: 3px; }
 
 .identity-physia {
-  width: 150px;
-  height: auto;
+  width: 88px;
+  height: 88px;
   display: block;
-  margin-top: 6px;
-  animation: float-y 6s ease-in-out infinite;
+  margin-top: 10px;
+  padding: 3px;
+  border-radius: 26px;
+  border: 1px solid #dbeafe;
+  background: linear-gradient(145deg, #eff6ff, #ecfdf5);
+  box-shadow: 0 12px 26px -14px rgba(15, 23, 42, 0.35);
+  object-fit: cover;
 }
 
 .identity-form {
@@ -152,9 +157,9 @@
 /* ---------- Hero dashboard + PHYSIA ---------- */
 .dash-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
-  align-items: center;
+  align-items: start;
 }
 
 .dash-physia {
@@ -1072,9 +1077,9 @@
 /* ---------- Halaman Home ---------- */
 .home-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 30px;
-  align-items: center;
+  align-items: start;
 }
 
 .motivation-card {
