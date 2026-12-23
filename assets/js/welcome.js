@@ -284,11 +284,13 @@
     } catch (e) {
       dayKey = new Date().toISOString().slice(0, 10);
     }
-    var hash = 0;
-    for (var i = 0; i < dayKey.length; i++) {
-      hash = (hash * 31 + dayKey.charCodeAt(i)) >>> 0;
-    }
-    var pick = MOTIVATIONS[hash % MOTIVATIONS.length];
+    // Pilih motivasi berdasarkan urutan hari dalam tahun (Asia/Jakarta)
+    // supaya setiap hari menampilkan motivasi yang berbeda.
+    var y = parseInt(dayKey.substring(0, 4), 10);
+    var m = parseInt(dayKey.substring(5, 7), 10) - 1;
+    var d = parseInt(dayKey.substring(8, 10), 10);
+    var dayIndex = Math.floor(Date.UTC(y, m, d) / 86400000) % MOTIVATIONS.length;
+    var pick = MOTIVATIONS[dayIndex];
     text.textContent = "“" + pick + "”";
   }
 

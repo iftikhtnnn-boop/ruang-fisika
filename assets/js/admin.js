@@ -135,7 +135,7 @@
       if (btn) btn.innerHTML = '<span data-icon="check"></span> Berhasil, mengalihkan…';
       if (window.RF) window.RF.initIcons(btn);
       setTimeout(function () {
-        window.location.href = "dashboard.html";
+        window.location.href = "home.html";
       }, 450);
     });
 
