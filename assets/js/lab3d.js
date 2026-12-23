@@ -1450,6 +1450,7 @@
 
   function closeStationPanel() {
     panelOpenKey = null;
+    if (state.running) setRunning(false);
     document.body.classList.remove("exp3d-panel-open");
     if (els.panel) {
       els.panel.classList.remove("is-open");
