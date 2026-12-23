@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Ruang Fisika — PHYSIA (asisten tanya-jawab lokal)
    Basis pengetahuan statis + pencocokan kata kunci. Tidak memakai API,
    tidak mengirim data ke mana pun. Semua jawaban berjalan di browser.
@@ -278,7 +278,7 @@
     fab.setAttribute("aria-expanded", "false");
     fab.setAttribute("aria-controls", "aiPanel");
     fab.innerHTML =
-      '<span class="ai-fab-avatar"><img src="' + IMG_BASE + 'physia-avatar.svg" alt="" aria-hidden="true"></span>' +
+      '<span class="ai-fab-avatar"><img src="' + IMG_BASE + 'physia-avatar.jpg" alt="" aria-hidden="true"></span>' +
       '<span>Tanya PHYSIA</span>' +
       '<span class="ai-fab-dot" aria-hidden="true"></span>';
 
@@ -290,7 +290,7 @@
     panel.setAttribute("aria-labelledby", "aiPanelTitle");
     panel.innerHTML =
       '<div class="ai-head">' +
-        '<span class="ai-avatar"><img src="' + IMG_BASE + 'physia-avatar.svg" alt="Avatar PHYSIA"></span>' +
+        '<span class="ai-avatar"><img src="' + IMG_BASE + 'physia-avatar.jpg" alt="Avatar PHYSIA"></span>' +
         '<div class="ai-head-copy">' +
           '<strong id="aiPanelTitle"><i aria-hidden="true"></i> PHYSIA</strong>' +
           '<small>Asisten Pembelajaran Fisika</small>' +
@@ -391,7 +391,7 @@
     wrap.className = "ai-msg" + (role === "user" ? " user" : "");
     if (role === "bot") {
       wrap.innerHTML =
-        '<span class="ai-mini-avatar" aria-hidden="true"><img src="' + IMG_BASE + 'physia-avatar.svg" alt=""></span>' +
+        '<span class="ai-mini-avatar" aria-hidden="true"><img src="' + IMG_BASE + 'physia-avatar.jpg" alt=""></span>' +
         '<div class="ai-bubble">' + html + "</div>";
     } else {
       wrap.innerHTML = '<div class="ai-bubble">' + html + "</div>";
@@ -431,7 +431,7 @@
     var typing = document.createElement("div");
     typing.className = "ai-msg ai-typing";
     typing.innerHTML =
-      '<span class="ai-mini-avatar" aria-hidden="true"><img src="' + IMG_BASE + 'physia-avatar.svg" alt=""></span>' +
+      '<span class="ai-mini-avatar" aria-hidden="true"><img src="' + IMG_BASE + 'physia-avatar.jpg" alt=""></span>' +
       '<div class="ai-bubble" aria-label="PHYSIA sedang mengetik"><i></i><i></i><i></i></div>';
     body.appendChild(typing);
     body.scrollTop = body.scrollHeight;
