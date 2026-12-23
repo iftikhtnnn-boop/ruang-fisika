@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -120,7 +120,7 @@
           </div>
 
           <div class="sf-cat-grid">
-            <a class="sf-cat-card sf-cat-card--infra sf-reveal" href="#frequency-explorer" data-preset-hz="10">
+            <a class="sf-cat-card sf-cat-card--infra sf-reveal" href="#infrasound-explorer">
               <div class="sf-cat-top">
                 <span class="sf-cat-badge">Infrasonik</span>
                 <span class="sf-cat-range">&lt; 20 Hz</span>
@@ -128,12 +128,12 @@
               <div class="sf-cat-wave" aria-hidden="true">
                 <svg viewBox="0 0 420 92" preserveAspectRatio="none" data-wave-cycles="1.5" data-wave-dur="5s" data-wave-color="#a78bfa"></svg>
               </div>
-              <h3>Di bawah 20 Hz</h3>
+              <h3>Infrasonic Explorer</h3>
               <p>Getaran bunyi yang terlalu rendah untuk didengar telinga manusia. Gajah memakainya untuk komunikasi jarak jauh; alam menghasilkannya lewat gempa, gunung api, dan badai.</p>
-              <span class="sf-cat-go">Coba 10 Hz di lab <span data-icon="arrow-right"></span></span>
+              <span class="sf-cat-go">Buka Infrasonic Explorer <span data-icon="arrow-right"></span></span>
             </a>
 
-            <a class="sf-cat-card sf-cat-card--audio sf-reveal" href="#frequency-explorer" data-preset-hz="100" data-delay="1">
+            <a class="sf-cat-card sf-cat-card--audio sf-reveal" href="#audiosonic-explorer" data-delay="1">
               <div class="sf-cat-top">
                 <span class="sf-cat-badge">Audiosonik</span>
                 <span class="sf-cat-range">20 – 20.000 Hz</span>
@@ -141,12 +141,12 @@
               <div class="sf-cat-wave" aria-hidden="true">
                 <svg viewBox="0 0 420 92" preserveAspectRatio="none" data-wave-cycles="6" data-wave-dur="2.4s" data-wave-color="#22d3ee"></svg>
               </div>
-              <h3>Rentang pendengaran manusia</h3>
+              <h3>Audiosonic Explorer</h3>
               <p>Rentang yang dapat didengar telinga manusia normal. Di sinilah suara percakapan, musik, nyanyian, dan sebagian besar bunyi sehari-hari hidup.</p>
-              <span class="sf-cat-go">Coba 100 Hz di lab <span data-icon="arrow-right"></span></span>
+              <span class="sf-cat-go">Buka Audiosonic Explorer <span data-icon="arrow-right"></span></span>
             </a>
 
-            <a class="sf-cat-card sf-cat-card--ultra sf-reveal" href="#frequency-explorer" data-preset-hz="30000" data-delay="2">
+            <a class="sf-cat-card sf-cat-card--ultra sf-reveal" href="#ultrasonic-echo" data-delay="2">
               <div class="sf-cat-top">
                 <span class="sf-cat-badge">Ultrasonik</span>
                 <span class="sf-cat-range">&gt; 20.000 Hz</span>
@@ -154,9 +154,9 @@
               <div class="sf-cat-wave" aria-hidden="true">
                 <svg viewBox="0 0 420 92" preserveAspectRatio="none" data-wave-cycles="16" data-wave-dur="1.3s" data-wave-color="#fbbf24"></svg>
               </div>
-              <h3>Di atas 20.000 Hz</h3>
+              <h3>Ultrasonic Explorer</h3>
               <p>Frekuensi tinggi di atas batas pendengaran manusia. Kelelawar, lumba-lumba, dan sensor ultrasonik memanfaatkannya untuk mendeteksi objek lewat pantulan.</p>
-              <span class="sf-cat-go">Coba 30.000 Hz di lab <span data-icon="arrow-right"></span></span>
+              <span class="sf-cat-go">Buka Ultrasonic Explorer <span data-icon="arrow-right"></span></span>
             </a>
           </div>
 
@@ -172,7 +172,7 @@
         <div class="container">
           <div class="section-head center sf-reveal">
             <span class="eyebrow">Isi laboratorium</span>
-            <h2 class="section-title" id="sfPreviewTitle">Enam eksperimen, satu Sound Studio.</h2>
+            <h2 class="section-title" id="sfPreviewTitle">Delapan eksperimen, satu laboratorium frekuensi.</h2>
             <p class="lead">Setiap eksperimen punya panelnya sendiri. Mulai dari mana saja — atau ikuti urutannya dari Frequency Explorer sampai Frequency Mission.</p>
           </div>
 
@@ -184,36 +184,50 @@
               <p>Atur frekuensi 1–40.000 Hz, lihat gelombang, periode, dan kategori bunyi berubah langsung.</p>
               <span class="sf-exp-go">Buka eksperimen <span data-icon="arrow-right"></span></span>
             </a>
-            <a class="sf-exp-card sf-reveal" href="#ultrasonic-echo" data-preview-id="ultrasonic-echo" data-delay="1">
+            <a class="sf-exp-card sf-reveal" href="#infrasound-explorer" data-preview-id="infrasound-explorer" data-delay="1">
               <span class="sf-exp-num">02</span>
-              <span class="sf-exp-icon sf-exp-icon--amber"><span data-icon="target"></span></span>
-              <h3>Ultrasonic Echo</h3>
-              <p>Atur jarak benda pemantul, amati pulsa pergi-pulang, lalu hitung jarak dengan s = v × t / 2.</p>
+              <span class="sf-exp-icon sf-exp-icon--violet"><span data-icon="radio"></span></span>
+              <h3>Infrasonic Explorer</h3>
+              <p>Jelajahi bunyi di bawah 20 Hz, gelombang lambat, dan cara gajah berkomunikasi jarak jauh.</p>
               <span class="sf-exp-go">Buka eksperimen <span data-icon="arrow-right"></span></span>
             </a>
-            <a class="sf-exp-card sf-reveal" href="#bat-echolocation" data-preview-id="bat-echolocation" data-delay="2">
+            <a class="sf-exp-card sf-reveal" href="#audiosonic-explorer" data-preview-id="audiosonic-explorer" data-delay="2">
               <span class="sf-exp-num">03</span>
+              <span class="sf-exp-icon sf-exp-icon--cyan"><span data-icon="headphones"></span></span>
+              <h3>Audiosonic Explorer</h3>
+              <p>Dengarkan nada 20–20.000 Hz, atur amplitudo, dan pahami hubungan frekuensi–nada serta amplitudo–kuat bunyi.</p>
+              <span class="sf-exp-go">Buka eksperimen <span data-icon="arrow-right"></span></span>
+            </a>
+            <a class="sf-exp-card sf-reveal" href="#ultrasonic-echo" data-preview-id="ultrasonic-echo">
+              <span class="sf-exp-num">04</span>
+              <span class="sf-exp-icon sf-exp-icon--amber"><span data-icon="target"></span></span>
+              <h3>Ultrasonic Explorer</h3>
+              <p>Atur frekuensi ultrasonik dan jarak benda, amati pulsa pergi-pulang, lalu hitung jarak dengan s = v × t / 2.</p>
+              <span class="sf-exp-go">Buka eksperimen <span data-icon="arrow-right"></span></span>
+            </a>
+            <a class="sf-exp-card sf-reveal" href="#bat-echolocation" data-preview-id="bat-echolocation" data-delay="1">
+              <span class="sf-exp-num">05</span>
               <span class="sf-exp-icon sf-exp-icon--violet"><span data-icon="compass"></span></span>
               <h3>Bat Echolocation</h3>
               <p>Geser serangga dan ikuti chirp ultrasonik yang memantul kembali sebagai gema.</p>
               <span class="sf-exp-go">Buka eksperimen <span data-icon="arrow-right"></span></span>
             </a>
-            <a class="sf-exp-card sf-reveal" href="#infrasound-explorer" data-preview-id="infrasound-explorer">
-              <span class="sf-exp-num">04</span>
-              <span class="sf-exp-icon sf-exp-icon--violet"><span data-icon="radio"></span></span>
-              <h3>Infrasound Explorer</h3>
-              <p>Jelajahi bunyi di bawah 20 Hz, gelombang lambat, dan cara gajah berkomunikasi jarak jauh.</p>
-              <span class="sf-exp-go">Buka eksperimen <span data-icon="arrow-right"></span></span>
-            </a>
-            <a class="sf-exp-card sf-reveal" href="#hearing-comparison" data-preview-id="hearing-comparison" data-delay="1">
-              <span class="sf-exp-num">05</span>
+            <a class="sf-exp-card sf-reveal" href="#hearing-comparison" data-preview-id="hearing-comparison" data-delay="2">
+              <span class="sf-exp-num">06</span>
               <span class="sf-exp-icon sf-exp-icon--emerald"><span data-icon="bar-chart"></span></span>
               <h3>Hearing Comparison</h3>
               <p>Bandingkan rentang pendengaran manusia, anjing, gajah, kelelawar, dan lumba-lumba.</p>
               <span class="sf-exp-go">Buka eksperimen <span data-icon="arrow-right"></span></span>
             </a>
-            <a class="sf-exp-card sf-reveal" href="#frequency-mission" data-preview-id="frequency-mission" data-delay="2">
-              <span class="sf-exp-num">06</span>
+            <a class="sf-exp-card sf-reveal" href="#frequency-comparison" data-preview-id="frequency-comparison">
+              <span class="sf-exp-num">07</span>
+              <span class="sf-exp-icon sf-exp-icon--amber"><span data-icon="layers"></span></span>
+              <h3>Frequency Comparison</h3>
+              <p>Bandingkan infrasonik, audiosonik, dan ultrasonik dalam satu tampilan berskala waktu sama.</p>
+              <span class="sf-exp-go">Buka eksperimen <span data-icon="arrow-right"></span></span>
+            </a>
+            <a class="sf-exp-card sf-reveal" href="#frequency-mission" data-preview-id="frequency-mission" data-delay="1">
+              <span class="sf-exp-num">08</span>
               <span class="sf-exp-icon sf-exp-icon--cyan"><span data-icon="graduation-cap"></span></span>
               <h3>Frequency Mission</h3>
               <p>Uji pemahamanmu lewat tantangan pilihan ganda A–D dengan pembahasan dan skor akhir.</p>
@@ -243,7 +257,7 @@
           <div class="sf-lab-top">
             <a class="sf-back" href="#beranda" id="sfBackStudio"><span data-icon="arrow-left"></span> Kembali ke Sound Frequency Lab</a>
             <div class="sf-progress">
-              <span class="sf-progress-label" id="sfProgressText">0 dari 5 eksperimen selesai</span>
+              <span class="sf-progress-label" id="sfProgressText">0 dari 6 eksperimen selesai</span>
               <span class="sf-progress-dots" id="sfProgressDots" aria-hidden="true"></span>
             </div>
           </div>
@@ -255,7 +269,7 @@
             </button>
             <button class="sf-tab" type="button" role="tab" id="tab-ultrasonic-echo" aria-controls="panel-ultrasonic-echo" aria-selected="false" tabindex="-1" data-sf-tab="ultrasonic-echo">
               <span class="sf-tab-icon" data-icon="target"></span>
-              <span class="sf-tab-text"><b>Ultrasonic Echo</b><small>Pantulan &amp; jarak</small></span>
+              <span class="sf-tab-text"><b>Ultrasonic Explorer</b><small>Pantulan &amp; jarak</small></span>
               <span class="sf-tab-check" data-icon="check" aria-hidden="true"></span>
             </button>
             <button class="sf-tab" type="button" role="tab" id="tab-bat-echolocation" aria-controls="panel-bat-echolocation" aria-selected="false" tabindex="-1" data-sf-tab="bat-echolocation">
@@ -265,12 +279,22 @@
             </button>
             <button class="sf-tab" type="button" role="tab" id="tab-infrasound-explorer" aria-controls="panel-infrasound-explorer" aria-selected="false" tabindex="-1" data-sf-tab="infrasound-explorer">
               <span class="sf-tab-icon" data-icon="radio"></span>
-              <span class="sf-tab-text"><b>Infrasound Explorer</b><small>Bunyi &lt; 20 Hz</small></span>
+              <span class="sf-tab-text"><b>Infrasonic Explorer</b><small>Bunyi &lt; 20 Hz</small></span>
+              <span class="sf-tab-check" data-icon="check" aria-hidden="true"></span>
+            </button>
+            <button class="sf-tab" type="button" role="tab" id="tab-audiosonic-explorer" aria-controls="panel-audiosonic-explorer" aria-selected="false" tabindex="-1" data-sf-tab="audiosonic-explorer">
+              <span class="sf-tab-icon" data-icon="headphones"></span>
+              <span class="sf-tab-text"><b>Audiosonic Explorer</b><small>20–20.000 Hz</small></span>
               <span class="sf-tab-check" data-icon="check" aria-hidden="true"></span>
             </button>
             <button class="sf-tab" type="button" role="tab" id="tab-hearing-comparison" aria-controls="panel-hearing-comparison" aria-selected="false" tabindex="-1" data-sf-tab="hearing-comparison">
               <span class="sf-tab-icon" data-icon="bar-chart"></span>
               <span class="sf-tab-text"><b>Hearing Comparison</b><small>Manusia &amp; hewan</small></span>
+              <span class="sf-tab-check" data-icon="check" aria-hidden="true"></span>
+            </button>
+            <button class="sf-tab" type="button" role="tab" id="tab-frequency-comparison" aria-controls="panel-frequency-comparison" aria-selected="false" tabindex="-1" data-sf-tab="frequency-comparison">
+              <span class="sf-tab-icon" data-icon="layers"></span>
+              <span class="sf-tab-text"><b>Frequency Comparison</b><small>Tiga kategori</small></span>
               <span class="sf-tab-check" data-icon="check" aria-hidden="true"></span>
             </button>
             <button class="sf-tab" type="button" role="tab" id="tab-frequency-mission" aria-controls="panel-frequency-mission" aria-selected="false" tabindex="-1" data-sf-tab="frequency-mission">
@@ -447,8 +471,8 @@
             </div>
 
             <nav class="sf-panel-nav" aria-label="Navigasi eksperimen">
-              <a class="btn btn-outline btn-sm" href="#beranda"><span data-icon="arrow-left"></span> Sound Studio</a>
-              <a class="btn btn-primary btn-sm sf-next-link" href="#ultrasonic-echo">Berikutnya: Ultrasonic Echo <span data-icon="arrow-right"></span></a>
+              <a class="btn btn-outline btn-sm" href="#beranda"><span data-icon="arrow-left"></span> Beranda Lab</a>
+              <a class="btn btn-primary btn-sm sf-next-link" href="#infrasound-explorer">Berikutnya: Infrasonic Explorer <span data-icon="arrow-right"></span></a>
             </nav>
           </div>
 
@@ -458,11 +482,11 @@
           <div class="sf-panel" id="panel-ultrasonic-echo" data-panel="ultrasonic-echo" role="tabpanel" aria-labelledby="tab-ultrasonic-echo" hidden>
             <header class="sf-panel-head">
               <div>
-                <span class="eyebrow">Eksperimen 02 · Pantulan &amp; jarak</span>
-                <h2>Ultrasonic Echo</h2>
+                <span class="eyebrow">Eksperimen 04 · Ultrasonik &amp; gema</span>
+                <h2>Ultrasonic Explorer</h2>
                 <p>Seperti sensor parkir mobil: pancarkan gelombang ultrasonik, tunggu pantulannya, lalu hitung jarak benda dari waktu perjalanan pergi-pulang.</p>
               </div>
-              <span class="sf-pill sf-pill--ultra">Ultrasonik · 40 kHz</span>
+              <span class="sf-pill sf-pill--ultra" id="ueFreqPill">Ultrasonik · 40 kHz</span>
             </header>
 
             <div class="sf-workspace">
@@ -487,6 +511,15 @@
                   <div class="slider-scale"><span>0,5 m</span><span>2,0 m</span><span>5,0 m</span></div>
                 </div>
 
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label for="ueFreqSlider">Frekuensi ultrasonik</label>
+                    <span class="slider-value" id="ueFreqValue">40 kHz</span>
+                  </div>
+                  <input type="range" id="ueFreqSlider" min="25000" max="50000" step="500" value="40000" aria-label="Frekuensi ultrasonik 25 sampai 50 kilohertz">
+                  <div class="slider-scale"><span>25 kHz</span><span>40 kHz</span><span>50 kHz</span></div>
+                </div>
+
                 <div class="sf-actions">
                   <button class="btn btn-primary" type="button" id="ueStart"><span data-icon="play"></span> Mulai Eksperimen</button>
                   <button class="icon-btn sf-icon-reset" type="button" id="ueReset" aria-label="Reset eksperimen Ultrasonic Echo" title="Reset"><span data-icon="rotate-ccw"></span></button>
@@ -499,7 +532,11 @@
                 </div>
 
                 <div class="sf-audio-box sf-audio-box--static">
-                  <p class="sf-audio-note"><span data-icon="info"></span> Gelombang 40 kHz tidak dipancarkan oleh speaker perangkat ini. Animasi memakai skala waktu diperlambat ±160× agar perjalanan pulsa dapat diamati; nilai waktu dan jarak yang ditampilkan adalah nilai fisika nyata dengan v = 343 m/s.</p>
+                  <p class="sf-audio-note"><span data-icon="info"></span> Gelombang ultrasonik tidak dipancarkan oleh speaker perangkat ini. Animasi memakai skala waktu diperlambat ±160× agar perjalanan pulsa dapat diamati; nilai waktu dan jarak yang ditampilkan adalah nilai fisika nyata dengan v = 343 m/s.</p>
+                  <div class="sf-rep-row">
+                    <button class="btn btn-outline btn-sm" type="button" id="ueRepBtn"><span data-icon="volume-2"></span> Dengarkan Representasi</button>
+                    <span class="sf-rep-state" id="ueRepState">Representasi 2.000 Hz · bukan ultrasonik asli</span>
+                  </div>
                 </div>
               </aside>
 
@@ -513,6 +550,11 @@
                     <canvas id="ueCanvas" role="img" aria-label="Ilustrasi sensor ultrasonik memancarkan gelombang ke benda pemantul dan menerima kembali pantulannya."></canvas>
                     <div class="sf-canvas-tag sf-canvas-tag--tl" id="ueTimer">t = 0,00 ms</div>
                     <div class="sf-canvas-tag sf-canvas-tag--tr" id="ueStatus">Siap</div>
+                  </div>
+                  <div class="sf-mini-wave">
+                    <canvas id="ueFreqCanvas" role="img" aria-label="Gelombang ultrasonik pada frekuensi terpilih dalam jendela 0,1 milidetik"></canvas>
+                    <div class="sf-canvas-tag sf-canvas-tag--tl" id="ueFreqCanvasTag">40.000 Hz · 4 siklus dalam 0,1 ms</div>
+                    <div class="sf-canvas-tag sf-canvas-tag--tr" id="ueFreqPeriodTag">T = 25 µs</div>
                   </div>
                   <div class="sim-stage-bottom">
                     <div class="stage-readouts">
@@ -566,6 +608,11 @@
                 <h3>Mengapa ultrasonik?</h3>
                 <p>Panjang gelombang ultrasonik sangat pendek sehingga cocok untuk mendeteksi benda kecil dan tidak mengganggu pendengaran manusia. Di udara, kecepatannya sama dengan bunyi lain pada suhu yang sama: sekitar 343 m/s.</p>
               </article>
+              <article class="sf-info-card">
+                <span class="sf-info-icon" data-icon="compass"></span>
+                <h3>Kelelawar &amp; lumba-lumba</h3>
+                <p><strong>Kelelawar</strong> memancarkan chirp ultrasonik (umumnya di atas 20 kHz) dan membaca gema untuk menangkap serangga di kegelapan. <strong>Lumba-lumba</strong> memakai klik ultrasonik dan ekolokasi di air, tempat bunyi merambat jauh lebih cepat (± 1.500 m/s). Keduanya mendengar frekuensi yang jauh di atas batas manusia.</p>
+              </article>
             </div>
 
             <div class="sf-note">
@@ -574,7 +621,7 @@
             </div>
 
             <nav class="sf-panel-nav" aria-label="Navigasi eksperimen">
-              <a class="btn btn-outline btn-sm" href="#frequency-explorer"><span data-icon="arrow-left"></span> Frequency Explorer</a>
+              <a class="btn btn-outline btn-sm" href="#audiosonic-explorer"><span data-icon="arrow-left"></span> Audiosonic Explorer</a>
               <a class="btn btn-primary btn-sm sf-next-link" href="#bat-echolocation">Berikutnya: Bat Echolocation <span data-icon="arrow-right"></span></a>
             </nav>
           </div>
@@ -702,8 +749,8 @@
             </div>
 
             <nav class="sf-panel-nav" aria-label="Navigasi eksperimen">
-              <a class="btn btn-outline btn-sm" href="#ultrasonic-echo"><span data-icon="arrow-left"></span> Ultrasonic Echo</a>
-              <a class="btn btn-primary btn-sm sf-next-link" href="#infrasound-explorer">Berikutnya: Infrasound Explorer <span data-icon="arrow-right"></span></a>
+              <a class="btn btn-outline btn-sm" href="#ultrasonic-echo"><span data-icon="arrow-left"></span> Ultrasonic Explorer</a>
+              <a class="btn btn-primary btn-sm sf-next-link" href="#hearing-comparison">Berikutnya: Hearing Comparison <span data-icon="arrow-right"></span></a>
             </nav>
           </div>
 
@@ -713,8 +760,8 @@
           <div class="sf-panel" id="panel-infrasound-explorer" data-panel="infrasound-explorer" role="tabpanel" aria-labelledby="tab-infrasound-explorer" hidden>
             <header class="sf-panel-head">
               <div>
-                <span class="eyebrow">Eksperimen 04 · Bunyi &lt; 20 Hz</span>
-                <h2>Infrasound Explorer</h2>
+                <span class="eyebrow">Eksperimen 02 · Bunyi &lt; 20 Hz</span>
+                <h2>Infrasonic Explorer</h2>
                 <p>Jelajahi bunyi berfrekuensi sangat rendah yang tidak dapat didengar manusia secara normal — dari gelombang lambat hingga komunikasi gajah.</p>
               </div>
               <span class="sf-pill sf-pill--violet">Infrasonik · &lt; 20 Hz</span>
@@ -757,7 +804,11 @@
                 </div>
 
                 <div class="sf-audio-box sf-audio-box--static">
-                  <p class="sf-audio-note"><span data-icon="alert-triangle"></span> Speaker ponsel atau laptop umumnya tidak mampu memancarkan bunyi 1–20 Hz dengan baik, dan telinga manusia pun tidak mendengarnya. Karena itu eksperimen ini <strong>tidak memaksakan audio</strong> — hanya visualisasi gelombang yang berjalan.</p>
+                  <p class="sf-audio-note"><span data-icon="alert-triangle"></span> Speaker ponsel atau laptop umumnya tidak mampu memancarkan bunyi 1–20 Hz dengan baik, dan telinga manusia pun tidak mendengarnya. Karena itu eksperimen ini <strong>tidak memaksakan audio infrasonik</strong>.</p>
+                  <div class="sf-rep-row">
+                    <button class="btn btn-outline btn-sm" type="button" id="infRepBtn"><span data-icon="volume-2"></span> Dengarkan Representasi</button>
+                    <span class="sf-rep-state" id="infRepState">Representasi 320 Hz · bukan bunyi infrasonik asli</span>
+                  </div>
                 </div>
               </aside>
 
@@ -911,8 +962,172 @@
             </div>
 
             <nav class="sf-panel-nav" aria-label="Navigasi eksperimen">
-              <a class="btn btn-outline btn-sm" href="#bat-echolocation"><span data-icon="arrow-left"></span> Bat Echolocation</a>
-              <a class="btn btn-primary btn-sm sf-next-link" href="#hearing-comparison">Berikutnya: Hearing Comparison <span data-icon="arrow-right"></span></a>
+              <a class="btn btn-outline btn-sm" href="#frequency-explorer"><span data-icon="arrow-left"></span> Frequency Explorer</a>
+              <a class="btn btn-primary btn-sm sf-next-link" href="#audiosonic-explorer">Berikutnya: Audiosonic Explorer <span data-icon="arrow-right"></span></a>
+            </nav>
+          </div>
+
+          <!-- ========================================================
+               PANEL AUDIOSONIC EXPLORER
+          ========================================================= -->
+          <div class="sf-panel" id="panel-audiosonic-explorer" data-panel="audiosonic-explorer" role="tabpanel" aria-labelledby="tab-audiosonic-explorer" hidden>
+            <header class="sf-panel-head">
+              <div>
+                <span class="eyebrow">Eksperimen 03 · 20–20.000 Hz</span>
+                <h2>Audiosonic Explorer</h2>
+                <p>Wilayah bunyi yang benar-benar dapat didengar telinga manusia. Geser frekuensi untuk merasakan nada berubah, atur amplitudo untuk merasakan kuat-lemah bunyi, dan amati gelombangnya.</p>
+              </div>
+              <span class="sf-pill sf-pill--audio" id="auCatPill">Audiosonik</span>
+            </header>
+
+            <div class="sf-workspace">
+              <aside class="control-panel sf-controls" aria-label="Kontrol Audiosonic Explorer">
+                <div class="control-panel-head">
+                  <h3>Kontrol eksperimen</h3>
+                  <span class="badge badge-cyan"><span data-icon="headphones"></span> Audio opsional</span>
+                </div>
+
+                <div class="sf-freq-display">
+                  <span class="sf-freq-display-label">Frekuensi saat ini</span>
+                  <div class="sf-freq-display-value"><span id="auFreqBig">440</span><small>Hz</small></div>
+                  <span class="sf-freq-display-cat" id="auNoteName">Nada terdekat: A4</span>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label for="auSlider">Frekuensi <span>skala logaritmik</span></label>
+                    <span class="slider-value" id="auSliderOut">440 Hz</span>
+                  </div>
+                  <input type="range" id="auSlider" min="0" max="1000" step="1" value="448" aria-label="Frekuensi audiosonik 20 sampai 20.000 hertz">
+                  <div class="slider-scale"><span>20 Hz</span><span>632 Hz</span><span>20 kHz</span></div>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label for="auAmp">Amplitudo</label>
+                    <span class="slider-value" id="auAmpOut">40%</span>
+                  </div>
+                  <input type="range" id="auAmp" min="0" max="100" step="1" value="40">
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label for="auVol">Volume</label>
+                    <span class="slider-value" id="auVolOut">35%</span>
+                  </div>
+                  <input type="range" id="auVol" min="0" max="100" step="1" value="35">
+                </div>
+
+                <div class="sf-actions sf-actions--3">
+                  <button class="btn btn-primary" type="button" id="auPlay"><span data-icon="play"></span> Putar</button>
+                  <button class="btn btn-outline" type="button" id="auPause" disabled><span data-icon="pause"></span> Jeda</button>
+                  <button class="icon-btn sf-icon-reset" type="button" id="auReset" aria-label="Reset Audiosonic Explorer" title="Reset"><span data-icon="rotate-ccw"></span></button>
+                </div>
+
+                <div class="sf-quick-presets" role="group" aria-label="Preset frekuensi audiosonik">
+                  <button class="preset-btn" type="button" data-au-preset="100">100 Hz</button>
+                  <button class="preset-btn" type="button" data-au-preset="440">A4</button>
+                  <button class="preset-btn" type="button" data-au-preset="1000">1 kHz</button>
+                  <button class="preset-btn" type="button" data-au-preset="4000">4 kHz</button>
+                  <button class="preset-btn" type="button" data-au-preset="12000">12 kHz</button>
+                </div>
+
+                <div class="sf-audio-box">
+                  <p class="sf-audio-note"><span data-icon="volume-2"></span> <span id="auAudioNote">Audiosonik dapat diputar dalam rentang aman simulasi. Di luar rentang itu gelombang tetap ditampilkan.</span></p>
+                </div>
+              </aside>
+
+              <div class="sf-stage-col">
+                <div class="sim-stage sf-stage">
+                  <div class="sim-stage-top">
+                    <span class="sim-stage-title"><i class="live-dot" aria-hidden="true"></i> audiosonic-explorer · gelombang bunyi</span>
+                    <span class="badge badge-dark">jendela waktu 0,1 s</span>
+                  </div>
+                  <div class="sf-canvas-box sf-canvas-box--freq">
+                    <canvas id="auCanvas" role="img" aria-label="Grafik gelombang audiosonik pada frekuensi terpilih. Jumlah siklus bertambah ketika frekuensi dinaikkan."></canvas>
+                    <div class="sf-canvas-tag sf-canvas-tag--tl" id="auCanvasTag">440 Hz · 44 gelombang dalam 0,1 s</div>
+                    <div class="sf-canvas-tag sf-canvas-tag--tr" id="auCanvasCat">Audiosonik</div>
+                  </div>
+                  <div class="sim-stage-bottom">
+                    <div class="stage-readouts">
+                      <span><i></i> y = A sin(2πft)</span>
+                      <span><i></i> jendela waktu tetap 0,1 s</span>
+                      <span><i></i> <span id="auStageStatus">Siap dijalankan</span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sf-readouts">
+                  <div class="sf-readout" data-tone="cyan">
+                    <span class="sf-readout-label">Frekuensi</span>
+                    <strong id="auOutFreq">440 <em>Hz</em></strong>
+                    <small>dalam rentang pendengaran</small>
+                  </div>
+                  <div class="sf-readout" data-tone="violet">
+                    <span class="sf-readout-label">Periode · T = 1/f</span>
+                    <strong id="auOutPeriod">2,27 <em>ms</em></strong>
+                    <small id="auPeriodCalc">1 ÷ 440 Hz</small>
+                  </div>
+                  <div class="sf-readout" data-tone="amber">
+                    <span class="sf-readout-label">Kategori</span>
+                    <strong id="auOutCat">Audiosonik</strong>
+                    <small>20–20.000 Hz</small>
+                  </div>
+                  <div class="sf-readout" data-tone="emerald">
+                    <span class="sf-readout-label">Panjang gelombang</span>
+                    <strong id="auOutLambda">0,78 <em>m</em></strong>
+                    <small>λ = v/f · v = 343 m/s</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sf-guide">
+              <article class="sf-guide-card">
+                <span class="sf-guide-icon" data-icon="trending-up"></span>
+                <div><h3>Frekuensi → tinggi nada</h3><p>Semakin besar frekuensi, semakin tinggi nada yang terdengar. 100 Hz terasa rendah dan "tebal", 1.000 Hz lebih tinggi, sedangkan 8.000 Hz terdengar melengking. Hubungan ini dituliskan f = 1/T.</p></div>
+              </article>
+              <article class="sf-guide-card">
+                <span class="sf-guide-icon" data-icon="volume-2"></span>
+                <div><h3>Amplitudo → kuat bunyi</h3><p>Amplitudo berkaitan dengan energi gelombang: makin besar amplitudo, makin kuat bunyi yang terdengar (pada frekuensi dan jarak yang sama). Ubah slider amplitudo dan bandingkan bentuk gelombangnya.</p></div>
+              </article>
+              <article class="sf-guide-card">
+                <span class="sf-guide-icon" data-icon="alert-triangle"></span>
+                <div><h3>Dengarkan dengan aman</h3><p>Gunakan volume rendah. Speaker ponsel tidak mampu memancarkan 20 Hz, dan banyak speaker tidak merespons di atas ± 15 kHz dengan baik. Telinga juga paling peka pada 2–5 kHz.</p></div>
+              </article>
+            </div>
+
+            <div class="sf-info-grid">
+              <article class="sf-info-card sf-info-card--cyan">
+                <span class="sf-info-icon" data-icon="headphones"></span>
+                <h3>Mengapa 20–20.000 Hz?</h3>
+                <p>Rentang ini adalah perkiraan pendengaran manusia normal pada kondisi ideal. Batasnya berubah menurut usia dan kondisi telinga: anak-anak umumnya mendengar lebih tinggi daripada orang dewasa, dan kemampuan frekuensi tinggi menurun seiring usia.</p>
+              </article>
+              <article class="sf-info-card">
+                <span class="sf-info-icon" data-icon="layers"></span>
+                <h3>Contoh sumber audiosonik</h3>
+                <ul class="sf-info-list">
+                  <li>Percakapan manusia (sekitar 100–4.000 Hz untuk kejelasan bicara)</li>
+                  <li>Musik dan alat musik</li>
+                  <li>Nyanyian burung dan suara hewan</li>
+                  <li>Klakson, bel, dan bunyi sehari-hari</li>
+                </ul>
+              </article>
+              <article class="sf-info-card">
+                <span class="sf-info-icon" data-icon="gauge"></span>
+                <h3>Bukan pengukuran tekanan bunyi</h3>
+                <p>Amplitudo di sini adalah level sinyal digital relatif (0–100%), bukan tekanan bunyi dalam Pascal atau desibel terkalibrasi. Mengukur dB SPL memerlukan mikrofon terkalibrasi dan referensi akustik.</p>
+              </article>
+            </div>
+
+            <div class="sf-note">
+              <span data-icon="shield-check"></span>
+              <span><strong>Catatan fisika:</strong> periode dihitung T = 1/f dan panjang gelombang λ = v/f dengan v = 343 m/s. Audio hanya diputar dalam rentang aman simulasi dengan volume rendah; di luar itu gelombang tetap divisualisasikan tanpa memaksakan suara.</span>
+            </div>
+
+            <nav class="sf-panel-nav" aria-label="Navigasi eksperimen">
+              <a class="btn btn-outline btn-sm" href="#infrasound-explorer"><span data-icon="arrow-left"></span> Infrasonic Explorer</a>
+              <a class="btn btn-primary btn-sm sf-next-link" href="#ultrasonic-echo">Berikutnya: Ultrasonic Explorer <span data-icon="arrow-right"></span></a>
             </nav>
           </div>
 
@@ -959,7 +1174,134 @@
             </div>
 
             <nav class="sf-panel-nav" aria-label="Navigasi eksperimen">
-              <a class="btn btn-outline btn-sm" href="#infrasound-explorer"><span data-icon="arrow-left"></span> Infrasound Explorer</a>
+              <a class="btn btn-outline btn-sm" href="#bat-echolocation"><span data-icon="arrow-left"></span> Bat Echolocation</a>
+              <a class="btn btn-primary btn-sm sf-next-link" href="#frequency-comparison">Berikutnya: Frequency Comparison <span data-icon="arrow-right"></span></a>
+            </nav>
+          </div>
+
+          <!-- ========================================================
+               PANEL FREQUENCY COMPARISON
+          ========================================================= -->
+          <div class="sf-panel" id="panel-frequency-comparison" data-panel="frequency-comparison" role="tabpanel" aria-labelledby="tab-frequency-comparison" hidden>
+            <header class="sf-panel-head">
+              <div>
+                <span class="eyebrow">Eksperimen 07 · Tiga kategori</span>
+                <h2>Frequency Comparison</h2>
+                <p>Bandingkan infrasonik, audiosonik, dan ultrasonik pada skala waktu yang sama. Pilih kategori yang ingin ditampilkan dan ubah jendela waktu untuk melihat kerapatan siklusnya berubah.</p>
+              </div>
+              <span class="sf-pill sf-pill--healthy">1 Hz – 200 kHz</span>
+            </header>
+
+            <div class="sf-workspace">
+              <aside class="control-panel sf-controls" aria-label="Kontrol Frequency Comparison">
+                <div class="control-panel-head">
+                  <h3>Kontrol perbandingan</h3>
+                  <span class="badge badge-cyan"><span data-icon="layers"></span> Interaktif</span>
+                </div>
+
+                <div class="sf-cmp-group">
+                  <span class="sf-cmp-label">Kategori yang ditampilkan</span>
+                  <div class="sf-cmp-toggles" id="cmpToggles" role="group" aria-label="Pilih kategori frekuensi">
+                    <button class="sf-cmp-toggle is-active" type="button" data-cmp-cat="infra" aria-pressed="true"><i class="sf-cmp-dot" style="--c:#a78bfa"></i> Infrasonik</button>
+                    <button class="sf-cmp-toggle is-active" type="button" data-cmp-cat="audio" aria-pressed="true"><i class="sf-cmp-dot" style="--c:#22d3ee"></i> Audiosonik</button>
+                    <button class="sf-cmp-toggle is-active" type="button" data-cmp-cat="ultra" aria-pressed="true"><i class="sf-cmp-dot" style="--c:#fbbf24"></i> Ultrasonik</button>
+                  </div>
+                </div>
+
+                <div class="sf-cmp-group">
+                  <span class="sf-cmp-label">Jendela waktu</span>
+                  <div class="segmented sf-cmp-seg" id="cmpWindow" role="group" aria-label="Pilih jendela waktu perbandingan">
+                    <button class="is-active" type="button" data-cmp-win="1">1 s</button>
+                    <button type="button" data-cmp-win="0.1">0,1 s</button>
+                    <button type="button" data-cmp-win="0.01">0,01 s</button>
+                    <button type="button" data-cmp-win="0.001">0,001 s</button>
+                  </div>
+                </div>
+
+                <div class="sf-cmp-group">
+                  <span class="sf-cmp-label">Contoh representatif</span>
+                  <ul class="sf-mini-legend">
+                    <li><i style="--c:#a78bfa"></i> <span><b>Infrasonik</b> · 10 Hz</span></li>
+                    <li><i style="--c:#22d3ee"></i> <span><b>Audiosonik</b> · 1.000 Hz</span></li>
+                    <li><i style="--c:#fbbf24"></i> <span><b>Ultrasonik</b> · 40.000 Hz</span></li>
+                  </ul>
+                </div>
+
+                <div class="sf-audio-box sf-audio-box--static">
+                  <p class="sf-audio-note"><span data-icon="info"></span> Panel ini tidak memutar audio: tujuannya membandingkan bentuk gelombang tiga kategori pada skala waktu yang sama.</p>
+                </div>
+              </aside>
+
+              <div class="sf-stage-col">
+                <div class="sim-stage sf-stage">
+                  <div class="sim-stage-top">
+                    <span class="sim-stage-title"><i class="live-dot" aria-hidden="true"></i> frequency-comparison · tiga kategori</span>
+                    <span class="badge badge-dark" id="cmpWindowTag">jendela 1 s</span>
+                  </div>
+                  <div class="sf-canvas-box sf-canvas-box--freq">
+                    <canvas id="freqCmpCanvas" role="img" aria-label="Tiga gelombang infrasonik, audiosonik, dan ultrasonik digambar pada skala waktu yang sama. Gelombang ultrasonik tampak paling rapat."></canvas>
+                    <div class="sf-canvas-tag sf-canvas-tag--tl" id="freqCmpTag">10 Hz · 1.000 Hz · 40.000 Hz</div>
+                  </div>
+                  <div class="sim-stage-bottom">
+                    <div class="stage-readouts">
+                      <span><i></i> skala waktu sama</span>
+                      <span><i></i> jarak antarsiklus makin rapat</span>
+                      <span><i></i> <span id="freqCmpStatus">Siap dibandingkan</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sf-cmp-table" id="freqCmpTable">
+              <div class="sf-cmp-row sf-cmp-row--infra">
+                <span class="sf-cmp-name"><i class="sf-cmp-dot" style="--c:#a78bfa"></i> Infrasonik</span>
+                <span class="sf-cmp-cell"><small>Rentang</small><b>&lt; 20 Hz</b></span>
+                <span class="sf-cmp-cell"><small>Contoh · T</small><b>10 Hz · 100 ms</b></span>
+                <span class="sf-cmp-cell"><small>Sumber</small><b>Gempa, gajah</b></span>
+                <span class="sf-cmp-cell"><small>Didengar manusia</small><b class="is-no">Tidak</b></span>
+              </div>
+              <div class="sf-cmp-row sf-cmp-row--audio">
+                <span class="sf-cmp-name"><i class="sf-cmp-dot" style="--c:#22d3ee"></i> Audiosonik</span>
+                <span class="sf-cmp-cell"><small>Rentang</small><b>20–20.000 Hz</b></span>
+                <span class="sf-cmp-cell"><small>Contoh · T</small><b>1.000 Hz · 1 ms</b></span>
+                <span class="sf-cmp-cell"><small>Sumber</small><b>Percakapan, musik</b></span>
+                <span class="sf-cmp-cell"><small>Didengar manusia</small><b class="is-yes">Ya</b></span>
+              </div>
+              <div class="sf-cmp-row sf-cmp-row--ultra">
+                <span class="sf-cmp-name"><i class="sf-cmp-dot" style="--c:#fbbf24"></i> Ultrasonik</span>
+                <span class="sf-cmp-cell"><small>Rentang</small><b>&gt; 20.000 Hz</b></span>
+                <span class="sf-cmp-cell"><small>Contoh · T</small><b>40.000 Hz · 25 µs</b></span>
+                <span class="sf-cmp-cell"><small>Sumber</small><b>Kelelawar, sensor</b></span>
+                <span class="sf-cmp-cell"><small>Didengar manusia</small><b class="is-no">Tidak</b></span>
+              </div>
+            </div>
+
+            <div class="sf-info-grid">
+              <article class="sf-info-card">
+                <span class="sf-info-icon" data-icon="activity"></span>
+                <h3>Mengapa jarak antarsiklus berbeda?</h3>
+                <p>Pada waktu yang sama, gelombang berfrekuensi tinggi menyelesaikan lebih banyak siklus. Dalam 1 detik, 10 Hz hanya membuat 10 siklus, 1 kHz membuat 1.000 siklus, dan 40 kHz membuat 40.000 siklus. Karena itu gambar ultrasonik tampak hampir menyatu pada jendela waktu lebar.</p>
+              </article>
+              <article class="sf-info-card">
+                <span class="sf-info-icon" data-icon="headphones"></span>
+                <h3>Apakah manusia dapat mendengarnya?</h3>
+                <p>Hanya wilayah audiosonik yang dapat didengar telinga manusia normal. Infrasonik terlalu lambat dan ultrasonik terlalu cepat untuk diproses koklea secara efektif. Hewan seperti gajah dan kelelawar memiliki rentang yang berbeda dari manusia.</p>
+              </article>
+              <article class="sf-info-card">
+                <span class="sf-info-icon" data-icon="bar-chart"></span>
+                <h3>Skala logaritmik</h3>
+                <p>Rentang bunyi mencakup lebih dari 20.000 kali lipat frekuensi, sehingga sumbu frekuensi sering digambar logaritmik agar semua wilayah terlihat. Selain itu, telinga manusia juga mempersepsikan nada secara kurang lebih logaritmik.</p>
+              </article>
+            </div>
+
+            <div class="sf-note">
+              <span data-icon="shield-check"></span>
+              <span><strong>Catatan:</strong> angka 10 Hz, 1.000 Hz, dan 40.000 Hz adalah contoh representatif untuk tiap kategori. Skala waktu pada kanvas dibuat sama untuk ketiga baris sehingga perbedaan kerapatan siklus dapat dibandingkan secara langsung.</span>
+            </div>
+
+            <nav class="sf-panel-nav" aria-label="Navigasi eksperimen">
+              <a class="btn btn-outline btn-sm" href="#hearing-comparison"><span data-icon="arrow-left"></span> Hearing Comparison</a>
               <a class="btn btn-primary btn-sm sf-next-link" href="#frequency-mission">Berikutnya: Frequency Mission <span data-icon="arrow-right"></span></a>
             </nav>
           </div>
@@ -974,7 +1316,7 @@
                 <h2>Frequency Mission</h2>
                 <p>Uji pemahamanmu setelah bereksperimen. Pilih satu jawaban A–D, baca umpan balik dan pembahasannya, lalu lanjut ke soal berikutnya.</p>
               </div>
-              <span class="sf-pill sf-pill--healthy" id="sfQuizProgressNote">Progres eksperimen 0/5</span>
+              <span class="sf-pill sf-pill--healthy" id="sfQuizProgressNote">Progres eksperimen 0/6</span>
             </header>
 
             <div class="sf-quiz" id="sfQuiz">
@@ -1026,8 +1368,8 @@
             </div>
 
             <nav class="sf-panel-nav" aria-label="Navigasi eksperimen">
-              <a class="btn btn-outline btn-sm" href="#hearing-comparison"><span data-icon="arrow-left"></span> Hearing Comparison</a>
-              <a class="btn btn-primary btn-sm sf-next-link" href="#beranda">Selesai · Kembali ke Sound Studio <span data-icon="arrow-right"></span></a>
+              <a class="btn btn-outline btn-sm" href="#frequency-comparison"><span data-icon="arrow-left"></span> Frequency Comparison</a>
+              <a class="btn btn-primary btn-sm sf-next-link" href="#beranda">Selesai · Kembali ke Beranda Lab <span data-icon="arrow-right"></span></a>
             </nav>
           </div>
 

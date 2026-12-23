@@ -14,10 +14,16 @@ rekaman lapangan).
 | `angin.wav` | Angin | Alam |
 | `petir.wav` | Petir | Alam |
 | `kicau-burung.wav` | Kicau Burung | Alam |
+| `ayam.wav` | Ayam Berkokok | Alam |
+| `kucing.wav` | Kucing Mengeong | Alam |
+| `anjing.wav` | Anjing Menggonggong | Alam |
+| `jangkrik.wav` | Jangkrik | Alam |
+| `katak.wav` | Katak | Alam |
 | `bel-sekolah.wav` | Bel Sekolah | Lingkungan |
 | `kendaraan.wav` | Kendaraan Lewat | Lingkungan |
 | `tepuk-tangan.wav` | Tepuk Tangan | Lingkungan |
 | `percakapan.wav` | Percakapan | Lingkungan |
+| `siulan.wav` | Siulan | Lingkungan |
 | `gitar.wav` | Gitar | Musik |
 | `piano.wav` | Piano | Musik |
 

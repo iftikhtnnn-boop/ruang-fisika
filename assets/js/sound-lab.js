@@ -15,8 +15,8 @@
   var FE_WINDOW = 0.25;                 /* jendela waktu osiloskop (detik) */
   var FE_MIN = 1, FE_MAX = 40000;
   var AUDIO_MIN = 50, AUDIO_MAX = 8000; /* rentang audio aman simulasi */
-  var CORE = ["frequency-explorer", "ultrasonic-echo", "bat-echolocation", "infrasound-explorer", "hearing-comparison"];
-  var LAB = CORE.concat(["frequency-mission"]);
+  var CORE = ["frequency-explorer", "ultrasonic-echo", "bat-echolocation", "infrasound-explorer", "hearing-comparison", "audiosonic-explorer"];
+  var LAB = CORE.concat(["frequency-comparison", "frequency-mission"]);
   var STORE_KEY = "rfSoundLab.v1";
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -198,6 +198,59 @@
       }
     };
   })();
+
+  /* ---------- Nada representasi (infrasonik/ultrasonik → rentang dengar) ----------
+     Audio ini BUKAN bunyi asli: frekuensinya digeser ke rentang pendengaran
+     manusia dan selalu diberi label jelas di antarmuka. */
+  var repTone = null;
+  function getRepTone() {
+    if (repTone) return repTone;
+    var supported = !!(window.AudioContext || window.webkitAudioContext);
+    var ctx = null, osc = null, gain = null, timer = 0;
+
+    function ensure() {
+      if (ctx || !supported) return ctx;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+      } catch (err) { ctx = null; }
+      return ctx;
+    }
+
+    function stop() {
+      if (timer) { clearTimeout(timer); timer = 0; }
+      if (osc) { try { osc.stop(); } catch (err) {} try { osc.disconnect(); } catch (err2) {} osc = null; }
+      if (gain) { try { gain.disconnect(); } catch (err3) {} gain = null; }
+    }
+
+    repTone = {
+      supported: supported,
+      play: function (freq, dur) {
+        var c = ensure();
+        if (!c) return false;
+        if (c.state === "suspended") c.resume().catch(function () {});
+        stop();
+        dur = dur || 1.5;
+        osc = c.createOscillator();
+        gain = c.createGain();
+        osc.type = "sine";
+        osc.frequency.value = clamp(freq, 80, 5000);
+        var t = c.currentTime;
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.09, t + 0.05);
+        gain.gain.setValueAtTime(0.09, t + dur - 0.1);
+        gain.gain.linearRampToValueAtTime(0, t + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.05);
+        timer = setTimeout(stop, (dur + 0.1) * 1000);
+        return true;
+      },
+      stop: stop
+    };
+    return repTone;
+  }
 
   /* ---------- Dekorasi gelombang SVG di landing ---------- */
   function initDecorativeWaves() {
@@ -625,11 +678,15 @@
       distanceBadge: $("#ueDistanceBadge"),
       start: $("#ueStart"), reset: $("#ueReset"),
       calcLine: $("#ueCalcLine"), timer: $("#ueTimer"), status: $("#ueStatus"), stageNote: $("#ueStageNote"),
-      outT: $("#ueOutT"), outS: $("#ueOutS"), outD: $("#ueOutD")
+      outT: $("#ueOutT"), outS: $("#ueOutS"), outD: $("#ueOutD"),
+      freqSlider: $("#ueFreqSlider"), freqValue: $("#ueFreqValue"), freqPill: $("#ueFreqPill"),
+      freqCanvasTag: $("#ueFreqCanvasTag"), freqPeriodTag: $("#ueFreqPeriodTag"),
+      repBtn: $("#ueRepBtn"), repState: $("#ueRepState")
     };
 
     var state = {
       d: parseFloat(els.slider.value) || 2,
+      freq: parseFloat(els.freqSlider ? els.freqSlider.value : 40000) || 40000,
       playing: false,
       progress: 0,
       elapsed: 0,
@@ -665,6 +722,73 @@
 
     function updateTimer(ms) {
       els.timer.textContent = fmtTime(ms);
+    }
+
+    /* ---------- Frekuensi ultrasonik & nada representasi ---------- */
+    var freqView = els.freqSlider ? new CanvasView($("#ueFreqCanvas")) : null;
+    var FREQ_WINDOW = 0.0001; /* 0,1 ms */
+
+    function syncFreqUI() {
+      var f = state.freq;
+      var per = fmtPeriod(1 / f);
+      if (els.freqValue) els.freqValue.textContent = fmtInt(f) + " Hz";
+      if (els.freqPill) els.freqPill.textContent = "Ultrasonik · " + num(f / 1000, f % 1000 === 0 ? 0 : 1) + " kHz";
+      if (els.freqCanvasTag) els.freqCanvasTag.textContent = fmtInt(f) + " Hz · " + fmtCycles(f * FREQ_WINDOW) + " siklus dalam 0,1 ms";
+      if (els.freqPeriodTag) els.freqPeriodTag.textContent = "T = " + per.v + " " + per.u;
+      if (els.repState) {
+        var rep = Math.round(clamp(f / 20, 1000, 4000));
+        els.repState.textContent = "Representasi " + fmtInt(rep) + " Hz · bukan ultrasonik asli";
+      }
+      updateRangeFill(els.freqSlider);
+    }
+
+    function drawFreqWave() {
+      if (!freqView) return;
+      var ctx = freqView.ctx, w = freqView.w, h = freqView.h;
+      if (!w || !h) return;
+      var cycles = state.freq * FREQ_WINDOW;
+      ctx.clearRect(0, 0, w, h);
+      var pad = 8, cy = h / 2, amp = h / 2 - pad;
+      ctx.strokeStyle = "rgba(148,163,184,.2)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      for (var g = 1; g < 5; g++) {
+        var gx = (g / 5) * w;
+        ctx.strokeStyle = "rgba(148,163,184,.08)";
+        ctx.beginPath(); ctx.moveTo(gx, 4); ctx.lineTo(gx, h - 4); ctx.stroke();
+      }
+      ctx.beginPath();
+      var pts = Math.max(180, Math.round(w * 1.5));
+      for (var i = 0; i <= pts; i++) {
+        var u = i / pts;
+        var y = cy - amp * Math.sin(2 * Math.PI * cycles * u);
+        var x = u * w;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 2;
+      ctx.shadowColor = "rgba(251,191,36,.6)";
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+
+    if (els.freqSlider) {
+      els.freqSlider.addEventListener("input", function () {
+        state.freq = parseFloat(els.freqSlider.value) || 40000;
+        syncFreqUI();
+        drawFreqWave();
+      });
+    }
+    if (els.repBtn) {
+      els.repBtn.addEventListener("click", function () {
+        var rep = clamp(state.freq / 20, 1000, 4000);
+        if (getRepTone().play(rep, 1.5)) {
+          els.repState.textContent = "Memutar representasi " + fmtInt(rep) + " Hz (±1,5 s) · bukan ultrasonik asli";
+        } else {
+          els.repState.textContent = "Browser ini tidak mendukung audio representasi.";
+        }
+      });
     }
 
     function finish() {
@@ -977,8 +1101,18 @@
     reset();
 
     return {
-      resize: function () { view.resize(); },
-      activate: function () { view.resize(); renderIdleData(); },
+      resize: function () {
+        view.resize();
+        if (freqView) freqView.resize();
+        drawFreqWave();
+      },
+      activate: function () {
+        view.resize();
+        if (freqView) freqView.resize();
+        renderIdleData();
+        syncFreqUI();
+        drawFreqWave();
+      },
       frame: function (now, dt) {
         state.time += dt;
         if (state.playing) {
@@ -994,6 +1128,7 @@
         drawScene(now);
       },
       leave: function () {
+        getRepTone().stop();
         if (state.playing) reset();
       }
     };
@@ -1719,7 +1854,8 @@
       catText: $("#infCatText"), start: $("#infStart"), pause: $("#infPause"), reset: $("#infReset"),
       canvasTag: $("#infCanvasTag"), stageStatus: $("#infStageStatus"),
       outFreq: $("#infOutFreq"), outPeriod: $("#infOutPeriod"), periodCalc: $("#infPeriodCalc"), outHuman: $("#infOutHuman"),
-      rings: $$("#infElephantRings .sf-inf-ring"), elephantStatus: $("#infElephantStatus")
+      rings: $$("#infElephantRings .sf-inf-ring"), elephantStatus: $("#infElephantStatus"),
+      repBtn: $("#infRepBtn"), repState: $("#infRepState")
     };
 
     var state = {
@@ -1770,6 +1906,9 @@
       els.elephantStatus.textContent =
         "Saat ini: " + fTxt + " Hz → satu getaran setiap " + per.v + " " + per.u +
         ". Gelombang ungu pada ilustrasi melambangkan getaran infrasonik yang menjalar ke gajah lain.";
+
+      var rep = Math.round(clamp(f * 40, 80, 800));
+      els.repState.textContent = "Representasi " + fmtInt(rep) + " Hz · bukan bunyi infrasonik asli";
     }
 
     function setFreq(val) {
@@ -1808,6 +1947,16 @@
     els.start.addEventListener("click", start);
     els.pause.addEventListener("click", pause);
     els.reset.addEventListener("click", reset);
+    if (els.repBtn) {
+      els.repBtn.addEventListener("click", function () {
+        var rep = clamp(state.freq * 40, 80, 800);
+        if (getRepTone().play(rep, 1.5)) {
+          els.repState.textContent = "Memutar representasi " + fmtInt(rep) + " Hz (±1,5 s) · bukan infrasonik asli";
+        } else {
+          els.repState.textContent = "Browser ini tidak mendukung audio representasi.";
+        }
+      });
+    }
 
     function drawWave() {
       var ctx = view.ctx, w = view.w, h = view.h;
@@ -1966,11 +2115,391 @@
         drawWave();
       },
       leave: function () {
+        getRepTone().stop();
         if (state.playing) {
           state.playing = false;
           syncUI();
         }
       }
+    };
+  }
+
+  /* ==========================================================================
+     EKSPERIMEN - AUDIOSONIC EXPLORER
+     Rentang 20–20.000 Hz. T = 1/f; audio opsional dengan pembatas volume.
+     ========================================================================== */
+  function initAudiosonicExplorer() {
+    var canvas = $("#auCanvas");
+    if (!canvas) return null;
+    var view = new CanvasView(canvas);
+    var AU_MIN = 20, AU_MAX = 20000, AU_WINDOW = 0.1;
+    var AUDIO_LO = 30, AUDIO_HI = 15000;
+
+    var els = {
+      slider: $("#auSlider"), sliderOut: $("#auSliderOut"), freqBig: $("#auFreqBig"), noteName: $("#auNoteName"), catPill: $("#auCatPill"),
+      amp: $("#auAmp"), ampOut: $("#auAmpOut"), vol: $("#auVol"), volOut: $("#auVolOut"),
+      play: $("#auPlay"), pause: $("#auPause"), reset: $("#auReset"),
+      canvasTag: $("#auCanvasTag"), canvasCat: $("#auCanvasCat"), stageStatus: $("#auStageStatus"),
+      outFreq: $("#auOutFreq"), outPeriod: $("#auOutPeriod"), periodCalc: $("#auPeriodCalc"), outCat: $("#auOutCat"), outLambda: $("#auOutLambda"),
+      audioNote: $("#auAudioNote")
+    };
+
+    var state = {
+      freq: 440,
+      playing: false,
+      amp: parseFloat(els.amp.value) || 40,
+      vol: parseFloat(els.vol.value) || 35,
+      phase: 0
+    };
+
+    function sliderToFreq(v) { return AU_MIN * Math.pow(AU_MAX / AU_MIN, v / 1000); }
+    function freqToSlider(f) { return 1000 * Math.log(f / AU_MIN) / Math.log(AU_MAX / AU_MIN); }
+
+    function noteName(f) {
+      var names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+      var midi = Math.round(69 + 12 * Math.log(f / 440) / Math.LN2);
+      if (midi < 12 || midi > 126) return "di luar nada standar";
+      return names[midi % 12] + (Math.floor(midi / 12) - 1);
+    }
+
+    function audioAmp(f) {
+      var base = 0.13 * (state.amp / 100) * (state.vol / 100);
+      if (f > 8000) base *= 0.35;
+      if (f < 60) base *= 0.6;
+      return base;
+    }
+
+    function audioActive() {
+      return state.playing && state.vol > 0 && state.amp > 0 &&
+        state.freq >= AUDIO_LO && state.freq <= AUDIO_HI && Tone.supported();
+    }
+
+    function syncAudio() {
+      var inRange = state.freq >= AUDIO_LO && state.freq <= AUDIO_HI;
+      if (!Tone.supported()) {
+        els.audioNote.textContent = "Browser ini tidak mendukung Web Audio API. Visualisasi tetap berjalan.";
+      } else if (!inRange) {
+        els.audioNote.textContent = "Frekuensi " + fmtFreq(Math.round(state.freq)) + " berada di luar rentang audio aman simulasi (" + fmtFreq(AUDIO_LO) + "–" + fmtFreq(AUDIO_HI) + "). Gelombang tetap divisualisasikan tanpa memaksakan suara.";
+      } else if (!state.playing) {
+        els.audioNote.textContent = "Audio siap. Tekan Putar untuk mendengarkan nada " + fmtFreq(Math.round(state.freq)) + ".";
+      } else if (state.vol <= 0 || state.amp <= 0) {
+        els.audioNote.textContent = "Volume atau amplitudo 0%: tidak ada suara.";
+      } else {
+        els.audioNote.textContent = "Memutar " + fmtFreq(Math.round(state.freq)) + " · amplitudo " + fmtInt(state.amp) + "% · volume " + fmtInt(state.vol) + "%.";
+      }
+      Tone.update(state.freq, audioAmp(state.freq), audioActive());
+    }
+
+    function syncUI() {
+      var f = state.freq;
+      var cat = classify(f);
+      var per = fmtPeriod(1 / f);
+      var lam = fmtLambda(f);
+      var cycles = f * AU_WINDOW;
+
+      els.freqBig.textContent = fmtInt(Math.round(f));
+      els.sliderOut.textContent = fmtFreq(Math.round(f));
+      els.slider.value = String(Math.round(freqToSlider(f)));
+      els.slider.setAttribute("aria-valuetext", fmtFreq(Math.round(f)) + ", " + cat.name);
+      els.noteName.textContent = "Nada terdekat: " + noteName(f);
+      updateRangeFill(els.slider);
+
+      els.ampOut.textContent = fmtInt(state.amp) + "%";
+      els.volOut.textContent = fmtInt(state.vol) + "%";
+      els.catPill.textContent = cat.name;
+      els.canvasTag.textContent = fmtFreq(Math.round(f)) + " · " + fmtCycles(cycles) + " gelombang dalam 0,1 s";
+      els.canvasCat.textContent = cat.name;
+      els.outFreq.innerHTML = fmtInt(Math.round(f)) + " <em>Hz</em>";
+      els.outPeriod.innerHTML = per.v + " <em>" + per.u + "</em>";
+      els.periodCalc.textContent = "1 ÷ " + fmtInt(Math.round(f)) + " Hz";
+      els.outCat.textContent = cat.name;
+      els.outLambda.innerHTML = lam.v + " <em>" + lam.u + "</em>";
+      els.stageStatus.textContent = state.playing ? "Nada diputar" : "Siap dijalankan";
+      els.play.disabled = state.playing;
+      els.pause.disabled = !state.playing;
+      syncAudio();
+    }
+
+    function setFreq(f) {
+      state.freq = clamp(f, AU_MIN, AU_MAX);
+      syncUI();
+    }
+
+    function start() {
+      if (state.playing) return;
+      state.playing = true;
+      syncUI();
+      markDone("audiosonic-explorer");
+    }
+
+    function pause() {
+      if (!state.playing) return;
+      state.playing = false;
+      syncUI();
+    }
+
+    function reset() {
+      state.playing = false;
+      state.phase = 0;
+      state.freq = 440;
+      state.amp = 40;
+      state.vol = 35;
+      els.amp.value = "40";
+      els.vol.value = "35";
+      syncUI();
+    }
+
+    els.slider.addEventListener("input", function () { setFreq(sliderToFreq(parseFloat(els.slider.value))); });
+    els.amp.addEventListener("input", function () { state.amp = parseFloat(els.amp.value); syncUI(); });
+    els.vol.addEventListener("input", function () { state.vol = parseFloat(els.vol.value); syncUI(); });
+    els.play.addEventListener("click", start);
+    els.pause.addEventListener("click", pause);
+    els.reset.addEventListener("click", reset);
+    $$("[data-au-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setFreq(parseFloat(btn.getAttribute("data-au-preset"))); });
+    });
+
+    function draw() {
+      var ctx = view.ctx, w = view.w, h = view.h;
+      if (!w || !h) return;
+      var f = state.freq;
+      var cycles = f * AU_WINDOW;
+      var padL = 14, padR = 14, top = 42, bottom = 28;
+      var plotW = w - padL - padR;
+      var plotH = h - top - bottom;
+      var cy = top + plotH / 2;
+      var amp = plotH * 0.37;
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.lineWidth = 1;
+      for (var g = 0; g <= 5; g++) {
+        ctx.strokeStyle = g % 5 === 0 ? "rgba(148,163,184,.16)" : "rgba(148,163,184,.07)";
+        var gx = padL + (g / 5) * plotW;
+        ctx.beginPath();
+        ctx.moveTo(gx, top - 8);
+        ctx.lineTo(gx, top + plotH + 4);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = "rgba(148,163,184,.09)";
+      [0.25, 0.75].forEach(function (frac) {
+        var gy = top + plotH * frac;
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + plotW, gy); ctx.stroke();
+      });
+      ctx.strokeStyle = "rgba(148,163,184,.28)";
+      ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(padL + plotW, cy); ctx.stroke();
+
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = "rgba(148,163,184,.72)";
+      ctx.textBaseline = "alphabetic";
+      var labels = ["0", "0,025", "0,05", "0,075", "0,1 s"];
+      for (var k = 0; k < labels.length; k++) {
+        var tx = padL + (k / 4) * plotW;
+        ctx.textAlign = k === 0 ? "left" : (k === 4 ? "right" : "center");
+        ctx.fillText(labels[k], tx, h - 8);
+      }
+
+      var pxPerCycle = plotW / Math.max(cycles, 1e-9);
+      if (pxPerCycle >= 4) {
+        ctx.save();
+        var stroke = ctx.createLinearGradient(padL, 0, padL + plotW, 0);
+        stroke.addColorStop(0, "#22d3ee");
+        stroke.addColorStop(1, "#67e8f9");
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2.6;
+        ctx.lineJoin = "round";
+        ctx.shadowColor = "rgba(34,211,238,.65)";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        for (var x = 0; x <= plotW; x += 1) {
+          var y = cy - amp * Math.sin(2 * Math.PI * (x / pxPerCycle + state.phase));
+          if (x === 0) ctx.moveTo(padL + x, y); else ctx.lineTo(padL + x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        var grad = ctx.createLinearGradient(0, cy - amp, 0, cy + amp);
+        grad.addColorStop(0, "rgba(34,211,238,.05)");
+        grad.addColorStop(0.5, "rgba(34,211,238,.42)");
+        grad.addColorStop(1, "rgba(34,211,238,.05)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(padL, cy - amp, plotW, amp * 2);
+        ctx.strokeStyle = "rgba(103,232,249,.55)";
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath(); ctx.moveTo(padL, cy - amp); ctx.lineTo(padL + plotW, cy - amp); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(padL, cy + amp); ctx.lineTo(padL + plotW, cy + amp); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = '600 9.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = "rgba(165,243,252,.9)";
+        ctx.textAlign = "right";
+        ctx.fillText("amplop · siklus sangat rapat", padL + plotW - 6, cy + 3);
+        ctx.textAlign = "left";
+      }
+    }
+
+    return {
+      resize: function () { view.resize(); draw(); },
+      activate: function () {
+        view.resize();
+        syncUI();
+        draw();
+      },
+      frame: function (now, dt) {
+        if (state.playing) state.phase = (state.phase + dt * state.freq * AU_WINDOW * 4) % 1;
+        draw();
+      },
+      leave: function () {
+        if (state.playing) {
+          state.playing = false;
+          syncUI();
+        }
+        Tone.mute();
+      }
+    };
+  }
+
+  /* ==========================================================================
+     EKSPERIMEN - FREQUENCY COMPARISON
+     Tiga kategori pada skala waktu yang sama. Tidak ada audio.
+     ========================================================================== */
+  function initFrequencyComparison() {
+    var canvas = $("#freqCmpCanvas");
+    if (!canvas) return null;
+    var view = new CanvasView(canvas);
+
+    var ROWS = [
+      { id: "infra", name: "Infrasonik", f: 10, color: "#a78bfa", soft: "rgba(167,139,250," },
+      { id: "audio", name: "Audiosonik", f: 1000, color: "#22d3ee", soft: "rgba(34,211,238," },
+      { id: "ultra", name: "Ultrasonik", f: 40000, color: "#fbbf24", soft: "rgba(251,191,36," }
+    ];
+
+    var state = { cats: { infra: true, audio: true, ultra: true }, win: 1 };
+
+    function windowLabel() {
+      if (state.win >= 1) return "1 s";
+      if (state.win === 0.1) return "0,1 s";
+      if (state.win === 0.01) return "0,01 s";
+      return "0,001 s";
+    }
+
+    function syncUI() {
+      var vis = ROWS.filter(function (r) { return state.cats[r.id]; });
+      $("#freqCmpTag").textContent = vis.length
+        ? vis.map(function (r) { return fmtInt(r.f) + " Hz"; }).join(" · ")
+        : "tidak ada kategori dipilih";
+      $("#cmpWindowTag").textContent = "jendela " + windowLabel();
+      $("#freqCmpStatus").textContent = vis.length
+        ? vis.length + " kategori · " + windowLabel()
+        : "pilih minimal satu kategori";
+    }
+
+    function draw() {
+      var ctx = view.ctx, w = view.w, h = view.h;
+      if (!w || !h) return;
+      ctx.clearRect(0, 0, w, h);
+      var rows = ROWS.filter(function (r) { return state.cats[r.id]; });
+      if (!rows.length) {
+        ctx.font = '12px "JetBrains Mono", monospace';
+        ctx.fillStyle = "rgba(148,163,184,.8)";
+        ctx.textAlign = "center";
+        ctx.fillText("Pilih minimal satu kategori untuk membandingkan.", w / 2, h / 2);
+        ctx.textAlign = "left";
+        return;
+      }
+      var padL = 14, padR = 14, top = 40, bottom = 26;
+      var plotW = w - padL - padR;
+      var rowH = (h - top - bottom) / rows.length;
+      var unit = state.win >= 1 ? "s" : "ms";
+      var scale = unit === "s" ? 1 : 1000;
+
+      for (var g = 0; g <= 4; g++) {
+        var gx = padL + (g / 4) * plotW;
+        ctx.strokeStyle = g === 0 || g === 4 ? "rgba(148,163,184,.18)" : "rgba(148,163,184,.09)";
+        ctx.beginPath();
+        ctx.moveTo(gx, top - 6);
+        ctx.lineTo(gx, h - bottom + 4);
+        ctx.stroke();
+        if (g === 0 || g === 4 || g === 2) {
+          var val = state.win * g / 4 * scale;
+          var label = g === 0 ? "0" : num(val, val >= 10 ? 0 : 2) + (g === 4 ? " " + unit : "");
+          ctx.font = '9px "JetBrains Mono", monospace';
+          ctx.fillStyle = "rgba(148,163,184,.7)";
+          ctx.textAlign = g === 0 ? "left" : (g === 4 ? "right" : "center");
+          ctx.fillText(label, gx, h - 6);
+        }
+      }
+      ctx.textAlign = "left";
+
+      rows.forEach(function (row, idx) {
+        var cy = top + rowH * idx + rowH / 2;
+        var amp = Math.min(rowH * 0.29, 32);
+        var cycles = row.f * state.win;
+        var pxPerCycle = plotW / Math.max(cycles, 1e-9);
+
+        ctx.strokeStyle = "rgba(148,163,184,.16)";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(padL + plotW, cy); ctx.stroke();
+
+        ctx.font = '600 9.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = row.color;
+        ctx.fillText(row.name.toUpperCase() + " · " + fmtInt(row.f) + " Hz", padL + 2, cy - amp - 7);
+
+        if (pxPerCycle >= 3) {
+          ctx.beginPath();
+          for (var x = 0; x <= plotW; x += 1) {
+            var y = cy - amp * Math.sin(2 * Math.PI * x / pxPerCycle);
+            if (x === 0) ctx.moveTo(padL + x, y); else ctx.lineTo(padL + x, y);
+          }
+          ctx.strokeStyle = row.color;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else {
+          var grad = ctx.createLinearGradient(0, cy - amp, 0, cy + amp);
+          grad.addColorStop(0, row.soft + ".06)");
+          grad.addColorStop(0.5, row.soft + ".5)");
+          grad.addColorStop(1, row.soft + ".06)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(padL, cy - amp, plotW, amp * 2);
+          ctx.strokeStyle = row.soft + ".6)";
+          ctx.setLineDash([3, 4]);
+          ctx.beginPath(); ctx.moveTo(padL, cy - amp); ctx.lineTo(padL + plotW, cy - amp); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(padL, cy + amp); ctx.lineTo(padL + plotW, cy + amp); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        var per = fmtPeriod(1 / row.f);
+        ctx.font = '9px "JetBrains Mono", monospace';
+        ctx.fillStyle = "rgba(148,163,184,.85)";
+        ctx.fillText("T = " + per.v + " " + per.u + " · " + fmtCycles(cycles) + " siklus", padL + 2, cy + amp + 12);
+      });
+    }
+
+    $$("#cmpToggles [data-cmp-cat]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-cmp-cat");
+        state.cats[id] = !state.cats[id];
+        b.classList.toggle("is-active", state.cats[id]);
+        b.setAttribute("aria-pressed", String(state.cats[id]));
+        syncUI();
+        draw();
+        markDone("frequency-comparison");
+      });
+    });
+    $$("#cmpWindow [data-cmp-win]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.win = parseFloat(b.getAttribute("data-cmp-win"));
+        $$("#cmpWindow [data-cmp-win]").forEach(function (o) { o.classList.toggle("is-active", o === b); });
+        syncUI();
+        draw();
+        markDone("frequency-comparison");
+      });
+    });
+
+    return {
+      resize: function () { view.resize(); draw(); },
+      activate: function () { view.resize(); syncUI(); draw(); },
+      frame: function () {},
+      leave: function () {}
     };
   }
 
@@ -2448,7 +2977,7 @@
     var progressText = $("#sfProgressText");
     if (progressText) {
       progressText.textContent = allCore
-        ? "Semua 5 eksperimen inti selesai"
+        ? "Semua " + CORE.length + " eksperimen inti selesai"
         : coreDone + " dari " + CORE.length + " eksperimen selesai";
       progressText.classList.toggle("is-all", allCore);
     }
@@ -2649,7 +3178,9 @@
     modules["ultrasonic-echo"] = initUltrasonicEcho();
     modules["bat-echolocation"] = initBatEcholocation();
     modules["infrasound-explorer"] = initInfrasoundExplorer();
+    modules["audiosonic-explorer"] = initAudiosonicExplorer();
     modules["hearing-comparison"] = initHearingComparison();
+    modules["frequency-comparison"] = initFrequencyComparison();
     modules["frequency-mission"] = initFrequencyMission();
 
     syncProgressUI();

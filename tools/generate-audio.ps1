@@ -408,13 +408,180 @@ public static class AudioGen
         return x;
     }
 
+    /* ---------------- Suara hewan (disintesis dengan model formant) ---------------- */
+
+    static double Formant(double fh, double f1, double f2)
+    {
+        return Math.Exp(-Math.Pow((fh - f1) / 560.0, 2))
+             + 0.65 * Math.Exp(-Math.Pow((fh - f2) / 1050.0, 2))
+             + 0.06;
+    }
+
+    static double[] Rooster()
+    {
+        var x = Buf(3.2);
+        double t = 0.15;
+        double[] dur = { 0.18, 0.16, 0.22, 0.78 };
+        double[] f0s = { 420, 470, 540, 640 };
+        double[] f0e = { 480, 520, 680, 380 };
+        for (int k = 0; k < dur.Length; k++)
+        {
+            int s = (int)(t * SR), len = (int)(dur[k] * SR);
+            double ph = 0;
+            for (int j = 0; j < len && s + j < x.Length; j++)
+            {
+                double u = j / (double)len;
+                double f0 = f0s[k] + (f0e[k] - f0s[k]) * u;
+                ph += 2 * Math.PI * f0 / SR;
+                double v = 0;
+                for (int h = 1; h <= 12; h++)
+                {
+                    double fh = h * f0;
+                    v += Math.Sin(h * ph) * Formant(fh, 900, 2300) / h;
+                }
+                double env = Math.Sin(Math.PI * Math.Min(1, u)) * (k == 3 ? 0.9 : 1);
+                x[s + j] += v * env * 0.28;
+            }
+            t += dur[k] + 0.035;
+        }
+        return x;
+    }
+
+    static double[] Cat()
+    {
+        var x = Buf(2.7);
+        double t = 0.15;
+        double[] dur = { 0.75, 0.6 };
+        for (int k = 0; k < dur.Length; k++)
+        {
+            int s = (int)(t * SR), len = (int)(dur[k] * SR);
+            double ph = 0;
+            for (int j = 0; j < len && s + j < x.Length; j++)
+            {
+                double u = j / (double)len;
+                double f0 = 470 + 330 * Math.Sin(Math.PI * Math.Min(1, u * 1.15)) - 130 * u;
+                ph += 2 * Math.PI * f0 / SR;
+                double f1 = 950 - 430 * u;
+                double f2 = 2350 - 1500 * u;
+                double v = 0;
+                for (int h = 1; h <= 14; h++)
+                {
+                    double fh = h * f0;
+                    v += Math.Sin(h * ph) * Formant(fh, f1, f2) / Math.Sqrt(h);
+                }
+                double env = Math.Sin(Math.PI * Math.Min(1, u)) * (1 - 0.25 * u);
+                x[s + j] += v * env * 0.15;
+            }
+            t += dur[k] + 0.3;
+        }
+        Lowpass(x, 5200);
+        return x;
+    }
+
+    static double[] Dog()
+    {
+        var x = Buf(2.4);
+        double t = 0.1;
+        for (int b = 0; b < 3; b++)
+        {
+            int s = (int)(t * SR), len = (int)(0.16 * SR);
+            double ph = 0;
+            for (int j = 0; j < len && s + j < x.Length; j++)
+            {
+                double u = j / (double)len;
+                double f0 = 330 - 150 * u;
+                ph += 2 * Math.PI * f0 / SR;
+                double v = 0;
+                for (int h = 1; h <= 12; h++)
+                {
+                    double fh = h * f0;
+                    v += Math.Sin(h * ph) * Formant(fh, 720, 1850) / Math.Sqrt(h);
+                }
+                double env = Math.Exp(-u * 3.2) * Math.Min(1, u * 18);
+                x[s + j] += (v * 0.3 + Noise() * 0.22 * Math.Exp(-u * 6)) * env;
+            }
+            t += 0.36 + b * 0.04;
+        }
+        Lowpass(x, 4300);
+        return x;
+    }
+
+    static double[] Cricket()
+    {
+        var x = Buf(4.5);
+        double t = 0.2;
+        while (t < 4.1)
+        {
+            for (int p = 0; p < 3; p++)
+            {
+                int s = (int)(t * SR), len = (int)(0.022 * SR);
+                for (int j = 0; j < len && s + j < x.Length; j++)
+                {
+                    double u = j / (double)len;
+                    double env = Math.Sin(Math.PI * u);
+                    x[s + j] += Math.Sin(2 * Math.PI * 4600 * j / SR) * env * 0.22;
+                }
+                t += 0.045;
+            }
+            t += 0.42 + rng.NextDouble() * 0.15;
+        }
+        return x;
+    }
+
+    static double[] Frog()
+    {
+        var x = Buf(3.4);
+        double t = 0.15;
+        for (int c = 0; c < 4; c++)
+        {
+            int s = (int)(t * SR), len = (int)(0.3 * SR);
+            double ph = 0;
+            for (int j = 0; j < len && s + j < x.Length; j++)
+            {
+                double u = j / (double)len;
+                double f0 = 170 + 30 * Math.Sin(2 * Math.PI * 8 * j / SR);
+                ph += 2 * Math.PI * f0 / SR;
+                double buzz = Math.Sin(ph) + 0.5 * Math.Sin(2 * ph) + 0.3 * Math.Sin(3 * ph) + 0.2 * Math.Sin(5 * ph);
+                double am = 0.5 + 0.5 * Math.Sin(2 * Math.PI * 28 * j / SR);
+                double env = Math.Sin(Math.PI * u);
+                x[s + j] += buzz * am * env * 0.16;
+            }
+            t += 0.42;
+        }
+        Lowpass(x, 1600);
+        return x;
+    }
+
+    static double[] Whistle()
+    {
+        var x = Buf(3.2);
+        double t = 0.2;
+        double[] notes = { 1760, 2093, 2349, 2093, 1760 };
+        double[] lens = { 0.28, 0.24, 0.36, 0.26, 0.5 };
+        for (int k = 0; k < notes.Length; k++)
+        {
+            int s = (int)(t * SR), len = (int)(lens[k] * SR);
+            double f = notes[k];
+            for (int j = 0; j < len && s + j < x.Length; j++)
+            {
+                double u = j / (double)len;
+                double vib = 1 + 0.012 * Math.Sin(2 * Math.PI * 6 * j / SR);
+                double glide = k == 0 ? 0.94 + 0.06 * u : (k == notes.Length - 1 ? 1.02 - 0.08 * u : 1);
+                double env = Math.Min(1, u * 8) * Math.Min(1, (1 - u) * 6);
+                x[s + j] += Math.Sin(2 * Math.PI * f * vib * glide * j / SR) * env * 0.3;
+            }
+            t += lens[k] + 0.05;
+        }
+        return x;
+    }
+
     public static string GenAll(string dir)
     {
         rng = new Random(20261223);
         var list = new List<string>();
-        string[] ids = { "hujan", "ombak", "angin", "petir", "burung", "bel", "kendaraan", "tepuk", "percakapan", "gitar", "piano" };
-        string[] files = { "hujan.wav", "ombak.wav", "angin.wav", "petir.wav", "kicau-burung.wav", "bel-sekolah.wav", "kendaraan.wav", "tepuk-tangan.wav", "percakapan.wav", "gitar.wav", "piano.wav" };
-        Func<double[]>[] fns = { Rain, Ocean, Wind, Thunder, Birds, Bell, Vehicle, Applause, Conversation, Guitar, Piano };
+        string[] ids = { "hujan", "ombak", "angin", "petir", "burung", "bel", "kendaraan", "tepuk", "percakapan", "gitar", "piano", "ayam", "kucing", "anjing", "jangkrik", "katak", "siulan" };
+        string[] files = { "hujan.wav", "ombak.wav", "angin.wav", "petir.wav", "kicau-burung.wav", "bel-sekolah.wav", "kendaraan.wav", "tepuk-tangan.wav", "percakapan.wav", "gitar.wav", "piano.wav", "ayam.wav", "kucing.wav", "anjing.wav", "jangkrik.wav", "katak.wav", "siulan.wav" };
+        Func<double[]>[] fns = { Rain, Ocean, Wind, Thunder, Birds, Bell, Vehicle, Applause, Conversation, Guitar, Piano, Rooster, Cat, Dog, Cricket, Frog, Whistle };
         for (int k = 0; k < ids.Length; k++)
         {
             var data = fns[k]();

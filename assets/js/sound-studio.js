@@ -262,6 +262,9 @@
       peak: peak,
       h3: h3,
       duration: buffer.duration,
+      sampleRate: sr,
+      fftSize: N,
+      spectrum: mag,
       periodic: periodicScore(data.subarray(bestOff, bestOff + N)) > 0.62,
       shape: classifyShape(data.subarray(bestOff, bestOff + N), winRms, peak)
     };
@@ -922,10 +925,16 @@
     { id: "angin", name: "Angin", cat: "alam", file: "angin.wav", dur: 7.00, desc: "Hembusan angin yang berubah arah." },
     { id: "petir", name: "Petir", cat: "alam", file: "petir.wav", dur: 6.50, desc: "Kelebat kilat lalu gemuruh panjang." },
     { id: "burung", name: "Kicau Burung", cat: "alam", file: "kicau-burung.wav", dur: 5.00, desc: "Siulan pendek berfrekuensi tinggi." },
+    { id: "ayam", name: "Ayam Berkokok", cat: "alam", file: "ayam.wav", dur: 3.20, desc: "Kokok bersusun dengan nada menurun." },
+    { id: "kucing", name: "Kucing Mengeong", cat: "alam", file: "kucing.wav", dur: 2.70, desc: "Ngeong dengan nada naik lalu turun." },
+    { id: "anjing", name: "Anjing Menggonggong", cat: "alam", file: "anjing.wav", dur: 2.40, desc: "Gonggongan pendek berulang." },
+    { id: "jangkrik", name: "Jangkrik", cat: "alam", file: "jangkrik.wav", dur: 4.50, desc: "Cit-cit tinggi berirama." },
+    { id: "katak", name: "Katak", cat: "alam", file: "katak.wav", dur: 3.40, desc: "Krokok rendah berdenyut." },
     { id: "bel", name: "Bel Sekolah", cat: "lingkungan", file: "bel-sekolah.wav", dur: 5.60, desc: "Bel listrik berdentang berulang." },
     { id: "kendaraan", name: "Kendaraan Lewat", cat: "lingkungan", file: "kendaraan.wav", dur: 5.00, desc: "Mesin mendekat lalu menjauh." },
     { id: "tepuk", name: "Tepuk Tangan", cat: "lingkungan", file: "tepuk-tangan.wav", dur: 4.80, desc: "Banyak tepukan bertumpuk." },
-    { id: "percakapan", name: "Percakapan", cat: "lingkungan", file: "percakapan.wav", dur: 5.50, desc: "Murmur beberapa suara." },
+    { id: "percakapan", name: "Percakapan", cat: "lingkungan", file: "percakapan.wav", dur: 5.50, desc: "Murmur beberapa suara manusia." },
+    { id: "siulan", name: "Siulan", cat: "lingkungan", file: "siulan.wav", dur: 3.20, desc: "Siulan manusia dengan nada berayun." },
     { id: "gitar", name: "Gitar", cat: "musik", file: "gitar.wav", dur: 5.50, desc: "Petikan senar bergantian." },
     { id: "piano", name: "Piano", cat: "musik", file: "piano.wav", dur: 5.50, desc: "Nada piano berurutan." }
   ];
@@ -943,7 +952,13 @@
     tepuk: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 40c-4-7 0-15 8-18l6 8-8 12c-2 3-5 1-6-2z" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M46 40c4-7 0-15-8-18l-6 8 8 12c2 3 5 1 6-2z" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 12v8M22 14l3 7M42 14l-3 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>',
     percakapan: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 16h24a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H26l-8 8v-8h-6a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 34h16a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6h-3v7l-7-7h-6a6 6 0 0 1-6-6v-5" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" opacity=".6"/></svg>',
     gitar: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M50 8l6 6M44 16l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M32 24c-6-3-13 1-13 8 0 3-1 5-4 7-5 4-5 11 0 15s11 5 15 0c2-3 4-4 7-4 7 0 11-7 8-13-1-4-6-8-13-13z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="27" cy="42" r="4.5" stroke="currentColor" stroke-width="2.4"/><path d="M33 24l17-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></svg>',
-    piano: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="9" y="20" width="46" height="28" rx="5" stroke="currentColor" stroke-width="2.6"/><path d="M18.5 20v28M27 20v28M35.5 20v28M44 20v28" stroke="currentColor" stroke-width="1.6" opacity=".4"/><rect x="14" y="20" width="6" height="16" rx="2" fill="currentColor"/><rect x="22.5" y="20" width="6" height="16" rx="2" fill="currentColor"/><rect x="31" y="20" width="6" height="16" rx="2" fill="currentColor"/><rect x="39.5" y="20" width="6" height="16" rx="2" fill="currentColor"/></svg>'
+    piano: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="9" y="20" width="46" height="28" rx="5" stroke="currentColor" stroke-width="2.6"/><path d="M18.5 20v28M27 20v28M35.5 20v28M44 20v28" stroke="currentColor" stroke-width="1.6" opacity=".4"/><rect x="14" y="20" width="6" height="16" rx="2" fill="currentColor"/><rect x="22.5" y="20" width="6" height="16" rx="2" fill="currentColor"/><rect x="31" y="20" width="6" height="16" rx="2" fill="currentColor"/><rect x="39.5" y="20" width="6" height="16" rx="2" fill="currentColor"/></svg>',
+    ayam: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="35" r="12" stroke="currentColor" stroke-width="2.6"/><path d="M25 24c-2-6 2-9 7-9s9 3 7 9" fill="currentColor" opacity=".3" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M44 33l8-2-7 6" fill="currentColor" opacity=".55" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="37" cy="31" r="1.9" fill="currentColor"/><path d="M30 47c-1 4 2 7 6 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".6"/></svg>',
+    kucing: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M19 27 16 14l12 6M45 27l3-13-12 6" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="32" cy="37" rx="14" ry="12" stroke="currentColor" stroke-width="2.6"/><circle cx="26" cy="34" r="1.8" fill="currentColor"/><circle cx="38" cy="34" r="1.8" fill="currentColor"/><path d="M32 39l-2.5 2.5h5z" fill="currentColor"/><path d="M12 38h8M12 44h8M52 38h-8M52 44h-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></svg>',
+    anjing: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><ellipse cx="32" cy="34" rx="12" ry="11" stroke="currentColor" stroke-width="2.6"/><path d="M21 24c-6 1-8 9-6 15 1 4 5 4 7 0" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M43 24c6 1 8 9 6 15-1 4-5 4-7 0" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="27" cy="32" r="1.8" fill="currentColor"/><circle cx="37" cy="32" r="1.8" fill="currentColor"/><ellipse cx="32" cy="38" rx="3" ry="2.2" fill="currentColor"/><path d="M32 40v3M29 45c2 1.5 4 1.5 6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".6"/></svg>',
+    jangkrik: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><ellipse cx="28" cy="38" rx="11" ry="6.5" transform="rotate(-18 28 38)" stroke="currentColor" stroke-width="2.5"/><circle cx="40" cy="32" r="4.5" stroke="currentColor" stroke-width="2.4"/><path d="M43 28l7-7M44 31l9-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 42l-7 6M27 44l-4 8M33 43l2 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><path d="M14 30c3-3 6-3 9 0M10 36c3-3 6-3 9 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".5"/></svg>',
+    katak: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><ellipse cx="32" cy="39" rx="15" ry="11" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="27" r="6" stroke="currentColor" stroke-width="2.4"/><circle cx="40" cy="27" r="6" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="27" r="2" fill="currentColor"/><circle cx="40" cy="27" r="2" fill="currentColor"/><path d="M24 42c3 4 13 4 16 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 44l-4 4M51 44l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>',
+    siulan: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M20 46V26l18-4v18" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="16" cy="46" rx="5" ry="4.2" fill="currentColor" opacity=".75"/><ellipse cx="34" cy="42" rx="5" ry="4.2" fill="currentColor" opacity=".75"/><path d="M48 26c4 4 4 12 0 16M53 21c6 7 6 19 0 26" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>'
   };
 
   var libCache = {};
@@ -1013,6 +1028,8 @@
       }
       var st = $(".lib-state", card);
       if (st) st.textContent = playing ? "diputar" : (paused ? "dijeda" : "siap");
+      var stopBtn = $("[data-lib-stop]", card);
+      if (stopBtn) stopBtn.disabled = !isCurrent;
     });
     var entry = lib.id ? findLib(lib.id) : null;
     var now = $("#libNowPlaying");
@@ -1135,6 +1152,7 @@
         '<div class="lib-meta"><span class="lib-dur"><span data-icon="clock"></span>' + fmtTime(entry.dur) + '</span><span class="lib-state">siap</span></div>' +
         '<div class="lib-actions">' +
           '<button class="btn btn-primary btn-sm lib-play" type="button" data-lib-play="' + entry.id + '"><span data-icon="play"></span> Play</button>' +
+          '<button class="btn btn-outline btn-sm lib-stop" type="button" data-lib-stop="' + entry.id + '" aria-label="Hentikan ' + entry.name + '" disabled><span data-icon="x"></span></button>' +
           '<button class="btn btn-outline btn-sm lib-analyze" type="button" data-lib-analyze="' + entry.id + '"><span data-icon="activity"></span> Analisis</button>' +
         '</div>' +
         '<div class="lib-vol"><span data-icon="volume-2"></span>' +
@@ -1149,6 +1167,12 @@
     });
     $$("[data-lib-analyze]", grid).forEach(function (btn) {
       btn.addEventListener("click", function () { analyzeInLab(btn.getAttribute("data-lib-analyze")); });
+    });
+    $$("[data-lib-stop]", grid).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-lib-stop");
+        if (lib.id === id) libraryStop();
+      });
     });
     $$("[data-lib-vol]", grid).forEach(function (input) {
       updateRangeFill(input);
@@ -1208,7 +1232,8 @@
         libTextAt = now;
         var dom = dominantPeak(lib.lastFd, sampleRate(), 4096);
         var peak = lib.lastTd ? peakOf(lib.lastTd) : 0;
-        $("#libOutMeta").textContent = "f = " + (dom ? fmt(dom.freq, 0) + " Hz" : "—") + " · A = " + fmt(peak * 100, 0) + "%";
+        var shape = lib.lastTd ? classifyShape(lib.lastTd, rmsOf(lib.lastTd), peak) : "—";
+        $("#libOutMeta").textContent = "f = " + (dom ? fmt(dom.freq, 0) + " Hz" : "—") + " · A = " + fmt(peak * 100, 0) + "% · " + shape.toLowerCase();
       }
     }
   };
@@ -1377,6 +1402,169 @@
   };
 
   /* ==========================================================================
+     AMPLITUDE ANALYZER
+     ========================================================================== */
+  var aa = { src: "mic", libId: null, history: [], lastTick: 0, actionLabel: "" };
+  var aaWaveView = null, aaHistView = null, aaTextAt = 0;
+
+  function aaSourceAnalyser() {
+    if (aa.src === "mic") return mic.active ? mic.analyser : null;
+    if (aa.src === "generator") return gen.running ? gen.analyser : null;
+    if (aa.src === "library") return lib.analyser;
+    return null;
+  }
+
+  function aaFillSelect() {
+    var sel = $("#aaLibSelect");
+    if (!sel) return;
+    sel.innerHTML = LIBRARY.map(function (e) {
+      return '<option value="' + e.id + '">' + e.name + "</option>";
+    }).join("");
+    if (aa.libId) sel.value = aa.libId;
+  }
+
+  function aaSelectSource(src) {
+    if (aa.src === src) return;
+    if (aa.src === "mic" && mic.active) micStop();
+    aa.src = src;
+    $$("[data-aa-src]").forEach(function (b) {
+      var active = b.getAttribute("data-aa-src") === src;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    $("#aaLibRow").hidden = src !== "library";
+    if (src === "library") {
+      if (!$("#aaLibSelect").options.length) aaFillSelect();
+      aa.libId = $("#aaLibSelect").value;
+    }
+    aaSyncUI(true);
+  }
+
+  function aaSetAction(label, icon) {
+    if (aa.actionLabel === label) return;
+    aa.actionLabel = label;
+    var btn = $("#aaAction");
+    btn.innerHTML = '<span data-icon="' + icon + '"></span> ' + label;
+    initIcons(btn);
+  }
+
+  function aaSyncUI(force) {
+    if (!$("#aaAction")) return;
+    if (aa.src === "mic") {
+      aaSetAction(mic.active ? "Matikan Mikrofon" : "Aktifkan Mikrofon", mic.active ? "x" : "headphones");
+      $("#aaSourceLabel").textContent = "mikrofon";
+      $("#aaStageTag").textContent = mic.active ? "aktif" : "menunggu";
+      if (force) setMsg("aaStatus", micSupported() ? "Tekan Aktifkan Mikrofon lalu izinkan akses." : "Browser ini tidak mendukung mikrofon. Coba sumber Generator atau Library.", !micSupported());
+    } else if (aa.src === "generator") {
+      aaSetAction(gen.running ? "Hentikan Nada" : "Putar Nada", gen.running ? "x" : "play");
+      $("#aaSourceLabel").textContent = "generator";
+      $("#aaStageTag").textContent = gen.running ? "berbunyi" : "diam";
+      if (force) setMsg("aaStatus", "Nada generator dianalisis amplitudonya secara langsung.", false);
+    } else {
+      var playing = lib.playing && !lib.paused;
+      aaSetAction(playing ? "Jeda Suara" : (lib.paused ? "Lanjutkan Suara" : "Putar Suara"), playing ? "pause" : "play");
+      $("#aaSourceLabel").textContent = "sound library";
+      $("#aaStageTag").textContent = playing ? "diputar" : (lib.paused ? "dijeda" : "siap");
+      if (force) setMsg("aaStatus", "Pilih suara library lalu putar untuk dianalisis.", false);
+    }
+    $("#aaFootNote").textContent = aaSourceAnalyser()
+      ? "amplitudo sinyal digital relatif · bukan tekanan bunyi"
+      : "bukan pengukuran tekanan bunyi";
+  }
+
+  function aaActionClick() {
+    if (!webAudioSupported()) { setMsg("aaStatus", "Browser ini tidak mendukung Web Audio API.", true); return; }
+    if (aa.src === "mic") {
+      if (mic.active) {
+        micStop();
+        setMsg("aaStatus", "Mikrofon dimatikan.", false);
+      } else {
+        micStart(function (ok) {
+          setMsg("aaStatus", ok ? "Mikrofon aktif. Bicara, berbisik, atau bertepuk tangan." : "Mikrofon tidak tersedia. Coba Sound Library atau Sound Generator.", !ok);
+          aaSyncUI();
+        });
+      }
+    } else if (aa.src === "generator") {
+      if (gen.running) genStop(); else genStart();
+    } else {
+      if (!$("#aaLibSelect").options.length) aaFillSelect();
+      aa.libId = $("#aaLibSelect").value;
+      libraryPlay(aa.libId);
+    }
+    aaSyncUI();
+  }
+
+  function drawAmpHistory(ctx, w, h, hist) {
+    var baseY = h - 8;
+    ctx.save();
+    ctx.strokeStyle = "rgba(148,163,184,.22)";
+    ctx.beginPath(); ctx.moveTo(0, baseY); ctx.lineTo(w, baseY); ctx.stroke();
+    var n = 100;
+    var barW = w / n;
+    for (var i = 0; i < hist.length; i++) {
+      var v = clamp(hist[i] / 0.4, 0, 1);
+      var bh = v * (h - 24);
+      var x = i * barW;
+      var grad = ctx.createLinearGradient(0, baseY - bh, 0, baseY);
+      grad.addColorStop(0, "#fbbf24");
+      grad.addColorStop(1, "rgba(251,191,36,.22)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(x + 0.5, baseY - bh, Math.max(1, barW - 1), bh);
+    }
+    ctx.restore();
+  }
+
+  var amplitudeModule = {
+    activate: function () {
+      if (!aaWaveView) aaWaveView = view($("#ampWave"));
+      else aaWaveView.resize();
+      if (!aaHistView) aaHistView = view($("#ampHistory"));
+      else aaHistView.resize();
+      if (!$("#aaLibSelect").options.length) aaFillSelect();
+      aaSyncUI(true);
+    },
+    leave: function () {
+      if (aa.src === "mic" && mic.active) micStop();
+    },
+    frame: function (dt, now) {
+      if (!aaWaveView || !aaHistView) return;
+      var an = aaSourceAnalyser();
+      var td = an ? timeData(an) : null;
+      drawBackdrop(aaWaveView.ctx, aaWaveView.w, aaWaveView.h);
+      drawWave(aaWaveView.ctx, aaWaveView.w, aaWaveView.h, td, "#fbbf24");
+      if (td && now - aa.lastTick > 100) {
+        aa.lastTick = now;
+        aa.history.push(rmsOf(td));
+        if (aa.history.length > 100) aa.history.shift();
+      }
+      drawBackdrop(aaHistView.ctx, aaHistView.w, aaHistView.h);
+      drawAmpHistory(aaHistView.ctx, aaHistView.w, aaHistView.h, aa.history);
+      if (now - aaTextAt > 180) {
+        aaTextAt = now;
+        if (td) {
+          var peak = peakOf(td), rms = rmsOf(td);
+          var crest = rms > 0.0005 ? peak / rms : 0;
+          var lvl = clamp(rms * 320, 0, 100);
+          $("#aaLevelFill").style.width = lvl.toFixed(1) + "%";
+          $("#aaLevelText").textContent = Math.round(lvl) + "%";
+          $("#aaOutPeak").innerHTML = fmt(peak * 100, 0) + " <em>%</em>";
+          $("#aaOutRms").innerHTML = fmt(rms * 100, 0) + " <em>%</em>";
+          $("#aaOutCrest").innerHTML = crest ? fmt(crest, 2) + " <em>×</em>" : "— <em>×</em>";
+          $("#aaOutShape").textContent = classifyShape(td, rms, peak);
+        } else {
+          $("#aaLevelFill").style.width = "0%";
+          $("#aaLevelText").textContent = "0%";
+          $("#aaOutPeak").innerHTML = "— <em>%</em>";
+          $("#aaOutRms").innerHTML = "— <em>%</em>";
+          $("#aaOutCrest").innerHTML = "— <em>×</em>";
+          $("#aaOutShape").textContent = "—";
+        }
+        aaSyncUI();
+      }
+    }
+  };
+
+  /* ==========================================================================
      COMPARE SOUND
      ========================================================================== */
   var compare = {
@@ -1385,7 +1573,15 @@
     playing: null, playSource: null
   };
 
-  var cmpView = null;
+  var cmpView = null, cmpSpecAView = null, cmpSpecBView = null;
+
+  function drawBufferSpectrum(specView, meta, color) {
+    if (!specView || !meta || !meta.spectrum) return;
+    var db = new Float32Array(meta.spectrum.length);
+    for (var i = 0; i < meta.spectrum.length; i++) db[i] = 20 * Math.log10(meta.spectrum[i] + 1e-9);
+    drawBackdrop(specView.ctx, specView.w, specView.h);
+    drawSpectrum(specView.ctx, specView.w, specView.h, db, meta.sampleRate, meta.fftSize, color);
+  }
 
   function slotState(slot) { return slot === "a" ? compare.a : compare.b; }
 
@@ -1589,6 +1785,8 @@
       renderCompareStats("a", ma);
       renderCompareStats("b", mb);
       drawCompare(bufs[0], bufs[1]);
+      drawBufferSpectrum(cmpSpecAView, ma, "#22d3ee");
+      drawBufferSpectrum(cmpSpecBView, mb, "#fbbf24");
       renderExplanation(ma, mb);
       $("#cmpEmpty").hidden = true;
       $("#cmpStageTag").textContent = "selesai dianalisis";
@@ -1657,9 +1855,17 @@
     activate: function () {
       if (!cmpView) cmpView = view($("#cmpCanvas"));
       else cmpView.resize();
+      if (!cmpSpecAView) cmpSpecAView = view($("#cmpSpecA"));
+      else cmpSpecAView.resize();
+      if (!cmpSpecBView) cmpSpecBView = view($("#cmpSpecB"));
+      else cmpSpecBView.resize();
       refreshCompareSources();
       syncPlayButtons();
-      if (compare.a.buffer && compare.b.buffer) drawCompare(compare.a.buffer, compare.b.buffer);
+      if (compare.a.buffer && compare.b.buffer) {
+        drawCompare(compare.a.buffer, compare.b.buffer);
+        if (compare.a.meta) drawBufferSpectrum(cmpSpecAView, compare.a.meta, "#22d3ee");
+        if (compare.b.meta) drawBufferSpectrum(cmpSpecBView, compare.b.meta, "#fbbf24");
+      }
     },
     leave: function () {
       stopComparePlay();
@@ -1670,11 +1876,12 @@
      SOUND CHALLENGE
      ========================================================================== */
   var challenge = {
-    done: [false, false, false, false, false],
-    tried: [false, false, false, false, false],
+    done: [false, false, false, false, false, false],
+    tried: [false, false, false, false, false, false],
     capLow: null, capHigh: null,
     capWaveA: null, capWaveB: null,
-    ch5Answer: null
+    ch5Answer: null,
+    mystery: null
   };
 
   function chScore() { return challenge.done.filter(Boolean).length * 20; }
@@ -1695,7 +1902,7 @@
     var score = chScore();
     $("#chScore").textContent = score;
     $("#chBar").style.width = score + "%";
-    for (var n = 1; n <= 5; n++) {
+    for (var n = 1; n <= 6; n++) {
       var st = $("#chStatus" + n);
       if (!st) continue;
       st.textContent = challenge.done[n - 1] ? "selesai" : (challenge.tried[n - 1] ? "belum tepat" : "belum");
@@ -1703,12 +1910,12 @@
     }
     var sum = $("#chSummary");
     var doneCount = challenge.done.filter(Boolean).length;
-    if (doneCount === 5) {
+    if (doneCount === 6) {
       sum.hidden = false;
-      sum.innerHTML = '<strong>Semua tantangan selesai!</strong> Skor akhir <b>100/100</b> — kamu berhasil membuktikan hubungan frekuensi–periode, level sinyal, harmonisa, dan perbandingan frekuensi dominan dari data audio nyata.';
+      sum.innerHTML = '<strong>Semua tantangan selesai!</strong> Skor akhir <b>120/120</b> — kamu berhasil membuktikan hubungan frekuensi–periode, level sinyal, harmonisa, perbandingan frekuensi dominan, dan mengenali sumber suara dari data audio nyata.';
     } else if (doneCount > 0) {
       sum.hidden = false;
-      sum.innerHTML = "Skor sementara <b>" + score + "/100</b> · " + doneCount + " dari 5 tantangan selesai.";
+      sum.innerHTML = "Skor sementara <b>" + score + "/120</b> · " + doneCount + " dari 6 tantangan selesai.";
     } else {
       sum.hidden = true;
       sum.innerHTML = "";
@@ -1888,15 +2095,80 @@
     });
   }
 
+  /* ---------- Tantangan 6: tebak sumber suara ---------- */
+  function newMystery() {
+    var correct = LIBRARY[Math.floor(Math.random() * LIBRARY.length)];
+    var options = [correct];
+    var guard = 0;
+    while (options.length < 4 && guard < 200) {
+      guard++;
+      var cand = LIBRARY[Math.floor(Math.random() * LIBRARY.length)];
+      if (!options.some(function (o) { return o.id === cand.id; })) options.push(cand);
+    }
+    for (var i = options.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = options[i]; options[i] = options[j]; options[j] = t;
+    }
+    challenge.mystery = { id: correct.id, name: correct.name, options: options, answer: null, played: false };
+    renderMysteryOptions();
+    var st = $("#chMysteryState");
+    if (st) st.textContent = "belum diputar";
+  }
+
+  function renderMysteryOptions() {
+    var box = $("#ch6Options");
+    if (!box || !challenge.mystery) return;
+    box.innerHTML = challenge.mystery.options.map(function (o, i) {
+      return '<button class="ch-option" type="button" data-ch6-opt="' + o.id + '"><b>' + String.fromCharCode(65 + i) + "</b> " + o.name + "</button>";
+    }).join("");
+    $$("#ch6Options [data-ch6-opt]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!challenge.mystery) return;
+        challenge.mystery.answer = b.getAttribute("data-ch6-opt");
+        $$("#ch6Options [data-ch6-opt]").forEach(function (o) { o.classList.toggle("is-active", o === b); });
+      });
+    });
+  }
+
+  function playMystery() {
+    if (!challenge.mystery) newMystery();
+    challenge.mystery.played = true;
+    var st = $("#chMysteryState");
+    if (st) st.textContent = "sedang diputar…";
+    libraryStart(challenge.mystery.id, 0);
+  }
+
+  function checkChallenge6() {
+    if (!challenge.mystery) newMystery();
+    var m = challenge.mystery;
+    if (!m.played) {
+      chFeedback(6, false, "Belum diputar", "Tekan <strong>Putar suara misteri</strong> terlebih dahulu, lalu dengarkan.");
+      return;
+    }
+    if (!m.answer) {
+      chFeedback(6, false, "Pilih dulu", "Dengarkan suaranya, lalu pilih salah satu jawaban.");
+      return;
+    }
+    var ok = m.answer === m.id;
+    var chosen = (m.options.filter(function (o) { return o.id === m.answer; })[0] || {}).name || "?";
+    analyzeLibrary(m.id).then(function (meta) {
+      chFeedback(6, ok, ok ? "Benar!" : "Belum tepat",
+        "Suara misteri adalah <strong>" + m.name + "</strong>" + (ok ? " — jawabanmu tepat." : " (jawabanmu: " + chosen + ").") +
+        (meta.freq ? " Frekuensi dominannya ≈ <strong>" + fmt(meta.freq, 0) + " Hz</strong>." : "") +
+        " Tekan Ulangi Tantangan untuk memilih suara misteri berikutnya.");
+    });
+  }
+
   function resetChallenge() {
     challenge = {
-      done: [false, false, false, false, false],
-      tried: [false, false, false, false, false],
+      done: [false, false, false, false, false, false],
+      tried: [false, false, false, false, false, false],
       capLow: null, capHigh: null,
       capWaveA: null, capWaveB: null,
-      ch5Answer: null
+      ch5Answer: null,
+      mystery: null
     };
-    for (var n = 1; n <= 5; n++) {
+    for (var n = 1; n <= 6; n++) {
       var fb = $("#chFb" + n);
       if (fb) { fb.hidden = true; fb.innerHTML = ""; fb.className = "ch-feedback"; }
     }
@@ -1905,6 +2177,7 @@
     $("#chCapWaveAOut").textContent = "belum";
     $("#chCapWaveBOut").textContent = "belum";
     $$("#ch5Options [data-ch5-opt]").forEach(function (o) { o.classList.remove("is-active"); });
+    newMystery();
     syncChallengeScore();
   }
 
@@ -1948,6 +2221,7 @@
     "sound-library": libraryModule,
     "sound-generator": generatorModule,
     "live-analysis": analysisModule,
+    "amplitude-analyzer": amplitudeModule,
     "compare-sound": compareModule,
     "sound-challenge": challengeModule
   };
@@ -2064,6 +2338,13 @@
     $("#laAction").addEventListener("click", laActionClick);
     $("#laLibSelect").addEventListener("change", function () { analysis.libId = $("#laLibSelect").value; });
 
+    /* Amplitude Analyzer */
+    $$("[data-aa-src]").forEach(function (b) {
+      b.addEventListener("click", function () { aaSelectSource(b.getAttribute("data-aa-src")); });
+    });
+    $("#aaAction").addEventListener("click", aaActionClick);
+    $("#aaLibSelect").addEventListener("change", function () { aa.libId = $("#aaLibSelect").value; });
+
     /* Compare */
     ["a", "b"].forEach(function (slot) {
       var upper = slot.toUpperCase();
@@ -2102,6 +2383,8 @@
       });
     });
     $("#chReset").addEventListener("click", resetChallenge);
+    $("#chPlayMystery").addEventListener("click", playMystery);
+    $("#chCheck6").addEventListener("click", checkChallenge6);
 
     /* Tautan bantuan di dalam pesan */
     document.addEventListener("click", function (e) {
@@ -2118,6 +2401,7 @@
     });
 
     if (modules[currentTab] && modules[currentTab].activate) modules[currentTab].activate();
+    newMystery();
     startLoop();
   }
 

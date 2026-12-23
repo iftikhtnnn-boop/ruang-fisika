@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Eksperimen 3D Ruang Fisika - pilih Physics Lab (laboratorium virtual 3D berkarakter) atau Sound Studio (laboratorium audio digital untuk merekam, menghasilkan, dan menganalisis gelombang bunyi).">
+  <meta name="description" content="Eksperimen 3D Ruang Fisika - tiga laboratorium digital: Physics Lab (laboratorium virtual 3D berkarakter), Sound Studio (studio audio: rekam mikrofon, library suara, analisis FFT), dan Sound Frequency Lab (eksplorasi infrasonik, audiosonik, ultrasonik).">
   <meta name="theme-color" content="#FFFAF2">
   <title>Eksperimen 3D - Ruang Fisika</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%230EA5E9' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%237C3AED' stroke-width='4' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='14' fill='none' stroke='%23F97316' stroke-width='4' transform='rotate(120 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%2310233F'/%3E%3C/svg%3E">
@@ -54,12 +54,13 @@
         <div class="breadcrumb">
           <a href="index.html">Home</a><span data-icon="chevron-right"></span><span aria-current="page">Eksperimen 3D</span>
         </div>
-        <span class="eyebrow">Eksperimen 3D · Dua laboratorium digital</span>
-        <h1>Pilih laboratoriummu: jelajahi ruang 3D, atau bedah gelombang bunyi.</h1>
-        <p class="lead">Menu Eksperimen 3D kini punya dua pintu. <strong>Physics Lab</strong> membawamu ke ruangan laboratorium virtual berkarakter, sedangkan <strong>Sound Studio</strong> mengajakmu merekam, menghasilkan, dan menganalisis bunyi dengan data audio sungguhan.</p>
+        <span class="eyebrow">Eksperimen 3D · Tiga laboratorium digital</span>
+        <h1>Pilih laboratoriummu: ruang 3D, studio audio, atau eksplorasi frekuensi.</h1>
+        <p class="lead">Menu Eksperimen 3D punya tiga pintu sejajar. <strong>Physics Lab</strong> membawamu ke ruangan laboratorium virtual berkarakter, <strong>Sound Studio</strong> mengajakmu merekam dan menganalisis bunyi dengan data audio sungguhan, dan <strong>Sound Frequency Lab</strong> menuntunmu membandingkan infrasonik, audiosonik, serta ultrasonik.</p>
         <div class="page-hero-meta">
           <span class="badge badge-dark"><span data-icon="flask-conical"></span> Physics Lab · 5 stasiun 3D</span>
-          <span class="badge badge-dark"><span data-icon="audio-lines"></span> Sound Studio · 6 modul audio</span>
+          <span class="badge badge-dark"><span data-icon="audio-lines"></span> Sound Studio · modul audio</span>
+          <span class="badge badge-dark"><span data-icon="waves"></span> Sound Frequency Lab · 3 kategori</span>
           <span class="badge badge-dark"><span data-icon="shield-check"></span> WebGL &amp; Web Audio API</span>
         </div>
       </div>
@@ -167,14 +168,69 @@
               </span>
               <span class="hub-desc">Rekam suara lewat mikrofon, putar koleksi suara, buat nada sendiri, lalu bedah waveform dan spektrum frekuensinya. Bandingkan dua suara dan selesaikan tantangan bunyi dengan data pengukuran nyata.</span>
               <span class="hub-tags">
-                <span>Live Sound</span><span>Sound Library</span><span>Generator</span><span>Analisis FFT</span>
+                <span>Live Sound</span><span>Sound Library</span><span>Analisis FFT</span>
               </span>
               <span class="hub-cta">Masuk Sound Studio <span data-icon="arrow-right"></span></span>
             </span>
           </a>
 
+          <a class="hub-card hub-card--freq reveal" data-delay="2" href="sound-frequency-lab.html">
+            <span class="hub-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 220" fill="none" role="presentation">
+                <defs>
+                  <linearGradient id="hubFreqBg" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#8B5CF6" stop-opacity=".14"/>
+                    <stop offset=".5" stop-color="#22D3EE" stop-opacity=".14"/>
+                    <stop offset="1" stop-color="#F59E0B" stop-opacity=".16"/>
+                  </linearGradient>
+                  <linearGradient id="hubFreq1" x1="24" y1="0" x2="336" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#C4B5FD"/>
+                  </linearGradient>
+                  <linearGradient id="hubFreq2" x1="24" y1="0" x2="336" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0891B2"/><stop offset="1" stop-color="#67E8F9"/>
+                  </linearGradient>
+                  <linearGradient id="hubFreq3" x1="24" y1="0" x2="336" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#D97706"/><stop offset="1" stop-color="#FDE68A"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="360" height="220" rx="18" fill="url(#hubFreqBg)"/>
+                <g font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1.2">
+                  <text x="28" y="44" fill="#7C3AED">INFRASONIK</text>
+                  <text x="28" y="104" fill="#0E7490">AUDIOSONIK</text>
+                  <text x="28" y="164" fill="#B45309">ULTRASONIK</text>
+                </g>
+                <g stroke="#E2E8F0" stroke-opacity=".55" stroke-dasharray="2 7">
+                  <path d="M24 58h312M24 118h312M24 178h312"/>
+                </g>
+                <path d="M24 62c26-22 52-22 78 0s52 22 78 0 52-22 78 0 26 12 52-4" stroke="url(#hubFreq1)" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M24 122c8-18 17-18 25 0s17 18 25 0 17-18 25 0 17 18 25 0 17-18 25 0 17 18 25 0 17-18 25 0 17 18 25 0 17-18 25 0 17 18 25 0 17-18 25 0 17 18 25 0" stroke="url(#hubFreq2)" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M24 182c3-12 6-12 9 0s6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0 6 12 9 0 6-12 9 0" stroke="url(#hubFreq3)" stroke-width="2.2" stroke-linecap="round"/>
+                <g stroke="#10233F" stroke-width="1.4" opacity=".5">
+                  <path d="M24 200h312M318 196l6 4-6 4"/>
+                </g>
+                <g fill="#10233F" opacity=".65" font-family="JetBrains Mono, monospace" font-size="7.5">
+                  <text x="24" y="212">1 Hz</text>
+                  <text x="168" y="212" text-anchor="middle">20 kHz</text>
+                  <text x="336" y="212" text-anchor="end">frekuensi naik</text>
+                </g>
+              </svg>
+            </span>
+            <span class="hub-body">
+              <span class="hub-kicker"><span data-icon="waves"></span> Laboratorium frekuensi</span>
+              <span class="hub-title-row">
+                <span class="hub-title">Sound Frequency Lab</span>
+                <span class="hub-arrow"><span data-icon="arrow-right"></span></span>
+              </span>
+              <span class="hub-desc">Jelajahi tiga wilayah bunyi: infrasonik di bawah 20 Hz, audiosonik 20–20.000 Hz, dan ultrasonik di atasnya. Amati gelombang, bandingkan ketiganya, dan pahami mengapa telinga manusia hanya menangkap sebagian.</span>
+              <span class="hub-tags">
+                <span>Infrasonic</span><span>Audiosonic</span><span>Ultrasonic</span><span>Comparison</span>
+              </span>
+              <span class="hub-cta">Masuk Sound Frequency Lab <span data-icon="arrow-right"></span></span>
+            </span>
+          </a>
+
         </div>
-        <p class="hub-note"><span data-icon="info"></span> Kedua laboratorium saling melengkapi: Physics Lab menampilkan percobaan tiga dimensi berkarakter, sedangkan Sound Studio berfokus pada data audio yang benar-benar diukur di perangkatmu.</p>
+        <p class="hub-note"><span data-icon="info"></span> Ketiga laboratorium saling melengkapi: Physics Lab menampilkan percobaan tiga dimensi berkarakter, Sound Studio mengolah suara nyata dari mikrofon dan file audio, sedangkan Sound Frequency Lab berfokus pada perbandingan kategori frekuensi bunyi.</p>
       </div>
     </section>
   </main>

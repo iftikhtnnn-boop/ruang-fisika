@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -92,7 +92,10 @@
             <span data-icon="audio-lines"></span><span>Sound Generator</span>
           </button>
           <button class="ss-tab" type="button" role="tab" id="tab-live-analysis" data-ss-tab="live-analysis" aria-selected="false" aria-controls="panel-live-analysis" tabindex="-1">
-            <span data-icon="activity"></span><span>Live Analysis</span>
+            <span data-icon="activity"></span><span>Frequency Analyzer</span>
+          </button>
+          <button class="ss-tab" type="button" role="tab" id="tab-amplitude-analyzer" data-ss-tab="amplitude-analyzer" aria-selected="false" aria-controls="panel-amplitude-analyzer" tabindex="-1">
+            <span data-icon="volume-2"></span><span>Amplitude Analyzer</span>
           </button>
           <button class="ss-tab" type="button" role="tab" id="tab-compare-sound" data-ss-tab="compare-sound" aria-selected="false" aria-controls="panel-compare-sound" tabindex="-1">
             <span data-icon="bar-chart"></span><span>Compare Sound</span>
@@ -150,7 +153,7 @@
 
               <div class="ss-stage">
                 <div class="ss-stage-head">
-                  <span class="ss-stage-title"><i class="live-dot"></i> live-sound · input mikrofon</span>
+                  <span class="ss-stage-title"><i class="live-dot"></i> live-sound · live waveform</span>
                   <span class="ss-stage-tag" id="lsStageTag">menunggu izin</span>
                 </div>
                 <div class="ss-canvas-wrap">
@@ -215,7 +218,7 @@
                 <button class="ss-chip" type="button" data-lib-cat="lingkungan">Lingkungan</button>
                 <button class="ss-chip" type="button" data-lib-cat="musik">Musik</button>
               </div>
-              <span class="ss-muted" id="libCount">11 suara</span>
+              <span class="ss-muted" id="libCount">17 suara</span>
             </div>
 
             <div class="ss-stage ss-stage--wide">
@@ -365,8 +368,8 @@
           <div class="ss-panel" id="panel-live-analysis" data-ss-panel="live-analysis" role="tabpanel" aria-labelledby="tab-live-analysis" hidden>
             <header class="ss-panel-head">
               <div>
-                <span class="eyebrow">Modul 04 · Analisis</span>
-                <h2>Live Analysis</h2>
+                <span class="eyebrow">Modul 04 · Analisis frekuensi</span>
+                <h2>Frequency Analyzer</h2>
                 <p>Bagian utama Sound Studio: waveform, spektrum FFT, frekuensi dominan, amplitudo, periode, dan perkiraan bentuk gelombang yang berubah real-time mengikuti audio.</p>
               </div>
               <span class="ss-pill ss-pill--emerald"><span class="ss-pill-dot"></span> AnalyserNode · FFT</span>
@@ -430,7 +433,7 @@
             <div class="ss-guide">
               <article class="ss-guide-card">
                 <span class="ss-guide-icon" data-icon="bar-chart"></span>
-                <div><h3>Membaca spektrum</h3><p>Sumbu horizontal adalah frekuensi (skala logaritmik), sumbu vertikal adalah kekuatan tiap komponen dalam desibel relatif. Suara kompleks punya banyak puncak; puncak tertinggi disebut frekuensi dominan.</p></div>
+                <div><h3>Membaca spektrum</h3><p>Sumbu horizontal adalah frekuensi (skala logaritmik), sumbu vertikal adalah kekuatan tiap komponen dalam desibel relatif. Suara kompleks punya banyak puncak; puncak tertinggi disebut frekuensi dominan. Frekuensi dasar inilah yang paling menentukan tinggi rendah nada: makin tinggi frekuensinya, makin tinggi nada yang terdengar.</p></div>
               </article>
               <article class="ss-guide-card">
                 <span class="ss-guide-icon" data-icon="activity"></span>
@@ -446,12 +449,102 @@
           </div>
 
           <!-- ======================================================
-               MODUL 05 - COMPARE SOUND
+               MODUL 05 - AMPLITUDE ANALYZER
+          ======================================================= -->
+          <div class="ss-panel" id="panel-amplitude-analyzer" data-ss-panel="amplitude-analyzer" role="tabpanel" aria-labelledby="tab-amplitude-analyzer" hidden>
+            <header class="ss-panel-head">
+              <div>
+                <span class="eyebrow">Modul 05 · Analisis amplitudo</span>
+                <h2>Amplitude Analyzer</h2>
+                <p>Amati naik-turunnya amplitudo sinyal: waveform, riwayat level, nilai peak dan RMS relatif, serta crest factor. Bandingkan suara pelan, keras, bisikan, dan teriakan wajar.</p>
+              </div>
+              <span class="ss-pill ss-pill--amber"><span class="ss-pill-dot"></span> Peak · RMS · Crest</span>
+            </header>
+
+            <div class="ss-workspace">
+              <aside class="ss-controls" aria-label="Kontrol Amplitude Analyzer">
+                <div class="ss-ctrl-block">
+                  <h3 class="ss-ctrl-title">Sumber audio</h3>
+                  <div class="ss-chips ss-chips--src" id="aaSrcChips" role="group" aria-label="Pilih sumber audio untuk dianalisis amplitudonya">
+                    <button class="ss-chip is-active" type="button" data-aa-src="mic">Mikrofon</button>
+                    <button class="ss-chip" type="button" data-aa-src="generator">Generator</button>
+                    <button class="ss-chip" type="button" data-aa-src="library">Library</button>
+                  </div>
+                  <div class="ss-lib-pick" id="aaLibRow" hidden>
+                    <label for="aaLibSelect">Suara library</label>
+                    <select id="aaLibSelect"></select>
+                  </div>
+                  <button class="btn btn-primary btn-sm ss-full-btn" type="button" id="aaAction"><span data-icon="headphones"></span> Aktifkan Mikrofon</button>
+                  <div class="ss-msg" id="aaStatus" role="status" aria-live="polite">Pilih sumber, lalu nyalakan audio.</div>
+                </div>
+
+                <div class="ss-ctrl-block">
+                  <h3 class="ss-ctrl-title">Eksperimen cepat</h3>
+                  <ul class="ss-mini-list">
+                    <li><span data-icon="headphones"></span> Ucapkan satu kalimat, lalu bisikkan kalimat yang sama.</li>
+                    <li><span data-icon="activity"></span> Bandingkan nilai peak dan RMS keduanya.</li>
+                    <li><span data-icon="target"></span> Bertepuk tangan: crest factor tinggi karena sinyalnya impulsif.</li>
+                  </ul>
+                </div>
+              </aside>
+
+              <div class="ss-stage">
+                <div class="ss-stage-head">
+                  <span class="ss-stage-title"><i class="live-dot"></i> amplitude-analyzer · <span id="aaSourceLabel">mikrofon</span></span>
+                  <span class="ss-stage-tag" id="aaStageTag">menunggu</span>
+                </div>
+                <div class="ss-canvas-cell ss-canvas-cell--flat">
+                  <span class="ss-canvas-label">waveform · amplitudo sesaat</span>
+                  <canvas id="ampWave" role="img" aria-label="Waveform sumber audio yang dianalisis amplitudonya"></canvas>
+                </div>
+                <div class="ss-canvas-cell ss-canvas-cell--flat">
+                  <span class="ss-canvas-label">riwayat level · RMS 10 detik terakhir</span>
+                  <canvas id="ampHistory" role="img" aria-label="Grafik riwayat level RMS sumber audio"></canvas>
+                </div>
+                <div class="ss-meter-row">
+                  <span class="ss-meter-label">level</span>
+                  <span class="ss-meter"><i id="aaLevelFill"></i></span>
+                  <span class="ss-meter-value" id="aaLevelText">0%</span>
+                </div>
+                <div class="ss-stage-foot">
+                  <span><i class="ss-dot ss-dot--amber"></i> amplitudo sinyal digital relatif</span>
+                  <span id="aaFootNote">bukan pengukuran tekanan bunyi</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ss-readouts">
+              <div class="ss-readout"><span class="ss-readout-label">Peak</span><strong id="aaOutPeak">— <em>%</em></strong><small>amplitudo maksimum jendela</small></div>
+              <div class="ss-readout"><span class="ss-readout-label">RMS</span><strong id="aaOutRms">— <em>%</em></strong><small>rata-rata kuadrat sinyal</small></div>
+              <div class="ss-readout"><span class="ss-readout-label">Crest factor</span><strong id="aaOutCrest">— <em>×</em></strong><small>peak ÷ RMS</small></div>
+              <div class="ss-readout"><span class="ss-readout-label">Karakter sinyal</span><strong id="aaOutShape">—</strong><small>perkiraan dari crest</small></div>
+            </div>
+
+            <div class="ss-guide">
+              <article class="ss-guide-card">
+                <span class="ss-guide-icon" data-icon="volume-2"></span>
+                <div><h3>Amplitudo &amp; kuat bunyi</h3><p>Amplitudo gelombang berkaitan dengan kuat-lemahnya bunyi: semakin besar amplitudo, semakin besar energi yang dibawa gelombang. Namun persepsi “keras” telinga juga bergantung pada frekuensi dan durasi.</p></div>
+              </article>
+              <article class="ss-guide-card">
+                <span class="ss-guide-icon" data-icon="activity"></span>
+                <div><h3>Bisikan vs teriakan</h3><p>Saat berbisik, udara keluar tanpa getaran pita suara yang kuat sehingga amplitude rendah dan spektrumnya lebih banyak derau frekuensi tinggi. Teriakan wajar menghasilkan peak jauh lebih besar.</p></div>
+              </article>
+              <article class="ss-guide-card">
+                <span class="ss-guide-icon" data-icon="alert-triangle"></span>
+                <div><h3>Bukan desibel terkalibrasi</h3><p>Nilai 0–100% adalah skala digital relatif perangkat (relatif terhadap skala penuh ADC). Mikrofon HP/laptop tidak terkalibrasi, jadi angka ini tidak dapat diubah langsung menjadi Pascal atau dB SPL tanpa alat ukur acuan.</p></div>
+              </article>
+            </div>
+
+            <div class="ss-note"><span data-icon="shield-check"></span><span>Peak dan RMS dihitung dari sampel audio aktual pada AnalyserNode. Angka bersifat relatif terhadap skala perangkat, bukan tekanan bunyi dalam Pascal.</span></div>
+          </div>
+
+          <!-- ======================================================
+               MODUL 06 - COMPARE SOUND
           ======================================================= -->
           <div class="ss-panel" id="panel-compare-sound" data-ss-panel="compare-sound" role="tabpanel" aria-labelledby="tab-compare-sound" hidden>
             <header class="ss-panel-head">
               <div>
-                <span class="eyebrow">Modul 05 · Perbandingan</span>
+                <span class="eyebrow">Modul 06 · Perbandingan</span>
                 <h2>Compare Sound</h2>
                 <p>Pilih dua sumber suara, lalu bandingkan waveform, frekuensi dominan, amplitudo, periode, dan karakter bentuk gelombangnya dalam satu tampilan.</p>
               </div>
@@ -523,6 +616,16 @@
                   <canvas id="cmpCanvas" role="img" aria-label="Perbandingan waveform suara A dan suara B"></canvas>
                   <div class="ss-canvas-empty" id="cmpEmpty"><span data-icon="bar-chart"></span><span>Pilih sumber A dan B, lalu tekan <strong>Bandingkan</strong>.</span></div>
                 </div>
+                <div class="ss-dual-canvas ss-dual-canvas--compare">
+                  <div class="ss-canvas-cell">
+                    <span class="ss-canvas-label">spektrum A</span>
+                    <canvas id="cmpSpecA" role="img" aria-label="Spektrum frekuensi suara A"></canvas>
+                  </div>
+                  <div class="ss-canvas-cell">
+                    <span class="ss-canvas-label">spektrum B</span>
+                    <canvas id="cmpSpecB" role="img" aria-label="Spektrum frekuensi suara B"></canvas>
+                  </div>
+                </div>
                 <div class="ss-legend-row">
                   <span><i class="ss-dot ss-dot--cyan"></i> Suara A</span>
                   <span><i class="ss-dot ss-dot--amber"></i> Suara B</span>
@@ -567,15 +670,15 @@
           <div class="ss-panel" id="panel-sound-challenge" data-ss-panel="sound-challenge" role="tabpanel" aria-labelledby="tab-sound-challenge" hidden>
             <header class="ss-panel-head">
               <div>
-                <span class="eyebrow">Modul 06 · Tantangan</span>
+                <span class="eyebrow">Modul 07 · Tantangan</span>
                 <h2>Sound Challenge</h2>
                 <p>Buktikan pemahamanmu. Setiap tantangan diperiksa dari data audio yang benar-benar kamu hasilkan, lengkap dengan skor dan penjelasan.</p>
               </div>
-              <span class="ss-pill ss-pill--violet"><span class="ss-pill-dot"></span> 5 tantangan · 100 poin</span>
+              <span class="ss-pill ss-pill--violet"><span class="ss-pill-dot"></span> 6 tantangan · 120 poin</span>
             </header>
 
             <div class="ch-top">
-              <div class="ch-score"><span id="chScore">0</span><small>/ 100 poin</small></div>
+              <div class="ch-score"><span id="chScore">0</span><small>/ 120 poin</small></div>
               <div class="ch-bar"><i id="chBar" style="width:0%"></i></div>
               <button class="btn btn-outline btn-sm" type="button" id="chReset"><span data-icon="rotate-ccw"></span> Ulangi Tantangan</button>
             </div>
@@ -691,6 +794,24 @@
                   <button class="btn btn-primary btn-sm" type="button" id="chCheck5">Periksa</button>
                 </div>
                 <div class="ch-feedback" id="chFb5" hidden></div>
+              </article>
+
+              <article class="ch-card" data-ch="6">
+                <header class="ch-head">
+                  <span class="ch-num">06</span>
+                  <div class="ch-head-text"><h3>Tebak sumber suara</h3><p>Putar suara misteri dari Sound Library, dengarkan baik-baik, lalu tebak suara apa itu. Suara dipilih acak dan benar-benar diputar dari file aslinya.</p></div>
+                  <span class="ch-points">20 poin</span>
+                  <span class="ch-status" id="chStatus6">belum</span>
+                </header>
+                <div class="ch-practice">
+                  <button class="btn btn-outline btn-sm" type="button" id="chPlayMystery"><span data-icon="play"></span> Putar suara misteri</button>
+                  <span class="ss-muted" id="chMysteryState">belum diputar</span>
+                  <div class="ch-options" id="ch6Options" role="group" aria-label="Tebak sumber suara"></div>
+                </div>
+                <div class="ch-actions">
+                  <button class="btn btn-primary btn-sm" type="button" id="chCheck6">Periksa</button>
+                </div>
+                <div class="ch-feedback" id="chFb6" hidden></div>
               </article>
 
             </div>

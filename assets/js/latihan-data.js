@@ -552,7 +552,7 @@ window.RF_QUIZ_BANK = {
   },
 
   "exp3d-eval": {
-    title: "Evaluasi Eksperimen Virtual 3D",
+    title: "Evaluasi Physics Lab",
     questions: [
       {
         q: "Pada eksperimen tali (gelombang transversal), tangan karakter bergerak naik-turun sedangkan gelombang merambat menyusuri tali. Hal ini menunjukkan bahwa pada gelombang transversal…",
