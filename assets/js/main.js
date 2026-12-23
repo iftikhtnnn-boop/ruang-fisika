@@ -213,17 +213,17 @@
     var bubble = stage.querySelector(".mascot-speech");
     if (!bubble) return;
     var lines = [
-      "<strong>Prof. Nikki</strong>Hai! Siap belajar fisika hari ini?",
-      "<strong>Prof. Nikki</strong>Ingat ya, λ = v ÷ f. Semakin besar f, semakin pendek λ!",
-      "<strong>Prof. Nikki</strong>Bunyi butuh medium. Di ruang hampa, ia tak bisa merambat.",
-      "<strong>Prof. Nikki</strong>Coba laboratorium virtualku — kamu bisa melihat dan mendengar gelombang!",
-      "<strong>Prof. Nikki</strong>Fisika bukan hafalan rumus, tapi cara memahami alam."
+      "<strong>PHYSIA</strong>Hai! Siap belajar fisika hari ini?",
+      "<strong>PHYSIA</strong>Ingat ya, λ = v ÷ f. Semakin besar f, semakin pendek λ!",
+      "<strong>PHYSIA</strong>Bunyi butuh medium. Di ruang hampa, ia tak bisa merambat.",
+      "<strong>PHYSIA</strong>Coba laboratorium virtualku — kamu bisa melihat dan mendengar gelombang!",
+      "<strong>PHYSIA</strong>Fisika bukan hafalan rumus, tapi cara memahami alam."
     ];
     var index = 0;
     stage.style.cursor = "pointer";
     stage.setAttribute("role", "button");
     stage.setAttribute("tabindex", "0");
-    stage.setAttribute("aria-label", "Klik untuk berdialog dengan Prof. Nikki");
+    stage.setAttribute("aria-label", "Klik untuk berdialog dengan PHYSIA");
     var next = function () {
       index = (index + 1) % lines.length;
       bubble.style.opacity = "0";

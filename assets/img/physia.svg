@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none" role="img" aria-labelledby="physiaTitle physiaDesc">
+  <title id="physiaTitle">PHYSIA — Physics Smart Interactive Assistant</title>
+  <desc id="physiaDesc">Robot asisten virtual biru dan putih yang ramah, melambaikan tangan menyapa dengan gerakan mengangguk dan kedipan mata.</desc>
+  <defs>
+    <linearGradient id="shell" x1="210" y1="120" x2="380" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D7E9F8"/>
+    </linearGradient>
+    <linearGradient id="shellBody" x1="200" y1="320" x2="380" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDFEFF"/>
+      <stop offset="1" stop-color="#CFE3F6"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="215" y1="160" x2="350" y2="265" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#123E66"/>
+      <stop offset="1" stop-color="#1D5C93"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(280 300) rotate(90) scale(255)">
+      <stop stop-color="#38BDF8" stop-opacity=".22"/>
+      <stop offset=".6" stop-color="#38BDF8" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#0B2A4A" flood-opacity=".3"/>
+    </filter>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="280" cy="300" r="252" fill="url(#halo)"/>
+
+  <!-- denyut cincin latar -->
+  <circle cx="280" cy="300" r="238" stroke="#38BDF8" stroke-opacity=".18" stroke-width="1.6" stroke-dasharray="4 10">
+    <animateTransform attributeName="transform" type="rotate" values="0 280 300;360 280 300" dur="26s" repeatCount="indefinite"/>
+  </circle>
+
+  <g filter="url(#soft)">
+    <!-- goyangan lembut seluruh tubuh -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -8; 0 0" dur="3.6s" repeatCount="indefinite"/>
+
+      <!-- ====== TANGAN KIRI (tenang) ====== -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 198 352; 4 198 352; 0 198 352; 0 198 352" keyTimes="0;0.3;0.6;1" dur="3.6s" repeatCount="indefinite"/>
+        <rect x="172" y="352" width="30" height="88" rx="15" fill="url(#shell)" stroke="#BBD8F0" stroke-width="2"/>
+        <circle cx="187" cy="352" r="13" fill="url(#blue)"/>
+        <circle cx="187" cy="444" r="19" fill="url(#shell)" stroke="#BBD8F0" stroke-width="2"/>
+        <circle cx="187" cy="444" r="9" fill="#DDEFFC"/>
+      </g>
+
+      <!-- ====== KAKI ====== -->
+      <rect x="238" y="452" width="34" height="66" rx="15" fill="url(#shell)" stroke="#BBD8F0" stroke-width="2"/>
+      <rect x="288" y="452" width="34" height="66" rx="15" fill="url(#shell)" stroke="#BBD8F0" stroke-width="2"/>
+      <rect x="226" y="510" width="52" height="24" rx="11" fill="url(#blue)"/>
+      <rect x="282" y="510" width="52" height="24" rx="11" fill="url(#blue)"/>
+
+      <!-- ====== BADAN ====== -->
+      <rect x="198" y="318" width="164" height="150" rx="44" fill="url(#shellBody)" stroke="#B7D5EF" stroke-width="2.5"/>
+      <!-- layar dada -->
+      <rect x="236" y="344" width="88" height="72" rx="18" fill="url(#visor)"/>
+      <g stroke="#7DD3FC" stroke-width="2.4" opacity=".9">
+        <ellipse cx="280" cy="380" rx="26" ry="9" transform="rotate(-22 280 380)"/>
+        <ellipse cx="280" cy="380" rx="26" ry="9" transform="rotate(58 280 380)"/>
+        <circle cx="280" cy="380" r="3.6" fill="#FDE68A" stroke="none"/>
+      </g>
+      <!-- tombol status -->
+      <circle cx="244" cy="436" r="5.5" fill="#34D399"/>
+      <circle cx="264" cy="436" r="5.5" fill="#38BDF8"/>
+      <circle cx="284" cy="436" r="5.5" fill="#F59E0B"/>
+      <rect x="302" y="429" width="44" height="13" rx="6.5" fill="#E3F0FB"/>
+
+      <!-- ====== LEHER ====== -->
+      <rect x="258" y="296" width="44" height="34" rx="14" fill="#B7D5EF"/>
+
+      <!-- ====== KEPALA (ikut mengangguk) ====== -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 280 310; 4 280 310; 0 280 310; 0 280 310" keyTimes="0;0.07;0.14;1" dur="5.4s" repeatCount="indefinite"/>
+        <!-- antena -->
+        <line x1="280" y1="120" x2="280" y2="90" stroke="#9CC4E8" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="280" cy="82" r="11" fill="#38BDF8" filter="url(#glow)">
+          <animate attributeName="r" values="10;12.5;10" dur="2.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;.6;1" dur="2.2s" repeatCount="indefinite"/>
+        </circle>
+        <!-- helm -->
+        <rect x="176" y="112" width="208" height="196" rx="86" fill="url(#shell)" stroke="#B7D5EF" stroke-width="2.5"/>
+        <!-- telinga -->
+        <rect x="162" y="188" width="24" height="46" rx="11" fill="url(#blue)"/>
+        <rect x="374" y="188" width="24" height="46" rx="11" fill="url(#blue)"/>
+        <!-- visor wajah -->
+        <rect x="204" y="156" width="152" height="104" rx="46" fill="url(#visor)"/>
+        <!-- pantulan visor -->
+        <path d="M226 178c18-14 40-18 62-14-24 8-44 18-56 34-4-8-6-14-6-20z" fill="#FFFFFF" opacity=".14"/>
+        <!-- mata (berkedip) -->
+        <ellipse cx="249" cy="204" rx="11.5" ry="13" fill="#7DD3FC" filter="url(#glow)">
+          <animate attributeName="ry" values="13;13;1.6;13;13" keyTimes="0;0.44;0.47;0.5;1" dur="4.8s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="311" cy="204" rx="11.5" ry="13" fill="#7DD3FC" filter="url(#glow)">
+          <animate attributeName="ry" values="13;13;1.6;13;13" keyTimes="0;0.44;0.47;0.5;1" dur="4.8s" repeatCount="indefinite"/>
+        </ellipse>
+        <circle cx="252.5" cy="199" r="3.6" fill="#F0FAFF"/>
+        <circle cx="314.5" cy="199" r="3.6" fill="#F0FAFF"/>
+        <!-- senyum ramah -->
+        <path d="M262 232q18 14 36 0" stroke="#7DD3FC" stroke-width="5" stroke-linecap="round"/>
+        <!-- pipi -->
+        <circle cx="232" cy="228" r="7" fill="#60C3F5" opacity=".28"/>
+        <circle cx="328" cy="228" r="7" fill="#60C3F5" opacity=".28"/>
+      </g>
+
+      <!-- ====== TANGAN KANAN (melambaikan) ====== -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="40 373 352; 26 373 352; 54 373 352; 26 373 352; 40 373 352" keyTimes="0;0.28;0.55;0.82;1" dur="2.6s" repeatCount="indefinite"/>
+        <rect x="358" y="252" width="30" height="104" rx="15" fill="url(#shell)" stroke="#BBD8F0" stroke-width="2"/>
+        <circle cx="373" cy="352" r="13" fill="url(#blue)"/>
+        <circle cx="373" cy="262" r="20" fill="url(#shell)" stroke="#BBD8F0" stroke-width="2"/>
+        <circle cx="373" cy="262" r="9.5" fill="#DDEFFC"/>
+      </g>
+      <!-- getar sapa (diam di dekat telapak) -->
+      <g stroke="#38BDF8" stroke-width="3.4" stroke-linecap="round" opacity=".8" fill="none">
+        <path d="M452 236c10 9 13 23 8 36"/>
+        <path d="M466 224c16 13 20 35 11 54"/>
+      </g>
+    </g>
+  </g>
+</svg>

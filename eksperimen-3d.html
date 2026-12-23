@@ -28,7 +28,7 @@
         <a href="materi.html" data-nav="materi">Modul Materi</a>
         <a href="laboratorium.html" data-nav="lab">Laboratorium</a>
         <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D</a>
-        <a href="kontak.html" data-nav="kontak">Hubungi Kami</a>
+        <a href="pengembang.html" data-nav="kontak">Hubungi Kami</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
@@ -43,7 +43,7 @@
     <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
     <a href="laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
     <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D <span data-icon="chevron-right"></span></a>
-    <a href="kontak.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
+    <a href="pengembang.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
     <a class="btn btn-primary" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
   </div>
 
@@ -244,6 +244,17 @@
           <span data-icon="shield-check"></span>
           <span>Laboratorium 3D dirender langsung di peramban dengan WebGL (three.js). Bunyi dibuat sintetis memakai Web Audio API — tidak ada audio yang diunggah atau disimpan. Simulasi PhET dan laboratorium 2D tetap tersedia.</span>
         </div>
+
+        <div class="eval-cta reveal">
+          <span class="eval-cta-icon"><span data-icon="notebook-pen"></span></span>
+          <div>
+            <h3>Sudah mencoba semua percobaan?</h3>
+            <p>Uji pemahamanmu lewat 5 pertanyaan evaluasi tentang kelima eksperimen — lengkap dengan pembahasan.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-open-eval>
+            <span data-icon="play"></span> Ikuti Evaluasi Eksperimen
+          </button>
+        </div>
       </div>
     </section>
   </main>
@@ -271,7 +282,7 @@
           <li><a href="materi.html">Modul Materi</a></li>
           <li><a href="laboratorium.html">Laboratorium</a></li>
           <li><a href="eksperimen-3d.html">Eksperimen Virtual 3D</a></li>
-          <li><a href="kontak.html">Hubungi Kami</a></li>
+          <li><a href="pengembang.html">Hubungi Kami</a></li>
         </ul>
       </div>
       <div>
@@ -296,14 +307,50 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah, S.Pd. <span class="dot">●</span> Semua hak dilindungi.</span>
+      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah <span class="dot">●</span> Semua hak dilindungi.</span>
       <span class="footer-made">Dibuat untuk pembelajaran yang bermakna <span data-icon="sparkles"></span></span>
     </div>
   </footer>
 
+  <!-- Modal evaluasi eksperimen -->
+  <div class="quiz-modal" id="evalModal" aria-hidden="true">
+    <div class="quiz-modal-card">
+      <button class="quiz-modal-close" type="button" data-close-eval aria-label="Tutup evaluasi"><span data-icon="x"></span></button>
+      <div class="latihan-block" data-latihan="exp3d-eval"></div>
+    </div>
+  </div>
+
   <script src="assets/js/main.js" defer></script>
+
   <script src="assets/js/vendor/three.min.js" defer></script>
   <script src="assets/js/lab3d.js" defer></script>
   <script src="assets/js/ai.js" defer></script>
+  <script src="assets/js/latihan-data.js" defer></script>
+  <script src="assets/js/latihan.js" defer></script>
+  <script src="assets/js/back.js" defer></script>
+  <script>
+    (function () {
+      var modal = document.getElementById("evalModal");
+      if (!modal) return;
+      document.querySelectorAll("[data-open-eval]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          modal.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        });
+      });
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal || e.target.closest("[data-close-eval]")) {
+          modal.classList.remove("is-open");
+          document.body.style.overflow = "";
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          modal.classList.remove("is-open");
+          document.body.style.overflow = "";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

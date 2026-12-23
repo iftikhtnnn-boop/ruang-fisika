@@ -29,7 +29,7 @@
         <a href="materi.html" data-nav="materi">Modul Materi</a>
         <a href="laboratorium.html" data-nav="lab">Laboratorium</a>
         <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D</a>
-        <a href="kontak.html" data-nav="kontak">Hubungi Kami</a>
+        <a href="pengembang.html" data-nav="kontak">Hubungi Kami</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
@@ -45,7 +45,7 @@
     <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
     <a href="laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
     <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D <span data-icon="chevron-right"></span></a>
-    <a href="kontak.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
+    <a href="pengembang.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
     <a class="btn btn-primary" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
   </div>
 
@@ -57,19 +57,27 @@
             <a href="index.html">Home</a><span data-icon="chevron-right"></span><span aria-current="page">Dashboard</span>
           </div>
           <span class="eyebrow">Menu utama · Ruang Fisika</span>
-          <h1>Selamat datang di dashboard belajarmu.</h1>
-          <p class="lead">Enam pintu untuk menjelajahi fisika: baca materinya, coba simulasinya, masuk ke laboratorium 3D, tonton videonya, lalu buktikan lewat ujian akhir.</p>
+          <h1 id="dashGreeting">Selamat datang di dashboard belajarmu.</h1>
+          <p class="lead" id="dashLead">Enam pintu untuk menjelajahi fisika: baca materinya, coba simulasinya, masuk ke laboratorium 3D, tonton videonya, lalu buktikan lewat ujian akhir.</p>
           <div class="page-hero-meta">
+            <span class="badge badge-dark student-chip" id="studentChip" hidden>
+              <span data-icon="user"></span>
+              <strong id="studentChipName"></strong>
+              <span id="studentChipClass"></span>
+            </span>
+            <a class="badge badge-dark student-edit-chip" id="studentEditBtn" hidden href="index.html?edit=1">
+              <span data-icon="pencil"></span> Ubah identitas
+            </a>
             <span class="badge badge-dark"><span data-icon="layout-dashboard"></span> 6 menu utama</span>
             <span class="badge badge-dark"><span data-icon="graduation-cap"></span> Kelas X–XI SMA</span>
             <span class="badge badge-dark"><span data-icon="sparkles"></span> Interaktif &amp; menyenangkan</span>
           </div>
         </div>
         <div class="dash-physia">
-          <img src="assets/img/mascot.svg" alt="PHYSIA, asisten virtual fisika" width="230" height="230">
+          <img src="assets/img/physia.svg" alt="PHYSIA — Physics Smart Interactive Assistant" width="230" height="230">
           <div class="dash-physia-card">
             <strong>PHYSIA</strong>
-            <p>Hai! Aku PHYSIA, pendamping belajarmu. Mau mulai dari mana?</p>
+            <p id="physiaBubble">Hai! Aku PHYSIA, pendamping belajarmu. Mau mulai dari mana?</p>
             <button class="btn btn-primary btn-sm" type="button" id="physiaBtn">
               <span data-icon="message-square"></span> Tanya PHYSIA
             </button>
@@ -264,13 +272,16 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah, S.Pd. <span class="dot">●</span> Semua hak dilindungi.</span>
+      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah <span class="dot">●</span> Semua hak dilindungi.</span>
       <span class="footer-made">Dibuat untuk pembelajaran yang bermakna <span data-icon="sparkles"></span></span>
     </div>
   </footer>
 
   <script src="assets/js/main.js" defer></script>
+
+  <script src="assets/js/welcome.js" defer></script>
   <script src="assets/js/dashboard.js" defer></script>
   <script src="assets/js/ai.js" defer></script>
+  <script src="assets/js/back.js" defer></script>
 </body>
 </html>

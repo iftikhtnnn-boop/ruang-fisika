@@ -289,9 +289,12 @@
     build();
     if (!greeted) {
       greeted = true;
+      var hello = window.RFStudentName
+        ? "Halo, <strong>" + escapeHtml(window.RFStudentName) + "</strong>! Aku <strong>PHYSIA</strong> 👋"
+        : "Halo! Aku <strong>PHYSIA</strong> 👋";
       addMessage(
         "bot",
-        "Halo! Aku <strong>PHYSIA</strong> 👋<br>Ada yang ingin kamu tanyakan tentang <strong>gelombang</strong> atau <strong>bunyi</strong>? Pilih salah satu topik di bawah atau tulis sendiri pertanyaanmu."
+        hello + "<br>Ada yang ingin kamu tanyakan tentang <strong>gelombang</strong> atau <strong>bunyi</strong>? Pilih salah satu topik di bawah atau tulis sendiri pertanyaanmu."
       );
     }
     panel.classList.add("is-open");
