@@ -11,6 +11,9 @@
   --mp-indigo-soft: rgba(124, 58, 237, 0.10);
   --mp-amber: #f59e0b;
   --mp-amber-soft: rgba(245, 158, 11, 0.10);
+  --mp-emerald: #10b981;
+  --mp-emerald-light: #34d399;
+  --mp-emerald-soft: #d1fae5;
   --mp-surface: #ffffff;
   --mp-card: #f8fafc;
   --mp-border: rgba(148, 163, 184, 0.14);
@@ -725,6 +728,27 @@ input[type=range].mp-slider::-moz-range-thumb {
   font-weight: 800;
   color: #b45309;
   margin-top: 10px;
+}
+
+/* Pastikan FAB PHYSIA tidak menutupi tombol aksi form maupun ruangan */
+body[data-page="multiplayer-room"] main {
+  padding-bottom: 90px;
+}
+body.mp-form-mode .ai-fab {
+  left: 22px;
+  right: auto;
+}
+body.mp-form-mode .mp-form-foot {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+@media (max-width: 620px) {
+  body.mp-form-mode .ai-fab {
+    left: 12px;
+    bottom: 12px;
+    transform: scale(0.85);
+    transform-origin: left bottom;
+  }
 }
 
 /* PHYSIA bantuan ruangan */

@@ -927,6 +927,7 @@
     function showCreateForm() {
       var wrap = el("mpRoot");
       if (!wrap) return;
+      document.body.classList.add("mp-form-mode");
       wrap.innerHTML =
         '<div class="mp-panel" style="max-width:640px;margin:24px auto;padding:24px 0 40px">' +
         '<div class="mp-panel-head"><h3><span data-icon="plus-circle"></span> Buat Ruangan Baru</h3></div>' +
@@ -949,7 +950,7 @@
         '<option value="0">Hanya kode ruangan (terkunci)</option>' +
         '</select></div>' +
         '</div>' +
-        '<div class="mp-panel-foot" style="display:flex;gap:10px;justify-content:flex-end">' +
+        '<div class="mp-panel-foot mp-form-foot" style="display:flex;gap:10px">' +
         '<button class="btn-mp-sm btn-mp-reset" id="mpBackToList">Kembali <span data-icon="arrow-left"></span></button>' +
         '<button class="btn-mp-sm btn-mp-play" id="mpCreateSubmit">Buat Ruangan <span data-icon="arrow-right"></span></button>' +
         '</div>' +
@@ -990,6 +991,7 @@
     function showJoinForm(prefillCode, error) {
       var wrap = el("mpRoot");
       if (!wrap) return;
+      document.body.classList.add("mp-form-mode");
       var noticeHtml = error ? '<div class="mp-notice mp-notice--error"><span data-icon="alert-triangle"></span>' + escapeHtml(error) + '</div>' : "";
       wrap.innerHTML =
         '<div class="mp-panel" style="max-width:640px;margin:24px auto;padding:24px 0 40px">' +
@@ -1001,7 +1003,7 @@
         '<div><label style="display:block;font-size:12px;font-weight:700;color:var(--mp-text-muted);margin-bottom:6px">Kode ruangan</label>' +
         '<input id="mpJoinCode" type="text" placeholder="Contoh: XK9M2P" maxlength="8" value="' + escapeAttr(prefillCode || "") + '" style="text-transform:uppercase"></div>' +
         '</div>' +
-        '<div class="mp-panel-foot" style="display:flex;gap:10px;justify-content:flex-end">' +
+        '<div class="mp-panel-foot mp-form-foot" style="display:flex;gap:10px">' +
         '<button class="btn-mp-sm btn-mp-reset" id="mpJoinBack">Kembali <span data-icon="arrow-left"></span></button>' +
         '<button class="btn-mp-sm btn-mp-play" id="mpJoinSubmit">Gabung <span data-icon="log-in"></span></button>' +
         '</div>' +
@@ -1045,6 +1047,7 @@
     /* ---------- Render ruangan utama ---------- */
     function renderRoomView(room) {
       roomView = true;
+      document.body.classList.remove("mp-form-mode");
       var wrap = el("mpRoot");
       if (!wrap) return;
       myRoomCode = room.code;
