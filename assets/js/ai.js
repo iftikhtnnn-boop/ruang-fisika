@@ -446,6 +446,13 @@
     }, 420 + Math.min(question.length * 12, 520));
   }
 
+  /* API kecil untuk integrasi (mis. Physics Multiplayer Lab) */
+  window.RFPhysia = {
+    open: function () { openPanel(); },
+    ask: function (question) { openPanel(); ask(question); },
+    setSuggestions: function (list) { build(); renderSuggestions(list); }
+  };
+
   function boot() {
     build();
   }

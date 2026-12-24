@@ -85,7 +85,11 @@
     "bar-chart": '<path d="M12 20V10M18 20V4M6 20v-4"/>',
     thermometer: '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0Z"/><path d="M12 9v6"/>',
     "pen-tool": '<path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
-    heart: '<path d="M19 14c1.5-1.7 3-3.7 3-6a5 5 0 0 0-10 0 5 5 0 0 0-10 0c0 2.3 1.5 4.3 3 6l7 7z"/>'
+    heart: '<path d="M19 14c1.5-1.7 3-3.7 3-6a5 5 0 0 0-10 0 5 5 0 0 0-10 0c0 2.3 1.5 4.3 3 6l7 7z"/>',
+    "log-in": '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>',
+    "help-circle": '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/>',
+    "plus-circle": '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    hand: '<path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 0 1 4 0v6a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8v-2a2 2 0 0 1 4 0"/>'
   };
 
   function initIcons(root) {

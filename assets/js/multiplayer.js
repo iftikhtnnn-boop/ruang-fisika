@@ -67,7 +67,17 @@
 
   /* ---------- Channel broadcast ---------- */
   var channel = null;
-  var clientId = uid();
+  /* clientId disimpan per-tab (sessionStorage) agar identitas host/peserta
+     tetap konsisten saat berpindah dari formulir ke ruang atau saat rejoin. */
+  var clientId = (function () {
+    try {
+      var stored = sessionStorage.getItem("rf_mp_client_id");
+      if (stored) return stored;
+      var id = uid();
+      sessionStorage.setItem("rf_mp_client_id", id);
+      return id;
+    } catch (err) { return uid(); }
+  })();
   var myRoomCode = null;
 
   function initChannel(onMessage) {
@@ -435,7 +445,11 @@
     var listeners = [];
 
     function emit(evt, data) {
-      listeners.forEach(function (fn) { try { fn(evt, data); } catch (err) {} });
+      listeners.slice().forEach(function (l) {
+        if (l.evt === evt) {
+          try { l.fn(data); } catch (err) {}
+        }
+      });
     }
     function on(evt, fn) { listeners.push({ evt: evt, fn: fn }); return { evt: evt, fn: fn }; }
     function off(evt, fn) {
@@ -496,17 +510,34 @@
       if (!room) return { ok: false, error: "Kode ruangan tidak ditemukan." };
       var trimmed = (participantName || "").trim();
       if (!trimmed) return { ok: false, error: "Nama peserta tidak boleh kosong." };
+
+      // Rejoin tab yang sama (setelah redirect dari form buat ruangan atau
+      // memuat ulang halaman): aktifkan kembali keanggotaan beserta perannya.
+      var existingSelf = (room.members || []).find(function (m) { return m.id === clientId; });
+      if (existingSelf) {
+        existingSelf.name = trimmed;
+        existingSelf.online = true;
+        existingSelf.isChanging = false;
+        room.updatedAt = nowISO();
+        rooms[code] = room;
+        saveRooms(rooms);
+        myRoomCode = code;
+        broadcast("member-joined", { code: code, member: existingSelf, room: room });
+        emit("member-joined", room);
+        return { ok: true, code: code, room: room };
+      }
+
       var onlineCount = room.members.filter(function (m) { return m.online !== false; }).length;
       if (onlineCount >= room.maxMembers) return { ok: false, error: "Ruangan sudah penuh (maksimum " + room.maxMembers + " anggota)." };
       // cek duplikat nama (case-insensitive) yang masih online
       var exists = room.members.some(function (m) { return m.online !== false && m.name.toLowerCase() === trimmed.toLowerCase(); });
       if (exists) return { ok: false, error: "Nama '" + trimmed + "' sudah digunakan anggota yang online." };
 
-      joinMember(room, trimmed, clientId, "member");
+      var member = joinMember(room, trimmed, clientId, "member");
       rooms[code] = room;
       saveRooms(rooms);
       myRoomCode = code;
-      broadcast("member-joined", { code: code, member: room.members[room.members.length - 1], room: room });
+      broadcast("member-joined", { code: code, member: member, room: room });
       emit("member-joined", room);
       return { ok: true, code: code, room: room };
     }
@@ -705,6 +736,10 @@
       return get(myRoomCode);
     }
 
+    function setActiveRoom(code) {
+      myRoomCode = code || null;
+    }
+
     function applyRemote(msg) {
       var type = msg.type, p = msg.payload || {};
       var rooms = loadRooms();
@@ -732,11 +767,20 @@
               if (idx !== -1) rooms[p.code].members[idx] = p.member;
               else rooms[p.code].members.push(p.member);
             }
-            if (p.memberId !== undefined) {
+            if (type === "member-left" && p.memberId !== undefined) {
               rooms[p.code].members.forEach(function (m) { if (m.id === p.memberId) m.online = false; });
             }
-            if (p.message) rooms[p.code].chat.push(p.message);
-            if (p.entry) rooms[p.code].log.push(p.entry);
+            if (type === "member-changing" && p.memberId !== undefined) {
+              rooms[p.code].members.forEach(function (m) {
+                if (m.id === p.memberId) m.isChanging = !!p.isChanging;
+              });
+            }
+            if (p.message && !rooms[p.code].chat.some(function (m) { return m.id === p.message.id; })) {
+              rooms[p.code].chat.push(p.message);
+            }
+            if (p.entry && !rooms[p.code].log.some(function (e) { return e.id === p.entry.id; })) {
+              rooms[p.code].log.push(p.entry);
+            }
             if (p.challenge !== undefined) rooms[p.code].challenge = p.challenge;
             if (p.results) rooms[p.code].results = p.results;
           }
@@ -759,7 +803,7 @@
       setMemberChanging: setMemberChanging,
       updateParams: updateParams, setStatus: setStatus, toggleLock: toggleLock,
       sendChat: sendChat, addLog: addLog, setChallenge: setChallenge, saveResults: saveResults,
-      currentRoom: currentRoom, applyRemote: applyRemote,
+      currentRoom: currentRoom, setActiveRoom: setActiveRoom, applyRemote: applyRemote,
       initChannel: initChannel, broadcast: broadcast,
       clientId: function () { return clientId; }
     };
@@ -1005,6 +1049,15 @@
       if (!wrap) return;
       myRoomCode = room.code;
 
+      // Pastikan URL mencerminkan ruangan aktif agar reload otomatis rejoin.
+      try {
+        var canonical = "room.html?code=" + encodeURIComponent(room.code) +
+          (currentMemberName ? "&name=" + encodeURIComponent(currentMemberName) : "");
+        if (location.search !== "?" + canonical.split("?")[1]) {
+          history.replaceState(null, "", canonical);
+        }
+      } catch (err) {}
+
       wrap.innerHTML =
         '<header class="mp-room-header-bar">' +
           '<div class="mp-room-title-row">' +
@@ -1045,10 +1098,10 @@
               '<div class="mp-panel" style="flex:0 0 250px;border-top:1px solid var(--mp-border)">' +
                 '<div class="mp-panel-head" style="padding:10px 14px"><h3 style="font-size:13px"><span data-icon="message-square"></span> Obrolan Grup</h3></div>' +
                 '<div class="mp-panel-body mp-chat" id="mpChatBody" style="padding:12px 14px"></div>' +
-                '<div class="mp-chat-form">' +
+                '<form class="mp-chat-form" id="mpChatForm">' +
                   '<input id="mpChatInput" type="text" placeholder="Ketik pesan…">' +
-                  '<button class="btn-mp-sm btn-mp-play" id="mpBtnSend" style="padding:8px 14px"><span data-icon="send"></span></button>' +
-                '</div>' +
+                  '<button class="btn-mp-sm btn-mp-play" type="submit" id="mpBtnSend" style="padding:8px 14px"><span data-icon="send"></span></button>' +
+                '</form>' +
               '</div>' +
             '</div>' +
           '</section>' +
@@ -1056,6 +1109,7 @@
             '<div class="mp-panel-head"><h3><span data-icon="activity"></span> Catatan Diskusi</h3></div>' +
             '<div class="mp-panel-body" id="mpLogBody" style="font-size:12px;color:var(--mp-text-muted)">' + renderLog(room) + '</div>' +
             '<div class="mp-panel-foot" id="mpChallengeBox">' + renderChallenge(room) + '</div>' +
+            '<div class="mp-panel-foot" id="mpPhysiaBox">' + renderPhysia(room) + '</div>' +
           '</aside>' +
         '</div>';
       if (window.RF && window.RF.initIcons) window.RF.initIcons(wrap);
@@ -1071,6 +1125,7 @@
       initLog(room);
       renderMembersUpdate(room);
       renderChallengeUpdate(room);
+      renderPhysiaUpdate(room);
 
       // listener sinkronisasi
       RFRooms.on("remote-sync", function () {
@@ -1079,7 +1134,9 @@
           renderMembersUpdate(cur);
           renderParamsUpdate(cur.params);
           renderChallengeUpdate(cur);
+          renderPhysiaUpdate(cur);
           renderLogUpdate(cur);
+          renderChat(cur);
           var statusText = el("mpStatusText");
           if (statusText) statusText.textContent = cur.status === "playing" ? "Sesi berlangsung" : "Menunggu";
           var overlay = el("mpExpOverlay");
@@ -1248,17 +1305,16 @@
           var val = parseFloat(inp.value);
           var out = el("mpParamVal-" + key);
           if (out) out.textContent = val + unitFor(key);
-          RFRooms.addLog(RFRooms.clientId() === (room.members || []).find(function (m) { return m.id === RFRooms.clientId(); }) ? currentMemberName : "Anda", "Mengubah " + key + " ke " + val, "param");
+          RFRooms.addLog(currentMemberName, "Mengubah " + key + " ke " + val + unitFor(key), "param");
           RFRooms.setMemberChanging(true);
-          // debounce update param
-          if (sliders._t) clearTimeout(sliders._t);
-          sliders._t = setTimeout(function () {
+          // debounce per-slider agar perubahan pada slider lain tidak membatalkannya
+          if (!sliders._timers) sliders._timers = {};
+          if (sliders._timers[key]) clearTimeout(sliders._timers[key]);
+          sliders._timers[key] = setTimeout(function () {
             var upd = {}; upd[key] = val;
-            if (key === "freq1" || key === "amp1" || key === "freq2" || key === "amp2" || key === "phaseDiff") {
-              // interference
-            }
             RFRooms.updateParams(upd);
             RFRooms.setMemberChanging(false);
+            delete sliders._timers[key];
           }, 150);
         });
         inp.addEventListener("change", function () {
@@ -1307,7 +1363,6 @@
       handBtn.type = "button";
       handBtn.className = "mp-hand-btn";
       handBtn.innerHTML = '<span data-icon="hand"></span> Angkat tangan';
-      var chatForm = el("mpChatForm") || el("mpChatBody").parentNode;
       // sisipkan tombol tangan di bawah parameter
       var paramsContainer = el("mpParamsContainer");
       if (paramsContainer) paramsContainer.appendChild(handBtn);
@@ -1318,6 +1373,35 @@
         handBtn.classList.toggle("active", handActive);
         RFRooms.addLog(currentMemberName, handActive ? "Angkat tangan (minta turn)." : "Turunkan tangan.", "hand");
       });
+
+      // Aktivasi tantangan tim (host)
+      var challengeBox = el("mpChallengeBox");
+      if (challengeBox) {
+        challengeBox.addEventListener("click", function (e) {
+          var btn = e.target.closest("#mpBtnSetChallenge");
+          if (!btn) return;
+          var preset = CHALLENGES[room.experiment] || CHALLENGES.transversal;
+          var ch = Object.assign({}, preset, {
+            createdAt: nowISO(),
+            startedAt: nowISO(),
+            setBy: currentMemberName
+          });
+          var res = RFRooms.setChallenge(ch);
+          if (!res.ok) { showNotice(el("mpRoot"), res.error || "Gagal mengaktifkan tantangan.", "error"); return; }
+          RFRooms.addLog(currentMemberName, "Mengaktifkan tantangan: " + ch.title, "action");
+        });
+      }
+
+      // Tombol bantuan kontekstual PHYSIA
+      var physiaBox = el("mpPhysiaBox");
+      if (physiaBox) {
+        physiaBox.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-physia-ask]");
+          if (!btn) return;
+          var q = btn.getAttribute("data-physia-ask");
+          if (window.RFPhysia) window.RFPhysia.ask(q);
+        });
+      }
     }
 
     /* ---------- Chat ---------- */
@@ -1389,23 +1473,73 @@
     function renderLogUpdate(room) { renderLog(room); }
 
     /* ---------- Tantangan tim ---------- */
+    var CHALLENGES = {
+      transversal: {
+        id: "transversal-lambda",
+        title: "Tantangan: Target Panjang Gelombang",
+        goal: "Menerapkan rumus λ = v / f untuk menghasilkan panjang gelombang tertentu.",
+        instruction: "Diskusikan bersama, lalu atur frekuensi dan cepat rambat agar panjang gelombang (λ) mendekati 2,5 m. Amati perubahan jarak puncak ke puncak pada canvas.",
+        success: "Panjang gelombang tercapai dalam toleransi ±0,2 m DAN kelompok mampu menjelaskan hubungan f dan λ (dinilai dari ketepatan, bukan kecepatan).",
+        timeLimit: 10,
+        target: { key: "wavelength", value: 2.5, unit: " m", tolerance: 0.2 },
+        hint: "Coba kombinasi v = 5 m/s dan f = 2 Hz, atau v = 4 m/s dan f = 1,6 Hz."
+      },
+      longitudinal: {
+        id: "longitudinal-kompresi",
+        title: "Tantangan: Memetakan Kompresi & Rarefaksi",
+        goal: "Mengidentifikasi pola kompresi/rarefaksi dan arah getar partikel medium.",
+        instruction: "Atur frekuensi 2,0 Hz dan amplitudo 1,2 m. Amati bagian partikel paling rapat dan paling renggang, lalu diskusikan apakah partikel ikut berpindah jauh.",
+        success: "Parameter sesuai target DAN kelompok dapat menjelaskan bahwa gelombang longitudinal memindahkan energi tanpa memindahkan medium secara permanen (dinilai dari ketepatan, bukan kecepatan).",
+        timeLimit: 10,
+        target: { key: "frequency", value: 2.0, unit: " Hz", tolerance: 0.15 },
+        hint: "Perhatikan titik-titik yang saling merapat (kompresi) dan merenggang (rarefaksi)."
+      },
+      interference: {
+        id: "interference-fase",
+        title: "Tantangan: Konstruktif vs Destruktif",
+        goal: "Membedakan interferensi konstruktif dan destruktif berdasarkan selisih fase.",
+        instruction: "Samakan frekuensi kedua sumber, lalu atur selisih fase 0° untuk mengamati interferensi konstruktif, kemudian 180° untuk destruktif. Catat perbedaan polanya.",
+        success: "Kelompok berhasil menunjukkan kedua kondisi fase DAN menjelaskan mengapa 0° memperkuat serta 180° melemahkan (dinilai dari ketepatan, bukan kecepatan).",
+        timeLimit: 12,
+        target: { key: "phaseDiff", value: 180, unit: "°", tolerance: 15 },
+        hint: "Pola terang cyan menandakan penguatan, ungu menandakan pelemahan."
+      }
+    };
+
     function renderChallenge(room) {
       var c = room.challenge;
-      if (!c) return '<div style="padding:12px 14px;color:var(--mp-text-muted);font-size:12.5px">Belum ada tantangan tim. Host dapat mengatur tantangan di sini.</div>';
+      if (!c) {
+        var me = (room.members || []).find(function (m) { return m.id === RFRooms.clientId(); });
+        if (me && me.role === "host") {
+          return '<div class="mp-challenge" style="background:transparent;border:0;box-shadow:none;padding:0">' +
+            '<div class="mp-challenge-head" style="background:var(--mp-amber-soft);border-radius:12px 12px 0 0">' +
+              '<h3>Tantangan Tim</h3>' +
+              '<p>Pilih tantangan untuk kelompok. Penilaian berdasarkan ketepatan, bukan kecepatan.</p>' +
+            '</div>' +
+            '<div class="mp-challenge-body" style="border:1px solid rgba(245,158,11,0.2);border-top:0;border-radius:0 0 12px 12px">' +
+              '<button type="button" class="mp-physia-btn" id="mpBtnSetChallenge" style="width:100%">' +
+                '<span data-icon="target" style="width:14px;height:14px;vertical-align:-2px"></span> Aktifkan ' + escapeHtml((CHALLENGES[room.experiment] || CHALLENGES.transversal).title.replace("Tantangan: ", "")) +
+              '</button>' +
+            '</div>' +
+          '</div>';
+        }
+        return '<div style="padding:12px 14px;color:var(--mp-text-muted);font-size:12.5px">Belum ada tantangan tim. Host dapat mengaktifkan tantangan untuk kelompok.</div>';
+      }
       var remaining = "";
       if (c.timeLimit) {
         var end = new Date(c.startedAt || c.createdAt || nowISO()).getTime() + c.timeLimit * 60000;
         var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-        remaining = '<div class="mp-timer"><span data-icon="timer"></span> Waktu tersisa: ' + formatDuration(left) + '</div>';
+        remaining = '<div class="mp-timer"><span data-icon="timer"></span> Waktu tersisa: ' + formatDuration(left) + ' (bukan penilaian)</div>';
       }
       return '<div class="mp-challenge">' +
         '<div class="mp-challenge-head">' +
           '<h3>' + escapeHtml(c.title) + '</h3>' +
-          '<p>' + escapeHtml(c.goal) + '</p>' +
+          '<p><strong>Tujuan:</strong> ' + escapeHtml(c.goal) + '</p>' +
         '</div>' +
         '<div class="mp-challenge-body">' +
-          '<p>' + escapeHtml(c.instruction) + '</p>' +
+          '<p><strong>Instruksi:</strong> ' + escapeHtml(c.instruction) + '</p>' +
           '<p><strong>Indikator keberhasilan:</strong> ' + escapeHtml(c.success) + '</p>' +
+          (c.hint ? '<p><strong>Petunjuk PHYSIA:</strong> ' + escapeHtml(c.hint) + '</p>' : '') +
           remaining +
         '</div>' +
       '</div>';
@@ -1415,6 +1549,65 @@
       if (!box) return;
       box.innerHTML = renderChallenge(room);
       if (window.RF && window.RF.initIcons) window.RF.initIcons(box);
+    }
+
+    /* ---------- Bantuan PHYSIA di dalam ruangan ---------- */
+    function physiaGuide(exp) {
+      var guides = {
+        transversal: {
+          goal: "Memahami hubungan amplitudo, frekuensi, cepat rambat, dan panjang gelombang pada gelombang transversal.",
+          hint: "Amplitudo menentukan tinggi simpangan, frekuensi menentukan rapatnya gelombang, dan panjang gelombang mengikuti λ = v / f.",
+          questions: [
+            "Bagaimana bentuk gelombang berubah saat frekuensi dinaikkan?",
+            "Apa yang terjadi pada panjang gelombang jika frekuensi bertambah dengan cepat rambat tetap?"
+          ],
+          conclusion: "Rumuskan hubungan antara frekuensi, cepat rambat, dan panjang gelombang berdasarkan pengamatan kelompok."
+        },
+        longitudinal: {
+          goal: "Mengamati pola kompresi dan rarefaksi serta cara partikel medium bergetar sejajar arah rambat.",
+          hint: "Frekuensi mengatur seberapa sering kompresi terbentuk; amplitudo mengatur besarnya simpangan partikel dari posisi setimbang.",
+          questions: [
+            "Di bagian mana partikel paling rapat (kompresi) dan paling renggang (rarefaksi)?",
+            "Apakah partikel medium ikut berpindah jauh bersama gelombang?"
+          ],
+          conclusion: "Jelaskan mengapa gelombang longitudinal memindahkan energi tanpa memindahkan partikel medium secara permanen."
+        },
+        interference: {
+          goal: "Membandingkan interferensi konstruktif dan destruktif dari dua sumber gelombang yang saling bertemu.",
+          hint: "Selisih fase 0° memperkuat (konstruktif), sedangkan 180° melemahkan (destruktif) bila kedua sumber memiliki frekuensi sama.",
+          questions: [
+            "Pada kondisi apa amplitudo hasil superposisi mencapai maksimum?",
+            "Bagaimana perubahan selisih fase memengaruhi pola interference?"
+          ],
+          conclusion: "Simpulkan syarat terjadinya interferensi konstruktif dan destruktif berdasarkan percobaan kelompok."
+        }
+      };
+      return guides[exp] || guides.transversal;
+    }
+
+    function renderPhysia(room) {
+      var g = physiaGuide(room.experiment);
+      return '<div class="mp-physia">' +
+        '<div class="mp-physia-head"><span data-icon="sparkles"></span><strong>PHYSIA · Pendamping Ruangan</strong></div>' +
+        '<p><strong>Tujuan:</strong> ' + escapeHtml(g.goal) + '</p>' +
+        '<p><strong>Petunjuk parameter:</strong> ' + escapeHtml(g.hint) + '</p>' +
+        '<p><strong>Pertanyaan observasi:</strong></p>' +
+        '<ul>' + g.questions.map(function (q) { return '<li>' + escapeHtml(q) + '</li>'; }).join("") + '</ul>' +
+        '<div class="mp-physia-actions">' +
+          '<button type="button" class="mp-physia-btn" data-physia-ask="' + escapeAttr(g.questions[0]) + '">Tanya PHYSIA</button>' +
+          '<button type="button" class="mp-physia-btn" data-physia-ask="' + escapeAttr("Bantu kami menyusun kesimpulan: " + g.conclusion) + '">Bantu Kesimpulan</button>' +
+        '</div>' +
+        '</div>';
+    }
+
+    function renderPhysiaUpdate(room) {
+      var box = el("mpPhysiaBox");
+      if (!box) return;
+      box.innerHTML = renderPhysia(room);
+      if (window.RF && window.RF.initIcons) window.RF.initIcons(box);
+      if (window.RFPhysia && window.RFPhysia.setSuggestions) {
+        window.RFPhysia.setSuggestions(physiaHints(room));
+      }
     }
     function formatDuration(sec) {
       var m = Math.floor(sec / 60); var s = sec % 60;
@@ -1441,6 +1634,7 @@
         document.body.innerHTML = '<div style="padding:40px;text-align:center;color:var(--mp-text-muted)"><h2>Ruangan tidak tersedia.</h2><p><a href="physics-multiplayer-lab.html">Kembali ke daftar ruangan</a></p></div>';
         return;
       }
+      RFRooms.setActiveRoom(code);
       renderResults(room, code);
 
       var btnPrint = el("mpBtnPrintPDF");
@@ -1451,6 +1645,33 @@
         RFRooms.saveResults({ conclusion: conclusion });
         showNotice(el("mpResultsRoot") || document.body, "Hasil eksperimen disimpan.", "success");
       });
+    }
+
+    /* Evaluasi tantangan: ketepatan hasil, BUKAN kecepatan */
+    function evaluateChallengeHtml(room, c) {
+      var p = room.params || {};
+      var t = c.target;
+      if (!t) {
+        return '<p style="font-size:12.5px;color:#78350f;margin:8px 0 0"><strong>Evaluasi:</strong> Dinilai dari ketepatan penjelasan &amp; observasi kelompok, bukan kecepatan.</p>';
+      }
+      var achieved = t.key === "wavelength"
+        ? (p.wavelength > 0 ? p.wavelength : (p.frequency ? p.speed / p.frequency : null))
+        : p[t.key];
+      if (achieved === null || achieved === undefined || isNaN(achieved)) {
+        return '<p style="font-size:12.5px;color:#78350f;margin:8px 0 0"><strong>Evaluasi:</strong> Belum ada parameter terukur yang sesuai target (' + escapeHtml(t.value + t.unit) + '). Penilaian berdasarkan ketepatan, bukan kecepatan.</p>';
+      }
+      var selisih = Math.abs(achieved - t.value);
+      var ok = selisih <= (t.tolerance || 0.2);
+      var label = ok ? "Tercapai" : "Perlu perbaikan";
+      var color = ok ? "#065f46" : "#991b1b";
+      var bg = ok ? "rgba(16,185,129,0.12)" : "rgba(239,68,68,0.10)";
+      return '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:' + bg + ';color:' + color + ';font-size:12.5px">' +
+        '<strong>Capaian tantangan: ' + label + '</strong><br>' +
+        'Target ' + escapeHtml(t.key) + ': ' + t.value + t.unit +
+        ' · Hasil kelompok: ' + achieved.toFixed(2) + t.unit +
+        ' · Selisih: ' + selisih.toFixed(2) + t.unit +
+        '<br><small>Dinilai dari ketepatan (toleransi ±' + (t.tolerance || 0.2) + t.unit + '), bukan kecepatan.</small>' +
+      '</div>';
     }
 
     function renderResults(room, code) {
@@ -1502,12 +1723,13 @@
               '<h4 style="font-family:var(--font-head);font-size:14px;color:#92400e;margin:0 0 6px;font-weight:700">' + escapeHtml(c.title) + '</h4>' +
               '<p style="font-size:12.5px;color:#78350f;margin:0 0 6px">' + escapeHtml(c.goal) + '</p>' +
               '<p style="font-size:12.5px;color:#78350f;margin:0"><strong>Indikator:</strong> ' + escapeHtml(c.success) + '</p>' +
+              evaluateChallengeHtml(room, c) +
             '</div>' : '') +
             '<div style="margin-top:12px;font-size:12px;color:var(--mp-text-muted)">' +
               '<strong>Riwayat perubahan parameter:</strong><br>' +
-              (room.log || []).filter(function (e) { return e.type === "param" || e.type === "action"; }).slice(-10).map(function (e) {
+              ((room.log || []).filter(function (e) { return e.type === "param" || e.type === "action"; }).slice(-10).map(function (e) {
                 return '&nbsp;&nbsp;• ' + escapeHtml(e.who) + ': ' + escapeHtml(e.what) + ' <span style="opacity:0.6">(' + formatTime(e.ts) + ')</span>';
-              }).join("<br>") || '<span style="opacity:0.6">Belum ada riwayat perubahan.</span>' +
+              }).join("<br>") || '<span style="opacity:0.6">Belum ada riwayat perubahan.</span>') +
             '</div>' +
           '</div>' +
           '<div class="mp-actions-row">' +
@@ -1515,7 +1737,6 @@
             '<button class="btn-mp-sm btn-mp-play" id="mpBtnSaveResults"><span data-icon="check"></span> Simpan Hasil</button>' +
             '<a class="btn-mp-sm btn-mp-reset" href="physics-multiplayer-lab.html"><span data-icon="arrow-left"></span> Kembali</a>' +
           '</div>' +
-        '</div>' +
         '</section>';
       document.body.innerHTML = "";
       document.body.appendChild(root);
