@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -18,7 +18,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Ruang Fisika — beranda">
+      <a class="brand" href="index.html" aria-label="Ruang Fisika â€” beranda">
         <span class="brand-mark"><span data-icon="atom"></span></span>
         <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
       </a>
@@ -27,7 +27,7 @@
         
         <a href="materi.html" data-nav="materi">Modul Materi</a>
         <a href="laboratorium.html" data-nav="lab">Laboratorium</a>
-        <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D</a><a href="video.html" data-nav="video">Video</a><a href="ujian.html" data-nav="evaluasi">Evaluasi</a>
+        <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D</a><a href="physics-multiplayer-lab.html" data-nav="multiplayer">Physics Multiplayer Lab</a><a href="video.html" data-nav="video">Video</a><a href="ujian.html" data-nav="evaluasi">Evaluasi</a>
         <a href="profil.html" data-nav="profil">Profil</a><a href="pengembang.html" data-nav="kontak">Hubungi Kami</a>
       </nav>
       <div class="header-actions">
@@ -42,7 +42,7 @@
     
     <a href="materi.html" data-nav="materi">Modul Materi <span data-icon="chevron-right"></span></a>
     <a href="laboratorium.html" data-nav="lab">Laboratorium <span data-icon="chevron-right"></span></a>
-    <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D <span data-icon="chevron-right"></span></a><a href="video.html" data-nav="video">Video <span data-icon="chevron-right"></span></a><a href="ujian.html" data-nav="evaluasi">Evaluasi <span data-icon="chevron-right"></span></a>
+    <a href="eksperimen-3d.html" data-nav="lab3d">Eksperimen 3D <span data-icon="chevron-right"></span></a><a href="physics-multiplayer-lab.html" data-nav="multiplayer">Physics Multiplayer Lab <span data-icon="chevron-right"></span></a><a href="video.html" data-nav="video">Video <span data-icon="chevron-right"></span></a><a href="ujian.html" data-nav="evaluasi">Evaluasi <span data-icon="chevron-right"></span></a>
     <a href="profil.html" data-nav="profil">Profil <span data-icon="chevron-right"></span></a><a href="pengembang.html" data-nav="kontak">Hubungi Kami <span data-icon="chevron-right"></span></a>
     <a class="btn btn-primary" href="materi/gelombang.html">Mulai Belajar <span data-icon="arrow-right"></span></a>
   </div>
@@ -54,7 +54,7 @@
         <div class="breadcrumb">
           <a href="index.html">Home</a><span data-icon="chevron-right"></span><a href="eksperimen-3d.html">Eksperimen 3D</a><span data-icon="chevron-right"></span><span aria-current="page">Physics Lab</span>
         </div>
-        <span class="eyebrow">Physics Lab · Laboratorium 3D</span>
+        <span class="eyebrow">Physics Lab Â· Laboratorium 3D</span>
         <h1>Physics Lab: masuk ke laboratorium 3D dan saksikan eksperimen berlangsung.</h1>
         <p class="lead">Karakter-karakter di ruangan ini benar-benar melakukan percobaan: mengayunkan tali, menekan pegas, memukul garpu tala, mengatur speaker, hingga menguji gema di depan dinding. Pilih eksperimen, atur frekuensi &amp; amplitudo, lalu putar suaranya.</p>
         <div class="page-hero-meta">
@@ -95,9 +95,9 @@
             <div class="sim-canvas-area exp3d-canvas-area">
               <canvas id="exp3dCanvas" aria-label="Laboratorium 3D interaktif: klik alat percobaan untuk mengoperasikannya. Drag untuk memutar kamera, scroll untuk zoom."></canvas>
               <div class="exp3d-cam-hint" aria-hidden="true">
-                <span data-icon="mouse-pointer"></span> Klik alat untuk mencoba · seret untuk memutar kamera
+                <span data-icon="mouse-pointer"></span> Klik alat untuk mencoba Â· seret untuk memutar kamera
               </div>
-              <div class="exp3d-loading" id="exp3dLoading" role="status">Menyiapkan laboratorium 3D…</div>
+              <div class="exp3d-loading" id="exp3dLoading" role="status">Menyiapkan laboratorium 3Dâ€¦</div>
 
               <!-- Panel percobaan (muncul saat alat diklik) -->
               <div class="exp3d-panel" id="exp3dPanel" hidden>
@@ -118,12 +118,12 @@
                     <div class="exp3d-mini-slider">
                       <label for="exp3dPAmp" id="exp3dPAmpLabel">Amplitudo</label>
                       <input type="range" id="exp3dPAmp" min="10" max="100" value="45" step="1" aria-label="Atur amplitudo percobaan">
-                      <span id="exp3dPAmpOut">—</span>
+                      <span id="exp3dPAmpOut">â€”</span>
                     </div>
                     <div class="exp3d-mini-slider">
                       <label for="exp3dPFreq" id="exp3dPFreqLabel">Frekuensi</label>
                       <input type="range" id="exp3dPFreq" min="10" max="100" value="35" step="1" aria-label="Atur frekuensi percobaan">
-                      <span id="exp3dPFreqOut">—</span>
+                      <span id="exp3dPFreqOut">â€”</span>
                     </div>
                   </div>
 
@@ -159,7 +159,7 @@
                 <button class="icon-btn" type="button" id="exp3dReset" aria-label="Ulangi eksperimen dari awal">
                   <span data-icon="rotate-ccw"></span>
                 </button>
-                <button class="icon-btn" type="button" id="exp3dSound" aria-label="Bunyi mati — klik untuk menyalakan" aria-pressed="false">
+                <button class="icon-btn" type="button" id="exp3dSound" aria-label="Bunyi mati â€” klik untuk menyalakan" aria-pressed="false">
                   <span data-icon="volume-x"></span>
                 </button>
               </div>
@@ -195,7 +195,7 @@
 
             <div class="control-note">
               <span data-icon="lightbulb"></span>
-              <span id="exp3dHint">Amati: ujung tali di tangan naik-turun mengikuti tangan, tetapi bagian tali yang jauh baru bergerak beberapa saat kemudian — itulah waktu rambat gelombang.</span>
+              <span id="exp3dHint">Amati: ujung tali di tangan naik-turun mengikuti tangan, tetapi bagian tali yang jauh baru bergerak beberapa saat kemudian â€” itulah waktu rambat gelombang.</span>
             </div>
 
             <p class="exp3d-note">Kamera bebas: seret area 3D untuk memutar, scroll untuk zoom. Bunyi aktif hanya setelah tombol suara dinyalakan (aturan browser).</p>
@@ -206,50 +206,50 @@
           <article class="guide-card">
             <span class="icon"><span data-icon="target"></span></span>
             <div>
-              <h3 id="exp3dGuideTitle">Eksperimen 1 · Gelombang transversal</h3>
+              <h3 id="exp3dGuideTitle">Eksperimen 1 Â· Gelombang transversal</h3>
               <p id="exp3dGuideText">Karakter mengayunkan ujung tali ke atas dan ke bawah. Puncak dan lembah merambat menjauh dari tangan menuju penjepit di ujung tali. Naikkan frekuensi dan lihat gelombang makin rapat.</p>
             </div>
           </article>
           <article class="guide-card">
             <span class="icon"><span data-icon="activity"></span></span>
             <div>
-              <h3>Eksperimen 2 · Gelombang longitudinal</h3>
+              <h3>Eksperimen 2 Â· Gelombang longitudinal</h3>
               <p>Karakter mendorong dan menarik ujung pegas sepanjang arah pegas. Rapatan (coil memadat) dan renggangan (coil mengendur) merambat sepanjang pegas.</p>
             </div>
           </article>
           <article class="guide-card">
             <span class="icon"><span data-icon="music"></span></span>
             <div>
-              <h3>Eksperimen 3 · Getaran garpu tala</h3>
+              <h3>Eksperimen 3 Â· Getaran garpu tala</h3>
               <p>Karakter memukul garpu tala dengan pemukul. Kedua cabang bergetar cepat, lalu bunyi dengan nada sesuai frekuensi garpu tala terdengar.</p>
             </div>
           </article>
           <article class="guide-card">
             <span class="icon"><span data-icon="volume-2"></span></span>
             <div>
-              <h3>Eksperimen 4 · Frekuensi bunyi</h3>
-              <p>Karakter memutar knob speaker. Naikkan frekuensi untuk nada makin tinggi — gelombang bunyi yang memancar juga makin rapat. Nyalakan suara untuk mendengarnya.</p>
+              <h3>Eksperimen 4 Â· Frekuensi bunyi</h3>
+              <p>Karakter memutar knob speaker. Naikkan frekuensi untuk nada makin tinggi â€” gelombang bunyi yang memancar juga makin rapat. Nyalakan suara untuk mendengarnya.</p>
             </div>
           </article>
           <article class="guide-card">
             <span class="icon"><span data-icon="arrow-up-right"></span></span>
             <div>
-              <h3>Eksperimen 5 · Pemantulan bunyi</h3>
-              <p>Karakter menepuk tangan di depan dinding. Gelombang bunyi merambat ke dinding, memantul, dan kembali — itulah gema. Semakin dekat dinding, gema makin sulit dibedakan.</p>
+              <h3>Eksperimen 5 Â· Pemantulan bunyi</h3>
+              <p>Karakter menepuk tangan di depan dinding. Gelombang bunyi merambat ke dinding, memantul, dan kembali â€” itulah gema. Semakin dekat dinding, gema makin sulit dibedakan.</p>
             </div>
           </article>
         </div>
 
         <div class="lab-disclaimer">
           <span data-icon="shield-check"></span>
-          <span>Laboratorium 3D dirender langsung di peramban dengan WebGL (three.js). Bunyi dibuat sintetis memakai Web Audio API — tidak ada audio yang diunggah atau disimpan. Simulasi PhET dan laboratorium 2D tetap tersedia.</span>
+          <span>Laboratorium 3D dirender langsung di peramban dengan WebGL (three.js). Bunyi dibuat sintetis memakai Web Audio API â€” tidak ada audio yang diunggah atau disimpan. Simulasi PhET dan laboratorium 2D tetap tersedia.</span>
         </div>
 
         <div class="eval-cta reveal">
           <span class="eval-cta-icon"><span data-icon="notebook-pen"></span></span>
           <div>
             <h3>Sudah mencoba semua percobaan?</h3>
-            <p>Uji pemahamanmu lewat 5 pertanyaan evaluasi tentang kelima eksperimen — lengkap dengan pembahasan.</p>
+            <p>Uji pemahamanmu lewat 5 pertanyaan evaluasi tentang kelima eksperimen â€” lengkap dengan pembahasan.</p>
           </div>
           <button class="btn btn-primary" type="button" data-open-eval>
             <span data-icon="play"></span> Ikuti Evaluasi Eksperimen
@@ -262,7 +262,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="Ruang Fisika — beranda">
+        <a class="brand" href="index.html" aria-label="Ruang Fisika â€” beranda">
           <span class="brand-mark"><span data-icon="atom"></span></span>
           <span class="brand-text"><strong>Ruang Fisika</strong><small>by Iftikhatun Nikmah</small></span>
         </a>
@@ -281,7 +281,7 @@
           <li><a href="profil.html">Profil</a></li>
           <li><a href="materi.html">Modul Materi</a></li>
           <li><a href="laboratorium.html">Laboratorium</a></li>
-          <li><a href="eksperimen-3d.html">Eksperimen Virtual 3D</a></li>
+          <li><a href="eksperimen-3d.html">Eksperimen Virtual 3D</a></li><li><a href="physics-multiplayer-lab.html">Physics Multiplayer Lab</a></li>
           <li><a href="pengembang.html">Hubungi Kami</a></li>
         </ul>
       </div>
@@ -290,16 +290,16 @@
         <ul class="footer-links">
           <li><a href="materi/gelombang.html">Gelombang</a></li>
           <li><a href="materi/bunyi.html">Bunyi</a></li>
-          <li><a href="materi.html">Mekanika — segera</a></li>
-          <li><a href="materi.html">Termodinamika — segera</a></li>
+          <li><a href="materi.html">Mekanika â€” segera</a></li>
+          <li><a href="materi.html">Termodinamika â€” segera</a></li>
         </ul>
       </div>
       <div>
         <h2 class="footer-title">Kontak</h2>
         <ul class="footer-contact">
           <li><span data-icon="mail"></span><span>iftikhatunnn@gmail.com</span></li>
-          <li><span data-icon="map-pin"></span><span>OKU Timur, Sumatera Selatan · Daring &amp; tatap muka</span></li>
-          <li><span data-icon="clock"></span><span>Balasan dalam 1–2 hari kerja</span></li>
+          <li><span data-icon="map-pin"></span><span>OKU Timur, Sumatera Selatan Â· Daring &amp; tatap muka</span></li>
+          <li><span data-icon="clock"></span><span>Balasan dalam 1â€“2 hari kerja</span></li>
         </ul>
         <a class="btn btn-outline btn-sm mt-2" href="admin/login.html">
           <span data-icon="lock"></span> Masuk Admin
@@ -307,7 +307,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span data-year>2026</span> Ruang Fisika · Iftikhatun Nikmah <span class="dot">●</span> Semua hak dilindungi.</span>
+      <span>Â© <span data-year>2026</span> Ruang Fisika Â· Iftikhatun Nikmah <span class="dot">â—</span> Semua hak dilindungi.</span>
       <span class="footer-made">Dibuat untuk pembelajaran yang bermakna <span data-icon="sparkles"></span></span>
     </div>
   </footer>
