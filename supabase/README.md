@@ -132,3 +132,66 @@ supabase/schema.sql            ← DDL + RLS + seed
 
 - Jika `url` & `anonKey` valid dan library tersedia → **Supabase**.
 - Jika tidak → **demo lokal** (localStorage) agar situs tetap bisa dicoba.
+
+---
+
+## 10. Physics Multiplayer Lab 2.0 — sinkron lintas perangkat (opsional)
+
+Halaman `physics-multiplayer-lab.html`, `room.html`, dan `results.html` memakai
+konfigurasi yang sama (`assets/js/supabase-config.js`). Perilakunya jujur
+mengikuti konfigurasi:
+
+| Kondisi `url` & `anonKey` | Mode yang tampil di banner | Cakupan sinkronisasi |
+| :--- | :--- | :--- |
+| Masih kosong / tidak valid | **Mode lokal: sinkron antar tab browser ini** | Hanya antar tab di browser & perangkat yang sama (localStorage + BroadcastChannel). Belum lintas perangkat. |
+| Valid + library `vendor/supabase.js` termuat | **Sinkron realtime Supabase** | Semua anggota di perangkat berbeda, lewat tabel `public.mp_rooms` + Realtime `postgres_changes`. |
+
+### Langkah aktivasi lintas perangkat
+
+1. Buat project Supabase (jika belum ada) seperti langkah 1 di atas.
+2. Buka **SQL Editor → New query**, salin seluruh isi
+   [`multiplayer.sql`](./multiplayer.sql), lalu **Run**. Skrip ini membuat
+   tabel `public.mp_rooms` (`code`, `data jsonb`, `rev`, `updated_at`), policy
+   RLS untuk `anon`/`authenticated`, dan mendaftarkan tabel ke publikasi
+   `supabase_realtime`.
+3. Pastikan Realtime aktif: **Database → Replication** (atau **Publications**)
+   → tabel `public.mp_rooms` tercentang pada publikasi `supabase_realtime`.
+4. Isi `url` dan `anonKey` di [`assets/js/supabase-config.js`](../assets/js/supabase-config.js)
+   (sama seperti langkah 5 di atas), lalu hard refresh.
+5. Uji dua perangkat/akun:
+   - Perangkat A membuka `physics-multiplayer-lab.html`, membuat ruangan.
+   - Perangkat B membuka tautan undangan `room.html?code=XXXXXX` (atau
+     `physics-multiplayer-lab.html` → Gabung Ruangan), mengisi nama, lalu bergabung.
+   - Banner di ruangan harus berbunyi **“Sinkron realtime Supabase”**.
+   - Perubahan parameter, chat, papan, bukti, tahap misi, dan konferensi
+     harus tampil di kedua perangkat tanpa refresh.
+
+### Catatan teknis & batasan
+
+- Tabel: `public.mp_rooms(code text primary key, data jsonb not null, rev bigint not null default 0, updated_at timestamptz not null default now())`.
+  Aplikasi memakai `upsert(..., { onConflict: "code" })` dan menaikkan `rev`
+  setiap mutasi; perubahan dengan `rev` lebih lama diabaikan.
+- Radio Realtime Supabase: aplikasi berlangganan `postgres_changes` pada
+  `public.mp_rooms` (semua event) melalui channel `mp_rooms_live`.
+- **Tanpa login**: semua akses memakai `anon key`. Siapa pun yang memiliki kode
+  ruangan dapat membaca/menulis ruangan tersebut. Jangan menyimpan data
+  pribadi/sensitif di ruangan. Untuk produksi sekolah, pertimbangkan Supabase
+  Auth + policy berbasis anggota, atau pembersihan berkala baris lama.
+- **Gambar bukti** dikompres di browser (maks. ±720 px, JPEG) dan disimpan
+  sebagai data URL di dalam JSON ruangan; hindari mengunggah banyak gambar
+  besar karena satu baris ruangan memuat seluruh data ruangan.
+- Jika `url` valid tetapi tabel belum dibuat, banner menampilkan peringatan
+  Supabase (RLS/tabel belum siap) — jalankan `multiplayer.sql` lalu muat ulang.
+- Pada mode lokal, laporan (`results.html`) hanya dapat dibuka di browser yang
+  sama dengan tempat ruangan dibuat/digabung.
+
+### Berkas terkait
+
+```
+assets/js/mp-core.js          ← model ruangan, fisika, bukti, penilaian, adapter Supabase
+assets/js/mp-sim.js           ← simulator gelombang & bunyi (canvas)
+assets/js/mp-board.js         ← papan penelitian kolaboratif (canvas)
+assets/js/mp-app.js           ← UI landing, ruang laboratorium, laporan, ekspor PDF
+assets/css/multiplayer-v2.css ← gaya antarmuka (awalan .mpv-)
+supabase/multiplayer.sql      ← DDL tabel mp_rooms + RLS + Realtime
+```
