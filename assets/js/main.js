@@ -571,3 +571,22 @@
 
   window.RF = { initIcons: initIcons, icons: ICONS };
 })();
+
+/* ---------- Tombol kembali ke Home (global, pojok kiri bawah) ---------- */
+(function () {
+  function buildBackHomeBtn() {
+    if (document.getElementById("backHomeBtn")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "backHomeBtn";
+    b.className = "back-home-btn";
+    b.title = "Kembali";
+    b.setAttribute("aria-label", "Kembali ke Home");
+    b.innerHTML = '<span data-icon="arrow-left"></span>';
+    b.addEventListener("click", function () { window.location.href = "home.html"; });
+    document.body.appendChild(b);
+    if (window.RF && RF.initIcons) RF.initIcons(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildBackHomeBtn);
+  else buildBackHomeBtn();
+})();

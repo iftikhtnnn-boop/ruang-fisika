@@ -672,6 +672,8 @@
 
 /* ---------- Profil pengembang ---------- */
 .dev-section { padding-top: 30px; }
+.dev-about-section { padding-top: 34px; }
+.dev-about-title { font-size: 1.35rem; letter-spacing: -0.02em; color: var(--navy-950); margin: 0 0 18px; }
 
 .dev-grid {
   display: grid;
