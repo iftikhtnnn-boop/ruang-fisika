@@ -1147,10 +1147,6 @@ textarea.form-control {
   margin-bottom: 16px;
 }
 
-.hub-form-card select.form-control {
-  cursor: pointer;
-}
-
 .hub-form-card .hub-submit {
   margin-top: 4px;
 }

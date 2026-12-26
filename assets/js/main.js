@@ -299,17 +299,19 @@
 
   function sendContactEmail(payload) {
     var cfg = contactEmailConfig();
-    var subject = "[" + (payload.category || "Pesan") + "] " + (payload.subject || "Pesan dari Ruang Fisika");
+    var category = String(payload.category || "").trim();
+    var subject = String(payload.subject || "").trim();
+    var emailSubject = (category ? "[" + category + "] " : "") + (subject || "Pesan dari Ruang Fisika");
     var body = {
       name: payload.name,
       email: payload.email,
-      category: payload.category || "Pesan",
-      subject: payload.subject || "-",
       message: payload.message,
-      _subject: subject,
+      _subject: emailSubject,
       _template: "table",
       _captcha: "false"
     };
+    if (category) body.category = category;
+    if (subject) body.subject = subject;
     var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
     return fetch(cfg.endpoint, {
