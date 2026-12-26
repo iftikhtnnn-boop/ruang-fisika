@@ -1671,3 +1671,101 @@
     font-size: 12px;
   }
 }
+
+/* ---------- Profil: Tentang Saya & Latar Belakang ---------- */
+.dev-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.dev-about-card {
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.dev-about-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.dev-about-card .dev-about-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--navy-950);
+}
+
+.dev-about-card .dev-about-title::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8, #2563eb);
+  flex: none;
+}
+
+.dev-about-card p {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--slate-500);
+  margin: 0 0 14px;
+}
+
+.dev-about-card p:last-child {
+  margin-bottom: 0;
+}
+
+.dev-about-card.is-wide .dev-goals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .dev-about-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dev-about-card {
+    padding: 22px 20px;
+    border-radius: 20px;
+  }
+
+  .dev-about-card .dev-about-title {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .dev-about-card p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .dev-about-card.is-wide .dev-goals {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .dev-about-card {
+    padding: 18px 16px;
+  }
+
+  .dev-about-card .dev-about-title {
+    font-size: 1.02rem;
+  }
+
+  .dev-about-card p {
+    font-size: 12.5px;
+  }
+}
