@@ -1467,3 +1467,207 @@
 .dev-contact-item .dc-icon {
   color: #0284c7;
 }
+
+/* ---------- Profil: kartu identitas responsif (khusus profil.html) ---------- */
+.dev-card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-areas:
+    "photo head"
+    "photo identity"
+    "photo actions";
+  align-items: start;
+  column-gap: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.dev-card .dev-photo-card {
+  grid-area: photo;
+  align-self: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.dev-card .dev-photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+}
+
+.dev-card .dev-head {
+  grid-area: head;
+}
+
+.dev-card .dev-name {
+  font-size: 1.6rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--navy-950);
+  margin: 0 0 8px;
+}
+
+.dev-card .dev-role {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0284c7;
+  margin: 0 0 18px;
+}
+
+.dev-card .dev-identity {
+  grid-area: identity;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0 0 20px;
+  border: 1px solid rgba(14, 165, 233, 0.14);
+  border-radius: 14px;
+  background: #f8fbff;
+  overflow: hidden;
+}
+
+.dev-card .dev-identity > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+  border-radius: 0;
+}
+
+.dev-card .dev-identity > div:last-child {
+  border-bottom: 0;
+}
+
+.dev-card .dev-identity dt {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate-400);
+}
+
+.dev-card .dev-identity dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy-950);
+  text-align: right;
+}
+
+.dev-card .dev-actions {
+  grid-area: actions;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* HP: foto kecil + nama satu baris, informasi di bawahnya */
+@media (max-width: 720px) {
+  .dev-card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-areas:
+      "photo head"
+      "identity identity"
+      "actions actions";
+    column-gap: 15px;
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+
+  .dev-card .dev-photo-card {
+    align-self: center;
+  }
+
+  .dev-card .dev-photo-frame {
+    border-radius: 15px;
+  }
+
+  .dev-card .dev-photo-fallback {
+    font-size: 1.8rem;
+  }
+
+  .dev-card .dev-head {
+    align-self: center;
+  }
+
+  .dev-card .dev-name {
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+
+  .dev-card .dev-role {
+    font-size: 10px;
+    letter-spacing: 0.045em;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .dev-card .dev-identity {
+    margin: 16px 0 14px;
+    border-radius: 12px;
+  }
+
+  .dev-card .dev-identity > div {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .dev-card .dev-identity dt {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .dev-card .dev-identity dd {
+    font-size: 12.5px;
+  }
+
+  .dev-card .dev-actions {
+    gap: 8px;
+  }
+
+  .dev-card .dev-actions .btn {
+    flex: 1 1 auto;
+    padding: 11px 14px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dev-card {
+    grid-template-columns: 66px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 16px 14px;
+  }
+
+  .dev-card .dev-name {
+    font-size: 1.05rem;
+  }
+
+  .dev-card .dev-role {
+    font-size: 9.5px;
+  }
+
+  .dev-card .dev-identity > div {
+    padding: 7px 10px;
+  }
+
+  .dev-card .dev-identity dd {
+    font-size: 12px;
+  }
+}
