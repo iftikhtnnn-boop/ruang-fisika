@@ -48,75 +48,44 @@
   </div>
 
   <main id="main">
-
-    <!-- ====== Halaman pembuka ====== -->
-    <section class="welcome-hero" id="welcomeHero">
+    <!-- ====== Halaman masuk pengunjung ====== -->
+    <section class="welcome-hero entry-hero" id="entryGate">
       <div class="hero-grid-lines" aria-hidden="true"></div>
-      <div class="container welcome-grid">
-        <div class="welcome-copy">
-          <span class="hero-badge"><i class="pulse" aria-hidden="true"></i> PHYSIA Â· Physics Smart Interactive Assistant</span>
-          <h1 class="hero-title" id="welcomeTitle">Selamat Datang di<br><span class="grad-text">Ruang Fisika</span></h1>
-          <p class="welcome-tagline">Explore Physics, Discover the Universe!</p>
-          <p class="hero-lead" id="welcomeLead">
-            Belajar gelombang dan bunyi menjadi lebih menyenangkan melalui
-            <strong>materi interaktif</strong>, <strong>simulasi virtual</strong>, dan
-            <strong>eksperimen fisika</strong> â€” ditemani PHYSIA, asisten pintarmu.
-          </p>
-          <div class="hero-actions">
-            <button class="btn btn-primary btn-lg" type="button" id="welcomeStart">
-              Mulai Belajar
-              <span data-icon="arrow-right"></span>
+      <div class="container">
+        <div class="entry-wrap">
+          <div class="entry-intro">
+            <span class="hero-badge"><i class="pulse" aria-hidden="true"></i> PHYSIA &middot; Physics Smart Interactive Assistant</span>
+            <h1 class="entry-title">Selamat Datang di<br><span class="grad-text">Ruang Fisika</span></h1>
+            <p class="welcome-tagline">Explore Physics, Discover the Universe!</p>
+            <p class="entry-lead">Isi nama lengkap dan kelasmu, lalu mulai jelajahi dunia fisika lewat materi, simulasi, dan eksperimen yang seru.</p>
+          </div>
+
+          <form class="identity-form entry-form" id="identityForm" novalidate>
+            <div class="entry-form-head">
+              <img class="entry-physia" src="assets/img/physia-avatar.jpg" alt="" aria-hidden="true" width="54" height="54">
+              <div>
+                <h2 class="entry-form-title" id="formTitle">Masuk ke Ruang Fisika</h2>
+                <p class="entry-form-lead" id="formLead">Cukup isi nama lengkap dan kelasmu.</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="studentName">Nama lengkap <span class="req">*</span></label>
+              <input class="form-control" type="text" id="studentName" name="name" placeholder="Contoh: Indah Permata" autocomplete="name" maxlength="60" required>
+              <p class="form-error" id="nameError" role="alert"></p>
+            </div>
+            <div class="form-group">
+              <label for="studentClass">Kelas <span class="req">*</span></label>
+              <input class="form-control" type="text" id="studentClass" name="kelas" placeholder="Contoh: XI-1 / XI IPA 1" autocomplete="off" maxlength="30" required>
+              <p class="form-error" id="classError" role="alert"></p>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" type="submit" id="entrySubmit">
+              <span data-icon="log-in"></span>
+              Masuk ke Ruang Fisika
             </button>
-            <a class="btn btn-ghost btn-lg" href="home.html">
-              <span data-icon="layout-dashboard"></span>
-              Buka Home
-            </a>
-          </div>
-          <p class="welcome-edit" id="welcomeEdit" hidden>
-            <a href="#" id="welcomeEditBtn">Ubah identitasmu</a> â€” nama dan kelasmu tersimpan di browser ini.
-          </p>
-          <div class="hero-stats">
-            <div class="hero-stat"><strong>2</strong><small>Modul utama: Gelombang &amp; Bunyi</small></div>
-            <div class="hero-stat"><strong>5</strong><small>Eksperimen virtual 3D</small></div>
-            <div class="hero-stat"><strong>20</strong><small>Soal ujian akhir</small></div>
-          </div>
+            <a class="identity-cancel" href="home.html" id="formCancel" hidden>Batalkan dan kembali</a>
+            <p class="identity-note"><span data-icon="shield-check"></span> Nama dan kelasmu hanya tersimpan selama kamu menjelajah website ini.</p>
+          </form>
         </div>
-      </div>
-    </section>
-
-    <!-- ====== Formulir identitas ====== -->
-    <section class="section identity-section" id="identitySection" hidden>
-      <div class="container identity-grid">
-        <div class="identity-copy">
-          <span class="eyebrow">Kenalan dulu</span>
-          <h2 id="formTitle">Sebelum mulai belajar, kenalan dulu, yuk!</h2>
-          <p class="lead" id="formLead">Isi nama dan kelasmu agar PHYSIA bisa menyambutmu secara langsung.</p>
-          <ul class="identity-points">
-            <li><span data-icon="check"></span> Cukup nama dan kelas â€” tanpa data pribadi lain.</li>
-            <li><span data-icon="check"></span> Tersimpan di browser ini saja, tidak dikirim ke mana pun.</li>
-            <li><span data-icon="check"></span> Bisa diubah kapan saja lewat tombol ubah identitas.</li>
-          </ul>
-          <img class="identity-physia" src="assets/img/physia-avatar.jpg" alt="" aria-hidden="true" width="96" height="96">
-        </div>
-
-        <form class="identity-form" id="identityForm" novalidate>
-          <div class="form-group">
-            <label for="studentName">Nama lengkap <span class="req">*</span></label>
-            <input class="form-control" type="text" id="studentName" name="name" placeholder="Contoh: Aulia Rahma" autocomplete="name" maxlength="60" required>
-            <p class="form-error" id="nameError"></p>
-          </div>
-          <div class="form-group">
-            <label for="studentClass">Kelas <span class="req">*</span></label>
-            <input class="form-control" type="text" id="studentClass" name="kelas" placeholder="Contoh: XI-1 / XI IPA 1" autocomplete="off" maxlength="30" required>
-            <p class="form-error" id="classError"></p>
-          </div>
-          <button class="btn btn-primary btn-block btn-lg" type="submit">
-            Mulai Belajar
-            <span data-icon="arrow-right"></span>
-          </button>
-          <a class="identity-cancel" href="#" id="formCancel" hidden>Batalkan dan kembali</a>
-          <p class="identity-note"><span data-icon="shield-check"></span> Identitasmu hanya tersimpan di browser ini (localStorage).</p>
-        </form>
       </div>
     </section>
   </main>

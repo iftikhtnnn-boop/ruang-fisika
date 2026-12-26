@@ -87,7 +87,7 @@
       }
     } catch (e) {}
     try {
-      var raw = localStorage.getItem("fn_student");
+      var raw = sessionStorage.getItem("fn_student") || localStorage.getItem("fn_student");
       if (raw) {
         var d = JSON.parse(raw);
         if (d && d.name) return { name: d.name || "", kelas: d.kelas || "" };

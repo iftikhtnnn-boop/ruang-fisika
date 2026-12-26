@@ -12,6 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function () {
+      try { if (!sessionStorage.getItem("fn_student")) location.replace("index.html"); } catch (e) {}
+    })();
+  </script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
@@ -57,7 +62,7 @@
         <div>
           <span class="eyebrow">Ruang belajarmu hari ini</span>
           <h1 id="dashGreeting">Selamat datang di Ruang Fisika!</h1>
-          <p class="lead" id="dashLead">Yuk, bersama PHYSIA kita jelajahi dunia Gelombang dan Bunyi melalui materi, simulasi, dan eksperimen yang seru!</p>
+          <p class="lead" id="dashLead">Yuk, jelajahi dunia fisika dan temukan hal-hal menarik di dalamnya!</p>
           <div class="page-hero-meta">
             <span class="badge badge-dark student-chip" id="studentChip" hidden>
               <span data-icon="user"></span>
@@ -75,7 +80,7 @@
             <span class="motivation-icon"><span data-icon="lightbulb"></span></span>
             <div>
               <strong id="motivationText">Rasa ingin tahu adalah gelombang pertama menuju pemahaman.</strong>
-              <small><span data-icon="sparkles"></span> Motivasi Hari Ini Â· dari PHYSIA</small>
+              <small><span data-icon="sparkles"></span> Motivasi Hari Ini &middot; dari PHYSIA</small>
             </div>
           </div>
         </div>
