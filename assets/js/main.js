@@ -290,22 +290,84 @@
   }
 
   /* ---------- Contact form ---------- */
+  function contactEmailConfig() {
+    var cfg = window.RF_EMAIL || {};
+    var recipient = String(cfg.recipient || "iftikhatunnn@gmail.com").trim();
+    var endpoint = String(cfg.endpoint || "").trim() || ("https://formsubmit.co/ajax/" + recipient);
+    return { recipient: recipient, endpoint: endpoint };
+  }
+
+  function sendContactEmail(payload) {
+    var cfg = contactEmailConfig();
+    var subject = "[" + (payload.category || "Pesan") + "] " + (payload.subject || "Pesan dari Ruang Fisika");
+    var body = {
+      name: payload.name,
+      email: payload.email,
+      category: payload.category || "Pesan",
+      subject: payload.subject || "-",
+      message: payload.message,
+      _subject: subject,
+      _template: "table",
+      _captcha: "false"
+    };
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+    return fetch(cfg.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(body),
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (err) { data = null; }
+        if (!res.ok) {
+          throw new Error((data && (data.message || data.error)) || "Layanan email sedang tidak dapat dihubungi.");
+        }
+        if (data && String(data.success).toLowerCase() === "false") {
+          var serviceMsg = String(data.message || "");
+          if (/activation/i.test(serviceMsg)) {
+            throw new Error("Formulir belum aktif. Tautan aktivasi sudah dikirim ke email pengembang (" + cfg.recipient + "). Silakan hubungi lewat email atau WhatsApp terlebih dahulu.");
+          }
+          throw new Error(serviceMsg || "Pesan gagal dikirim.");
+        }
+        return data || { success: true };
+      });
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") {
+        throw new Error("Waktu koneksi habis. Periksa koneksi internet lalu coba lagi.");
+      }
+      if (err instanceof TypeError) {
+        throw new Error("Tidak dapat terhubung ke layanan email. Periksa koneksi internet lalu coba lagi.");
+      }
+      throw err;
+    }).finally(function () {
+      if (timer) clearTimeout(timer);
+    });
+  }
+
   function initContactForm() {
     var form = document.getElementById("contactForm");
     if (!form) return;
     var success = document.getElementById("contactSuccess");
+    var cfg = contactEmailConfig();
 
     function showFormError(msg) {
       var box = document.getElementById("contactError");
       if (!box) {
         box = document.createElement("div");
         box.id = "contactError";
+        box.className = "form-alert form-alert--error";
         box.setAttribute("role", "alert");
-        box.style.cssText = "margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12.5px;line-height:1.6;";
-        form.parentNode.insertBefore(box, form);
+        var anchor = success && success.parentNode === form.parentNode ? success : form;
+        anchor.parentNode.insertBefore(box, anchor);
       }
-      box.textContent = msg;
+      if (success) success.classList.remove("is-visible");
       box.hidden = false;
+      box.innerHTML = '<span data-icon="alert-triangle"></span><div><strong>Pesan gagal dikirim</strong><span class="form-alert-detail"></span><a class="form-alert-fallback" href="mailto:' + cfg.recipient + '">Kirim langsung lewat email</a></div>';
+      var detail = box.querySelector(".form-alert-detail");
+      if (detail) detail.textContent = msg;
+      if (window.RF) window.RF.initIcons(box);
     }
 
     form.addEventListener("submit", async function (e) {
@@ -321,7 +383,10 @@
           fieldValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
         }
         if (group) group.classList.toggle("has-error", !fieldValid);
-        if (error) error.textContent = fieldValid ? "" : (field.type === "email" ? "Mohon masukkan alamat email yang valid." : "Bagian ini wajib diisi.");
+        if (error) {
+          var emptyMsg = field.tagName === "SELECT" ? "Silakan pilih kategori pesan." : "Bagian ini wajib diisi.";
+          error.textContent = fieldValid ? "" : (field.type === "email" ? "Mohon masukkan alamat email yang valid." : emptyMsg);
+        }
         if (!fieldValid) valid = false;
       });
       if (!valid) {
@@ -331,33 +396,39 @@
       }
 
       var payload = {
-        name: form.elements.name.value.trim(),
-        email: form.elements.email.value.trim(),
-        subject: form.elements.subject.value.trim(),
-        message: form.elements.message.value.trim()
+        name: form.elements.name ? form.elements.name.value.trim() : "",
+        email: form.elements.email ? form.elements.email.value.trim() : "",
+        category: form.elements.category ? form.elements.category.value.trim() : "",
+        subject: form.elements.subject ? form.elements.subject.value.trim() : "",
+        message: form.elements.message ? form.elements.message.value.trim() : ""
       };
 
       var submitBtn = form.querySelector('button[type="submit"]');
       var original = submitBtn ? submitBtn.innerHTML : "";
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span data-icon="refresh-cw"></span> Mengirim…';
+        submitBtn.innerHTML = '<span data-icon="refresh-cw"></span> Mengirim...';
         if (window.RF) window.RF.initIcons(submitBtn);
       }
 
-      var sent = true;
+      var sent = false;
       try {
+        await sendContactEmail(payload);
+        sent = true;
         if (window.RFDB) {
-          await window.RFDB.addMessage(payload);
-        } else {
-          var messages = JSON.parse(localStorage.getItem("fn_messages") || "[]");
-          messages.unshift(Object.assign({ date: new Date().toISOString(), read: false }, payload));
-          localStorage.setItem("fn_messages", JSON.stringify(messages.slice(0, 50)));
+          try {
+            await window.RFDB.addMessage({
+              name: payload.name,
+              email: payload.email,
+              subject: (payload.category ? "[" + payload.category + "] " : "") + (payload.subject || "Pesan dari Ruang Fisika"),
+              message: payload.message
+            });
+          } catch (storeErr) {
+            console.warn("[Ruang Fisika] Pesan terkirim lewat email, tetapi gagal disimpan ke kotak masuk admin:", storeErr);
+          }
         }
       } catch (err) {
-        sent = false;
-        var message = window.RFDB ? window.RFDB.friendlyError(err) : "Pesan gagal dikirim. Coba lagi.";
-        showFormError(message);
+        showFormError((err && err.message) || "Pesan gagal dikirim. Silakan coba lagi.");
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -366,7 +437,11 @@
         }
       }
 
-      if (!sent) return;
+      if (!sent) {
+        var errorBox = document.getElementById("contactError");
+        if (errorBox && errorBox.scrollIntoView) errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
 
       var errBox = document.getElementById("contactError");
       if (errBox) errBox.hidden = true;
@@ -383,10 +458,12 @@
     });
 
     form.querySelectorAll(".form-control").forEach(function (field) {
-      field.addEventListener("input", function () {
+      var clearError = function () {
         var group = field.closest(".form-group");
         if (group) group.classList.remove("has-error");
-      });
+      };
+      field.addEventListener("input", clearError);
+      field.addEventListener("change", clearError);
     });
   }
 

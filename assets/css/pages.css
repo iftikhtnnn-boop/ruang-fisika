@@ -926,3 +926,335 @@ textarea.form-control {
     padding-top: 38px;
   }
 }
+
+/* ---------- Hubungi Kami ---------- */
+.hub-section {
+  padding-top: 44px;
+}
+
+.hub-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 26px;
+  align-items: stretch;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.hub-contact-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, #020617 0%, #0c2a4a 55%, #0b4f6c 100%);
+  color: #e2e8f0;
+  box-shadow: 0 24px 50px -24px rgba(2, 6, 23, 0.55);
+}
+
+.hub-contact-card::before {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.32), transparent 68%);
+  pointer-events: none;
+}
+
+.hub-contact-card::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  left: -80px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.28), transparent 68%);
+  pointer-events: none;
+}
+
+.hub-contact-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hub-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-family: var(--font-head);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #67e8f9;
+}
+
+.hub-eyebrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+.hub-form-card .hub-eyebrow {
+  color: #0284c7;
+}
+
+.hub-contact-card h2,
+.hub-form-card h2 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.hub-contact-card h2 {
+  color: #fff;
+}
+
+.hub-form-card h2 {
+  color: var(--navy-950);
+}
+
+.hub-card-lead {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0 0 22px;
+}
+
+.hub-contact-card .hub-card-lead {
+  color: var(--slate-300);
+}
+
+.hub-form-card .hub-card-lead {
+  color: var(--slate-500);
+}
+
+.hub-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-contact-list li {
+  margin: 0;
+}
+
+.hub-contact-item,
+.hub-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.hub-contact-link {
+  transition: background 0.2s var(--ease), border-color 0.2s, transform 0.2s;
+}
+
+.hub-contact-link:hover {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.45);
+  transform: translateX(3px);
+}
+
+.hub-contact-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: none;
+  background: rgba(34, 211, 238, 0.16);
+  color: #67e8f9;
+}
+
+.hub-contact-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.hub-contact-icon.is-mail { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+.hub-contact-icon.is-ig { background: rgba(236, 72, 153, 0.16); color: #f9a8d4; }
+.hub-contact-icon.is-wa { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+.hub-contact-icon.is-loc { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+.hub-contact-icon.is-user { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+
+.hub-contact-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hub-contact-text small {
+  font-family: var(--font-head);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate-400);
+  margin-bottom: 2px;
+}
+
+.hub-contact-text strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+  word-break: break-word;
+}
+
+.hub-contact-go {
+  margin-left: auto;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--slate-400);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.hub-contact-go svg {
+  width: 15px;
+  height: 15px;
+}
+
+.hub-contact-link:hover .hub-contact-go {
+  color: #67e8f9;
+  transform: translate(1px, -1px);
+}
+
+.hub-form-card {
+  padding: 32px 30px;
+  border-radius: var(--radius-xl);
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--shadow);
+}
+
+.hub-form-card .form-group {
+  margin-bottom: 16px;
+}
+
+.hub-form-card select.form-control {
+  cursor: pointer;
+}
+
+.hub-form-card .hub-submit {
+  margin-top: 4px;
+}
+
+.form-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.form-alert[hidden] {
+  display: none;
+}
+
+.form-alert--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.form-alert > span[data-icon] {
+  display: inline-flex;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.form-alert > span[data-icon] svg {
+  width: 18px;
+  height: 18px;
+}
+
+.form-alert strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.form-alert-detail {
+  display: block;
+}
+
+.form-alert-fallback {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: #991b1b;
+  text-decoration: underline;
+}
+
+.form-alert-fallback:hover {
+  color: #7f1d1d;
+}
+
+@media (max-width: 960px) {
+  .hub-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 720px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-section {
+    padding-top: 32px;
+  }
+  .hub-contact-card,
+  .hub-form-card {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+  .hub-contact-card h2,
+  .hub-form-card h2 {
+    font-size: 1.3rem;
+  }
+  .hub-card-lead {
+    font-size: 12.5px;
+    margin-bottom: 18px;
+  }
+  .hub-contact-item,
+  .hub-contact-link {
+    padding: 11px 12px;
+    gap: 11px;
+  }
+  .hub-contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .hub-contact-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .hub-contact-text strong {
+    font-size: 12.5px;
+  }
+  .hub-contact-go {
+    display: none;
+  }
+}
